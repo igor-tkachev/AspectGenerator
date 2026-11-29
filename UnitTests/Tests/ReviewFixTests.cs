@@ -215,9 +215,9 @@ namespace AspectGenerator.Tests
 			]));
 		}
 
-		static string RunReviewProbe(string[] sources)
+		static string RunReviewProbe(string[] sources, string[]? preprocessorSymbols = null)
 		{
-			var result = RunGeneratorAndGetCompilation(sources, out var compilation);
+			var result = RunGeneratorAndGetCompilation(sources, out var compilation, preprocessorSymbols: preprocessorSymbols);
 			var interceptors = GetGeneratedSourceOrEmpty(result, "Interceptors.g.cs");
 			var diagnostics = result.Diagnostics.Concat(compilation.GetDiagnostics().Where(static d =>
 				d.Severity == DiagnosticSeverity.Error ||

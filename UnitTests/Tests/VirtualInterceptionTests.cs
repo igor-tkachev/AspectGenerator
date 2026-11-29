@@ -136,16 +136,28 @@ namespace AspectGenerator.Tests
 			}
 			""";
 
+		/// <summary>
+		/// The symbols of a consumer that targets .NET 5 or later. The generated code reads them, so a MemberInfo case runs
+		/// once compiled as such a consumer and once as one that targets .NET Framework or .NET Standard.
+		/// </summary>
+		static readonly string[] ModernNetSymbols = ["NET", "NET5_0_OR_GREATER", "NET6_0_OR_GREATER", "NET7_0_OR_GREATER", "NET8_0_OR_GREATER", "NET9_0_OR_GREATER", "NET10_0_OR_GREATER"];
+
+		static void AssertMemberInfo(string expected, string source)
+		{
+			Assert.AreEqual(expected, RunReviewProbe([source]),                   "Compiled without .NET symbols");
+			Assert.AreEqual(expected, RunReviewProbe([source], ModernNetSymbols), "Compiled with the symbols of .NET 10");
+		}
+
 		[TestMethod]
 		public void Virtual_MemberInfoOfVirtualCallTest()
 		{
-			Assert.AreEqual("AG0003=0 | Base.Save;", RunReviewProbe([MemberInfoAspect.Replace("CALLS", "b.Save();", System.StringComparison.Ordinal)]));
+			AssertMemberInfo("AG0003=0 | Base.Save;", MemberInfoAspect.Replace("CALLS", "b.Save();", System.StringComparison.Ordinal));
 		}
 
 		[TestMethod]
 		public void Virtual_MemberInfoOfOverrideCallTest()
 		{
-			Assert.AreEqual("AG0003=0 | Derived.Load;Base.Save;", RunReviewProbe([MemberInfoAspect.Replace("CALLS", "d.Load(); b.Save();", System.StringComparison.Ordinal)]));
+			AssertMemberInfo("AG0003=0 | Derived.Load;Base.Save;", MemberInfoAspect.Replace("CALLS", "d.Load(); b.Save();", System.StringComparison.Ordinal));
 		}
 
 		const string MemberInfoShapesAspect =
@@ -162,7 +174,7 @@ namespace AspectGenerator.Tests
 					var m = info.MemberInfo;
 					var p = string.Join(",", ((System.Reflection.MethodInfo)m).GetParameters().Select(x => x.ParameterType.Name));
 					var g = ((System.Reflection.MethodInfo)m).IsGenericMethod ? "<" + string.Join(",", ((System.Reflection.MethodInfo)m).GetGenericArguments().Select(x => x.Name)) + ">" : "";
-					Calls.Events += m.DeclaringType!.Name + "." + m.Name + g + "(" + p + ");";
+					Calls.Events += m.DeclaringType!.Name + "." + m.Name + g + "(" + p + ")" + (((System.Reflection.MethodInfo)m).ContainsGenericParameters ? "!open" : "") + ";";
 				}
 			}
 			class Base
@@ -210,9 +222,48 @@ namespace AspectGenerator.Tests
 			{
 				[Who] public override string ToString() { return ""; }
 			}
+			class IdBase
+			{
+				public virtual T Id<T>(T value) { return value; }
+			}
+			class IdDer : IdBase
+			{
+				[Who] public override T Id<T>(T value) { return value; }
+			}
+			class NullableBase
+			{
+				public virtual void M<T>(T? value) where T : struct { }
+			}
+			class NullableDer : NullableBase
+			{
+				[Who] public override void M<T>(T? value) { }
+			}
+			class TupleBase
+			{
+				public virtual void M<T>((T, int) value) { }
+				public virtual void N<T>((T a, int b) value) { }
+			}
+			class TupleDer : TupleBase
+			{
+				[Who] public override void M<T>((T, int) value) { }
+				[Who] public override void N<T>((T a, int b) value) { }
+			}
+			class ArityGBase<T>
+			{
+				public virtual void M(T value) { }
+				public virtual void M<U>(T value) { }
+			}
+			class ArityGDer<T> : ArityGBase<T>
+			{
+				[Who] public override void M(T value) { }
+				[Who] public override void M<U>(T value) { }
+			}
 			static class Gen
 			{
 				public static void Via<U>(GDer<U> g, U value) { g.Get(value); }
+				public static void Id<Q>(IdDer d, Q value) { d.Id(value); }
+				public static void Conv<A, B>(GDer<A> g, A a, B b) { g.Conv(a, b); }
+				public static void Arity<A, B>(ArityGDer<A> g, A a) { g.M(a); g.M<B>(a); g.M<System.Collections.Generic.List<B>>(a); }
 			}
 			static class Calls
 			{
@@ -245,9 +296,15 @@ namespace AspectGenerator.Tests
 		[DataRow("sd.Get(\"a\");",              "StrDer.Get(String);",                      DisplayName = "MemberInfo of an override of a closed generic base")]
 		[DataRow("Gen.Via(gi, 1); Gen.Via(new GDer<string>(), \"a\");", "GDer`1.Get(Int32);GDer`1.Get(String);", DisplayName = "MemberInfo of an override of a generic class through a generic interceptor")]
 		[DataRow("pt.ToString();",              "Pt.ToString();",                           DisplayName = "MemberInfo of a struct ToString override")]
+		[DataRow("Gen.Id(new IdDer(), 1);",     "IdDer.Id<Int32>(Int32);",                  DisplayName = "MemberInfo of a generic override called from a generic method")]
+		[DataRow("Gen.Conv(gi, 1, \"a\");",     "GDer`1.Conv<String>(Int32,String);",       DisplayName = "MemberInfo of a generic override in a generic class called from a generic method")]
+		[DataRow("Gen.Arity<int, string>(new ArityGDer<int>(), 1);", "ArityGDer`1.M(Int32);ArityGDer`1.M<String>(Int32);ArityGDer`1.M<List`1>(Int32);", DisplayName = "MemberInfo of generic-arity overloads in a generic class called from a generic method")]
+		[DataRow("new NullableDer().M<int>(1);", "NullableDer.M<Int32>(Nullable`1);",       DisplayName = "MemberInfo of a generic override with a Nullable of its type parameter")]
+		[DataRow("new TupleDer().M((\"\", 1));", "TupleDer.M<String>(ValueTuple`2);",       DisplayName = "MemberInfo of a generic override with an unnamed tuple of its type parameter")]
+		[DataRow("new TupleDer().N((\"\", 1));", "TupleDer.N<String>(ValueTuple`2);",       DisplayName = "MemberInfo of a generic override with a named tuple of its type parameter")]
 		public void Virtual_MemberInfoShapesTest(string calls, string expected)
 		{
-			Assert.AreEqual("AG0003=0 | " + expected, RunReviewProbe([MemberInfoShapesAspect.Replace("CALLS", calls, System.StringComparison.Ordinal)]));
+			AssertMemberInfo("AG0003=0 | " + expected, MemberInfoShapesAspect.Replace("CALLS", calls, System.StringComparison.Ordinal));
 		}
 	}
 }
