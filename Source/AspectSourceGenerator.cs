@@ -1109,36 +1109,37 @@ namespace AspectGenerator
 
 				""");
 
-			// A call bound to an override: the expression tree names the virtual slot the override replaces, so the
-			// override itself is looked up from its declaring type at run time (once, the result is cached).
-			if (aspectedMethods.Any(static m => IsBoundOverride(m.Method)))
+			// A call bound to an override: the expression tree names the virtual slot the override replaces, so the override
+			// itself is looked up by its declaring type and signature (once per interceptor, the result is cached).
+			// Without the generic-arity overload of GetMethod (before .NET 7) the override of a generic method is found among
+			// the methods of its declaring type by the virtual slot the expression tree named.
+			if (aspectedMethods.Any(static m => NeedsOverrideFallback(m.Method)))
 			{
 				sb.AppendLine(
 					"""
-							static SR.MethodInfo OverrideOf(SR.MethodInfo method, Type declaringType)
+					#if !NET7_0_OR_GREATER
+							#if NET5_0_OR_GREATER
+							[global::System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2060", Justification = "The method is the override of a method the call site binds to, so it is part of the program.")]
+							#endif
+							static SR.MethodInfo OverrideOf(SR.MethodInfo method, SR.MethodInfo[] candidates)
 							{
-								if (method.DeclaringType == declaringType)
-									return method;
+								var slot = (method.IsGenericMethod ? method.GetGenericMethodDefinition() : method).GetBaseDefinition();
 
-								var definition = method.IsGenericMethod ? method.GetGenericMethodDefinition() : method;
-								var slot       = definition.GetBaseDefinition();
-
-								for (var type = declaringType; type is not null; type = type.BaseType)
+								foreach (var candidate in candidates)
 								{
-									foreach (var candidate in type.GetMethods(SR.BindingFlags.Instance | SR.BindingFlags.Public | SR.BindingFlags.NonPublic | SR.BindingFlags.DeclaredOnly))
-									{
-										if (candidate.Name != method.Name || candidate.IsGenericMethodDefinition != method.IsGenericMethod)
-											continue;
+									if (candidate.Name != method.Name || candidate.IsGenericMethodDefinition != method.IsGenericMethod)
+										continue;
 
-										var candidateSlot = candidate.GetBaseDefinition();
+									var candidateSlot = candidate.GetBaseDefinition();
 
-										if (candidateSlot.MetadataToken == slot.MetadataToken && candidateSlot.Module == slot.Module)
-											return method.IsGenericMethod ? candidate.MakeGenericMethod(method.GetGenericArguments()) : candidate;
-									}
+									if (candidateSlot.MetadataToken == slot.MetadataToken && candidateSlot.Module == slot.Module)
+										return method.IsGenericMethod ? candidate.MakeGenericMethod(method.GetGenericArguments()) : candidate;
 								}
 
-								return method;
+								throw new InvalidOperationException($"The overriding method {method.Name} was not found.");
 							}
+					#endif
+
 
 					""");
 			}
@@ -2638,13 +2639,100 @@ namespace AspectGenerator
 			return method.IsOverride && !method.IsStatic && !InterceptorShape.RequiresReflectionLookup(method);
 		}
 
+		const string OverrideBindingFlags = "global::System.Reflection.BindingFlags.Public | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.DeclaredOnly";
+
+		/// <summary>
+		/// The method info of a call bound to an override. The generator knows the declaring type and the signature, so the
+		/// method is looked up by them (an exact lookup that trimming can analyze); it is always found, and a miss is an error.
+		/// </summary>
+		/// <summary>
+		/// A generic override, or one whose type declares a generic method of the same name: GetMethod finds it by arity
+		/// only from .NET 7, before that it is picked among the methods of the type by the virtual slot.
+		/// </summary>
+		static bool NeedsOverrideFallback(IMethodSymbol method)
+		{
+			return IsBoundOverride(method) && (method.IsGenericMethod || method.ContainingType.GetMembers(method.Name).OfType<IMethodSymbol>().Any(static m => m.IsGenericMethod));
+		}
+
 		static string GetTargetMethodOf(IMethodSymbol method, string interceptorName)
 		{
 			var lookup = $"MethodOf{GetMethodOf(method, interceptorName)}";
 
-			return IsBoundOverride(method)
-				? $"OverrideOf({lookup}, typeof({PrintType(method.ContainingType)}))"
-				: lookup;
+			if (!IsBoundOverride(method))
+				return lookup;
+
+			var type        = PrintType(method.ContainingType);
+			var definition  = method.ConstructedFrom;
+			var name        = EscapeString($"{type}.{method.Name}");
+			var types       = string.Join(", ", definition.Parameters.Select(static p => p.RefKind == RefKind.None ? GetTypeOf(p.Type) : $"{GetTypeOf(p.Type)}.MakeByRefType()"));
+
+			if (!NeedsOverrideFallback(method))
+				return $"(typeof({type}).GetMethod(\"{method.Name}\", {OverrideBindingFlags}, null, new global::System.Type[] {{ {types} }}, null) ?? throw new InvalidOperationException(\"The overriding method {name} was not found.\"))";
+
+			var nl = "\n";
+
+			if (!method.IsGenericMethod)
+				return
+					$"{nl}#if NET7_0_OR_GREATER{nl}" +
+					$"\t\t\t(typeof({type}).GetMethod(\"{method.Name}\", 0, {OverrideBindingFlags}, null, new global::System.Type[] {{ {types} }}, null) ?? throw new InvalidOperationException(\"The overriding method {name} was not found.\")){nl}" +
+					$"#else{nl}" +
+					$"\t\t\tOverrideOf({lookup}, typeof({type}).GetMethods({OverrideBindingFlags})){nl}" +
+					"#endif" + nl + "\t\t\t";
+
+			var arguments = string.Join(", ", method.TypeArguments.Select(static a => GetTypeOf(a)));
+
+			return
+				$"{nl}#if NET7_0_OR_GREATER{nl}" +
+				$"\t\t\t(typeof({type}).GetMethod(\"{method.Name}\", {method.Arity}, {OverrideBindingFlags}, null, new global::System.Type[] {{ {types} }}, null) ?? throw new InvalidOperationException(\"The overriding method {name} was not found.\")).MakeGenericMethod(new global::System.Type[] {{ {arguments} }}){nl}" +
+				$"#else{nl}" +
+				$"\t\t\tOverrideOf({lookup}, typeof({type}).GetMethods({OverrideBindingFlags})){nl}" +
+				"#endif" + nl + "\t\t\t";
+		}
+
+		static string EscapeString(string text)
+		{
+			return text.Replace("\\", "\\\\").Replace("\"", "\\\"");
+		}
+
+		static bool NeedsStructuralType(ITypeSymbol type)
+		{
+			switch (type)
+			{
+				case IDynamicTypeSymbol         : return true;
+				case ITypeParameterSymbol tp    : return tp.TypeParameterKind == TypeParameterKind.Method;
+				case IArrayTypeSymbol array     : return NeedsStructuralType(array.ElementType);
+				case INamedTypeSymbol named     : return named.TypeArguments.Any(NeedsStructuralType) || named.ContainingType is {} outer && NeedsStructuralType(outer);
+				default                         : return false;
+			}
+		}
+
+		/// <summary>
+		/// A <c>System.Type</c> expression for a type of a signature. A type parameter of the method becomes a placeholder
+		/// (<c>MakeGenericMethodParameter</c>), and a type built from one is assembled from its definition.
+		/// </summary>
+		static string GetTypeOf(ITypeSymbol type)
+		{
+			if (!NeedsStructuralType(type))
+				return $"typeof({type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)})";
+
+			switch (type)
+			{
+				case IDynamicTypeSymbol     : return "typeof(object)";
+				case ITypeParameterSymbol tp: return $"global::System.Type.MakeGenericMethodParameter({tp.Ordinal})";
+				case IArrayTypeSymbol array : return $"{GetTypeOf(array.ElementType)}.MakeArrayType({(array.Rank > 1 ? array.Rank.ToString() : "")})";
+			}
+
+			var named = (INamedTypeSymbol)type;
+
+			if (named.IsTupleType)
+				named = named.TupleUnderlyingType!;
+
+			var arguments = new List<ITypeSymbol>();
+
+			for (var t = named; t is not null; t = t.ContainingType)
+				arguments.InsertRange(0, t.TypeArguments);
+
+			return $"typeof({named.ConstructUnboundGenericType().ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)}).MakeGenericType(new global::System.Type[] {{ {string.Join(", ", arguments.Select(GetTypeOf))} }})";
 		}
 
 		static string GetMethodOf(IMethodSymbol method, string interceptorName)

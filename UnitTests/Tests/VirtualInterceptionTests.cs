@@ -182,6 +182,38 @@ namespace AspectGenerator.Tests
 			class Deepest : Derived
 			{
 			}
+			class Arity
+			{
+				public virtual void M(int v) { }
+				public virtual void M<T>(int v) { }
+			}
+			class ArityDer : Arity
+			{
+				[Who] public override void M(int v) { }
+				[Who] public override void M<T>(int v) { }
+			}
+			class GBase<T>
+			{
+				public virtual T Get(T value) { return value; }
+				public virtual U Conv<U>(T value, U other) { return other; }
+			}
+			class GDer<T> : GBase<T>
+			{
+				[Who] public override T Get(T value) { return value; }
+				[Who] public override U Conv<U>(T value, U other) { return other; }
+			}
+			class StrDer : GBase<string>
+			{
+				[Who] public override string Get(string value) { return value; }
+			}
+			struct Pt
+			{
+				[Who] public override string ToString() { return ""; }
+			}
+			static class Gen
+			{
+				public static void Via<U>(GDer<U> g, U value) { g.Get(value); }
+			}
 			static class Calls
 			{
 				public static string Events = "";
@@ -190,6 +222,10 @@ namespace AspectGenerator.Tests
 					Derived d = new();
 					Deepest e = new();
 					int i = 1;
+					ArityDer a = new();
+					GDer<int> gi = new();
+					StrDer sd = new();
+					Pt pt = default;
 
 					CALLS
 
@@ -203,6 +239,12 @@ namespace AspectGenerator.Tests
 		[DataRow("d.Put(1); d.Put(\"a\");",      "Derived.Put(Int32);Derived.Put(String);", DisplayName = "MemberInfo of an overload pair")]
 		[DataRow("d.Fill(ref i, out _);",       "Derived.Fill(Int32&,String&);",           DisplayName = "MemberInfo of an override with ref and out parameters")]
 		[DataRow("e.Put(1);",                   "Derived.Put(Int32);",                     DisplayName = "MemberInfo of an override called through a derived receiver")]
+		[DataRow("a.M(1); a.M<string>(1);",     "ArityDer.M(Int32);ArityDer.M<String>(Int32);", DisplayName = "MemberInfo of overloads that differ by generic arity")]
+		[DataRow("gi.Get(1);",                  "GDer`1.Get(Int32);",                       DisplayName = "MemberInfo of an override in a generic class")]
+		[DataRow("gi.Conv<string>(1, \"a\");",  "GDer`1.Conv<String>(Int32,String);",       DisplayName = "MemberInfo of a generic override in a generic class")]
+		[DataRow("sd.Get(\"a\");",              "StrDer.Get(String);",                      DisplayName = "MemberInfo of an override of a closed generic base")]
+		[DataRow("Gen.Via(gi, 1); Gen.Via(new GDer<string>(), \"a\");", "GDer`1.Get(Int32);GDer`1.Get(String);", DisplayName = "MemberInfo of an override of a generic class through a generic interceptor")]
+		[DataRow("pt.ToString();",              "Pt.ToString();",                           DisplayName = "MemberInfo of a struct ToString override")]
 		public void Virtual_MemberInfoShapesTest(string calls, string expected)
 		{
 			Assert.AreEqual("AG0003=0 | " + expected, RunReviewProbe([MemberInfoShapesAspect.Replace("CALLS", calls, System.StringComparison.Ordinal)]));
