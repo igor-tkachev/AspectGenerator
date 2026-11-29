@@ -142,13 +142,70 @@ namespace AspectGenerator.Tests
 			Assert.AreEqual("AG0003=0 | Base.Save;", RunReviewProbe([MemberInfoAspect.Replace("CALLS", "b.Save();", System.StringComparison.Ordinal)]));
 		}
 
-		// TODO: InterceptInfo.MemberInfo of a call bound to an override reports the base method (the expression-tree lookup
-		// names the original virtual slot). The expected value below is the correct one; un-ignore when it is fixed.
 		[TestMethod]
-		[Ignore("Known defect: MemberInfo of a call bound to an override is the base method.")]
 		public void Virtual_MemberInfoOfOverrideCallTest()
 		{
 			Assert.AreEqual("AG0003=0 | Derived.Load;Base.Save;", RunReviewProbe([MemberInfoAspect.Replace("CALLS", "d.Load(); b.Save();", System.StringComparison.Ordinal)]));
+		}
+
+		const string MemberInfoShapesAspect =
+			"""
+			using System;
+			using System.Linq;
+			using AspectGenerator;
+			[Aspect(OnBeforeCall = nameof(Before))]
+			[AttributeUsage(AttributeTargets.Method)]
+			sealed class WhoAttribute : Attribute
+			{
+				public static void Before(InterceptInfo info)
+				{
+					var m = info.MemberInfo;
+					var p = string.Join(",", ((System.Reflection.MethodInfo)m).GetParameters().Select(x => x.ParameterType.Name));
+					var g = ((System.Reflection.MethodInfo)m).IsGenericMethod ? "<" + string.Join(",", ((System.Reflection.MethodInfo)m).GetGenericArguments().Select(x => x.Name)) + ">" : "";
+					Calls.Events += m.DeclaringType!.Name + "." + m.Name + g + "(" + p + ");";
+				}
+			}
+			class Base
+			{
+				public virtual T Convert<T>(T value, int n) { return value; }
+				public virtual void Put(int value) { }
+				public virtual void Put(string value) { }
+				public virtual void Fill(ref int value, out string text) { text = ""; }
+			}
+			class Derived : Base
+			{
+				[Who] public override T Convert<T>(T value, int n) { return value; }
+				[Who] public override void Put(int value) { }
+				[Who] public override void Put(string value) { }
+				[Who] public override void Fill(ref int value, out string text) { text = ""; }
+			}
+			class Deepest : Derived
+			{
+			}
+			static class Calls
+			{
+				public static string Events = "";
+				public static string Run()
+				{
+					Derived d = new();
+					Deepest e = new();
+					int i = 1;
+
+					CALLS
+
+					return Events;
+				}
+			}
+			""";
+
+		[TestMethod]
+		[DataRow("d.Convert<string>(\"a\", 1);", "Derived.Convert<String>(String,Int32);", DisplayName = "MemberInfo of a generic override")]
+		[DataRow("d.Put(1); d.Put(\"a\");",      "Derived.Put(Int32);Derived.Put(String);", DisplayName = "MemberInfo of an overload pair")]
+		[DataRow("d.Fill(ref i, out _);",       "Derived.Fill(Int32&,String&);",           DisplayName = "MemberInfo of an override with ref and out parameters")]
+		[DataRow("e.Put(1);",                   "Derived.Put(Int32);",                     DisplayName = "MemberInfo of an override called through a derived receiver")]
+		public void Virtual_MemberInfoShapesTest(string calls, string expected)
+		{
+			Assert.AreEqual("AG0003=0 | " + expected, RunReviewProbe([MemberInfoShapesAspect.Replace("CALLS", calls, System.StringComparison.Ordinal)]));
 		}
 	}
 }

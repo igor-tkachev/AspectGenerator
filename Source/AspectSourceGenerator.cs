@@ -1109,6 +1109,40 @@ namespace AspectGenerator
 
 				""");
 
+			// A call bound to an override: the expression tree names the virtual slot the override replaces, so the
+			// override itself is looked up from its declaring type at run time (once, the result is cached).
+			if (aspectedMethods.Any(static m => IsBoundOverride(m.Method)))
+			{
+				sb.AppendLine(
+					"""
+							static SR.MethodInfo OverrideOf(SR.MethodInfo method, Type declaringType)
+							{
+								if (method.DeclaringType == declaringType)
+									return method;
+
+								var definition = method.IsGenericMethod ? method.GetGenericMethodDefinition() : method;
+								var slot       = definition.GetBaseDefinition();
+
+								for (var type = declaringType; type is not null; type = type.BaseType)
+								{
+									foreach (var candidate in type.GetMethods(SR.BindingFlags.Instance | SR.BindingFlags.Public | SR.BindingFlags.NonPublic | SR.BindingFlags.DeclaredOnly))
+									{
+										if (candidate.Name != method.Name || candidate.IsGenericMethodDefinition != method.IsGenericMethod)
+											continue;
+
+										var candidateSlot = candidate.GetBaseDefinition();
+
+										if (candidateSlot.MetadataToken == slot.MetadataToken && candidateSlot.Module == slot.Module)
+											return method.IsGenericMethod ? candidate.MakeGenericMethod(method.GetGenericArguments()) : candidate;
+									}
+								}
+
+								return method;
+							}
+
+					""");
+			}
+
 			foreach (var interceptor in InterceptorNamingService.Create(aspectedMethods))
 			{
 				var method          = interceptor.Method;
@@ -1340,7 +1374,7 @@ namespace AspectGenerator
 
 				sb.AppendLine(
 					$$"""
-								internal static readonly global::System.Reflection.MemberInfo TargetMethod = MethodOf{{GetMethodOf(method, interceptorName)}};
+								internal static readonly global::System.Reflection.MemberInfo TargetMethod = {{GetTargetMethodOf(method, interceptorName)}};
 
 					""");
 			}
@@ -2597,6 +2631,20 @@ namespace AspectGenerator
 			}));
 
 			return ($"typeof({PrintType(definition.ContainingType)}).GetMethod(\"{definition.Name}\", global::System.Reflection.BindingFlags.Public | global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Instance | global::System.Reflection.BindingFlags.DeclaredOnly, null, new global::System.Type[] {{ {types} }}, null)!", null);
+		}
+
+		static bool IsBoundOverride(IMethodSymbol method)
+		{
+			return method.IsOverride && !method.IsStatic && !InterceptorShape.RequiresReflectionLookup(method);
+		}
+
+		static string GetTargetMethodOf(IMethodSymbol method, string interceptorName)
+		{
+			var lookup = $"MethodOf{GetMethodOf(method, interceptorName)}";
+
+			return IsBoundOverride(method)
+				? $"OverrideOf({lookup}, typeof({PrintType(method.ContainingType)}))"
+				: lookup;
 		}
 
 		static string GetMethodOf(IMethodSymbol method, string interceptorName)
