@@ -1120,7 +1120,7 @@ namespace AspectGenerator
 					"""
 							#if NET5_0_OR_GREATER
 							[global::System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2060", Justification = "The type arguments are those the call site passes to the method, so whatever its type parameters require is already met where it is called.")]
-							[global::System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("AOT", "IL3050", Justification = "The instantiation is the one the call site calls, so its code exists; the method info is only described, not invoked.")]
+							[global::System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("AOT", "IL3050", Justification = "The instantiation is the one the call site calls, so its native code is compiled for the call site and is also there for a call through the returned method info.")]
 							#endif
 							static SR.MethodInfo OverrideOf(SR.MethodInfo method, SR.MethodInfo[] declared)
 							{
