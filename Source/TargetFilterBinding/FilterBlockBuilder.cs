@@ -777,27 +777,28 @@ namespace AspectGenerator.TargetFilterBinding
 						// `inherits: X`: the method's type is, derives from or implements X. `inherits: X.M` besides: the
 						// method is, implements or overrides X.M (the override chain begins with the method itself). The
 						// facts of the members are read only where the value can name one.
-						var facts = member is null ? FactProperty.Inherits : FactProperty.Inherits | FactProperty.Implements | FactProperty.Overrides;
+						if (member is null)
+							return Test(property, FactProperty.Inherits, condition.Span, null, written, t => InheritsType(pattern, t));
 
-						return Test(property, facts, condition.Span, null, written, t =>
-						{
-							var best = Tri.False;
+						var facts = FactProperty.Inherits | FactProperty.Implements | FactProperty.Overrides;
 
-							foreach (var inherited in t.Facts.InheritedTypes)
+						// An explanation says which reading matched: the value read both ways is easily read one way only.
+						return Test(property, facts, condition.Span, null, written,
+							t =>
 							{
-								best = best.Or(pattern.Match(inherited, t.Phase));
+								var best = InheritsType(pattern, t);
 
-								if (best == Tri.True)
-									return best;
-							}
+								return best == Tri.True ? best : best.Or(InheritsMember(member, t));
+							},
+							t =>
+							{
+								var shown = written ?? _text.Substring(condition.Span.Start, condition.Span.Length);
 
-							if (member is null)
-								return best;
+								if (InheritsType(pattern, t) == Tri.True)
+									return $"'{shown}' matched as a type";
 
-							best = best.Or(MatchAny(member, t.Facts.ImplementedMembers, t.Phase));
-
-							return best == Tri.True ? best : best.Or(MatchAny(member, t.Facts.OverrideChain, t.Phase));
-						});
+								return InheritsMember(member, t) == Tri.True ? $"'{shown}' matched as a method" : null;
+							});
 					}
 
 					default:
@@ -807,15 +808,59 @@ namespace AspectGenerator.TargetFilterBinding
 
 			/// <summary>
 			/// The value of <c>inherits:</c> read as the path of a method, where it can be one: a plain dotted name of two
-			/// segments or more besides <c>**</c> (alternatives of the whole name count one by one). A name of one segment
-			/// is a type only, so <c>inherits: *Service</c> never names a method <c>GetService</c>.
+			/// segments or more besides <c>**</c>. Each alternative counts on its own, of a whole name and of a type
+			/// (<c>{IRun.Run, int[]}</c> names the method <c>IRun.Run</c>). A name of one segment is a type only, so
+			/// <c>inherits: *Service</c> never names a method <c>GetService</c>.
 			/// </summary>
 			static NamePatternSet? MemberPath(TypePatternSyntax type)
 			{
-				if (!type.Suffixes.IsEmpty || type.Core is not NamedTypeSyntax { Name: var name })
-					return null;
+				var patterns = new List<NamePattern>();
+				var pending  = new Stack<TypePatternSyntax>();
 
-				return PatternCompiler.CompileMemberPath(name);
+				pending.Push(type);
+
+				// The alternatives are walked without recursion: a value is as deep as the braces of the filter.
+				while (pending.Count > 0)
+				{
+					var current = pending.Pop();
+
+					if (!current.Suffixes.IsEmpty)
+						continue;
+
+					if (current.Core is NamedTypeSyntax { Name: var name })
+					{
+						PatternCompiler.AddMemberPaths(name, patterns);
+					}
+					else if (current.Core is TypeAlternativesSyntax { Alternatives: var alternatives })
+					{
+						for (var i = alternatives.Length - 1; i >= 0; i--)
+							pending.Push(alternatives[i]);
+					}
+				}
+
+				return patterns.Count == 0 ? null : new NamePatternSet([..patterns]);
+			}
+
+			static Tri InheritsType(TypePattern pattern, FilterTarget target)
+			{
+				var best = Tri.False;
+
+				foreach (var inherited in target.Facts.InheritedTypes)
+				{
+					best = best.Or(pattern.Match(inherited, target.Phase));
+
+					if (best == Tri.True)
+						break;
+				}
+
+				return best;
+			}
+
+			static Tri InheritsMember(NamePatternSet member, FilterTarget target)
+			{
+				var best = MatchAny(member, target.Facts.ImplementedMembers, target.Phase);
+
+				return best == Tri.True ? best : best.Or(MatchAny(member, target.Facts.OverrideChain, target.Phase));
 			}
 
 			static Tri MatchAny(NamePatternSet pattern, ImmutableArray<MethodShape> methods, MatchPhase phase)
@@ -940,9 +985,10 @@ namespace AspectGenerator.TargetFilterBinding
 			}
 
 			/// <summary>A test written as <paramref name="written"/> where that is not the text of its span.</summary>
-			CascadeCondition<FilterTarget> Test(CascadeProperty property, FactProperty facts, TextSpan span, BindingAnchors? anchors, string? written, Func<FilterTarget, Tri> match)
+			/// <param name="note">What an explanation says of the test on a method beside its value.</param>
+			CascadeCondition<FilterTarget> Test(CascadeProperty property, FactProperty facts, TextSpan span, BindingAnchors? anchors, string? written, Func<FilterTarget, Tri> match, Func<FilterTarget, string?>? note = null)
 			{
-				var condition = new CascadeTest<FilterTarget>(property, written ?? _text.Substring(span.Start, span.Length), new Leaf(match).Test);
+				var condition = new CascadeTest<FilterTarget>(property, written ?? _text.Substring(span.Start, span.Length), new Leaf(match).Test, note);
 
 				_origins[condition] = new Origin(_item, _text, span, span, written);
 

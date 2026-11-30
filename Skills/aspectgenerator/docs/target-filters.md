@@ -46,7 +46,7 @@ namespace: Shop.Services.**
 | `location` | `namespace:` (rooted, `MyApp.**`), `type:` (trailing segments) |
 | `method`, `returns`, `params`, `param` | `method:`, `returns:`, `params: (int, ..)`, `param:` |
 | `attribute` | `attribute:`: `X` matches `X` or `XAttribute`, on the method or a containing type, as the compiler reports it |
-| `inherits` | `inherits: X` (the containing type is, derives from or implements `X`); `inherits: X.M`, a path of two segments or more, also the method that is, implements or overrides `X.M`. A name of one segment is always a type. `implements:` and `overrides:` are errors that write the `inherits:` condition |
+| `inherits` | `inherits: X` (the containing type is, derives from or implements `X`); `inherits: X.M`, a path of two segments or more besides `**`, also the method that is, implements or overrides `X.M`; every such path reads both ways (`inherits: Acme.I*` also takes methods named `I*` of a type `Acme`: say a namespace with `namespace:`). A name of one segment (`**.X` counts as one) is always a type. `implements:` and `overrides:` are errors that write the `inherits:` condition |
 | `accessibility` | `public`, `internal`, `protected`, `private`, `protected internal`, `private protected` (exact) |
 | `static`, `async`, `virtuality`, `extern`, `extension`, `origin`, `generated` | `static`/`instance`, `async`, `virtual`/`override`/`abstract`/`sealed`, `extern`, `extension`, `project`, `generated` |
 

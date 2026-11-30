@@ -126,6 +126,68 @@ namespace AspectGenerator.Tests
 		}
 
 		[TestMethod]
+		public void BothFormsAreOnePropertyInTheCascadeTest()
+		{
+			var result = RunSelection(
+				"""
+				[assembly: AspectGenerator.Tests.GeneratorDriver.Log(TargetFilter = "inherits: IRun.Run")]
+
+				namespace AspectGenerator.Tests.GeneratorDriver
+				{
+					interface IRun { void Run(); }
+
+					class A : IRun
+					{
+						public void Run() { }
+						public void Other() { }
+					}
+
+					// The type's `inherits:` with a type replaces the assembly's with a method path.
+					[Log(TargetFilter = "inherits: C")]
+					class C
+					{
+						public void Run() { }
+						public void Do() { }
+					}
+
+					// Kept beside it with a reference.
+					[Log(TargetFilter = "assembly.inherits and inherits: D")]
+					class D : IRun
+					{
+						public void Run() { }
+						public void Do() { }
+					}
+
+					// `any` lifts both forms.
+					[Log(TargetFilter = "inherits: any")]
+					class E
+					{
+						public void Do() { }
+					}
+
+					static class Calls
+					{
+						public static void Go(A a, C c, D d, E e)
+						{
+							a.Run();
+							a.Other();
+							c.Run();
+							c.Do();
+							d.Run();
+							d.Do();
+							e.Do();
+						}
+					}
+				}
+				""");
+
+			var calls    = new[] { "a.Run()", "a.Other()", "c.Run()", "c.Do()", "d.Run()", "d.Do()", "e.Do()" };
+			var selected = string.Join(", ", calls.Where(c => CountIntercepted(result, c) > 0));
+
+			Assert.AreEqual("a.Run(), c.Run(), c.Do(), d.Run(), e.Do()", selected, DescribeDiagnostics(result));
+		}
+
+		[TestMethod]
 		public void TheMergedKeysAreErrorsTest()
 		{
 			foreach (var key in new[] { HierarchyKeys.Implements, HierarchyKeys.Overrides })

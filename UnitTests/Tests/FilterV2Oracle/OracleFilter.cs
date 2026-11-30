@@ -1026,7 +1026,7 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 			return result;
 		}
 
-		/// <summary>The alternatives of a type pattern of names alone that have two segments or more besides <c>**</c>.</summary>
+		/// <summary>The names among the alternatives of a type pattern, each read on its own, that have two segments or more besides <c>**</c>.</summary>
 		static List<ONamePattern> MemberPaths(OTypePattern pattern)
 		{
 			var result  = new List<ONamePattern>();
@@ -1049,14 +1049,13 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 
 						break;
 
-					case OTypeAlternatives { Alternatives: var alternatives } when alternatives.All(static a => a is ONamedTypePattern or OTypeAlternatives):
+					case OTypeAlternatives { Alternatives: var alternatives }:
 						foreach (var alternative in alternatives)
 							pending.Push(alternative);
 
 						break;
 
-					default:
-						return [];
+					// An array, a nullable type, a tuple, `*`: a type only.
 				}
 			}
 

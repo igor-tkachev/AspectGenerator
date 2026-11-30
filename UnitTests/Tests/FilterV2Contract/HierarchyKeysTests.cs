@@ -143,6 +143,11 @@ namespace AspectGenerator.Tests.FilterV2Contract
 				(HierarchyKeys.InheritsFilter("{IRun.Run, IPing.Ping}"),    "both.Run()",    T),
 				(HierarchyKeys.InheritsFilter("{IRun.Run, IPing.Ping}"),    "pinger.Ping()", T),
 				(HierarchyKeys.InheritsFilter("{IRun.Run, IPing.Ping}"),    "plan.Ping()",   F),
+
+				// So is each alternative of a type, beside a type that is no name.
+				(HierarchyKeys.InheritsFilter("{IRun.Run, int[]}"),         "both.Run()",    T),
+				(HierarchyKeys.InheritsFilter("{IPing.Ping, Both?}"),       "pinger.Ping()", T),
+				(HierarchyKeys.InheritsFilter("{IPing.Ping, Both?}"),       "job.Run()",     F),
 			]);
 		}
 

@@ -299,6 +299,130 @@ namespace AspectGenerator.Tests.TargetFilterBinding
 			]);
 		}
 
+		const string ShapesSource =
+			"""
+			using System;
+			using System.Collections.Generic;
+
+			namespace Shapes
+			{
+				public interface IGo { void Go(); }
+
+				// An explicit implementation is never the target of a call: the call binds to the interface member.
+				public class Explicit : IGo
+				{
+					void IGo.Go() { }
+				}
+
+				public interface IDim
+				{
+					void Hello() { }
+				}
+
+				public class DimUser : IDim { }
+
+				public class DimOwn : IDim
+				{
+					public void Hello() { }
+				}
+
+				public class Root
+				{
+					public virtual void Step() { }
+				}
+
+				public class Mid : Root
+				{
+					public sealed override void Step() { }
+				}
+
+				public class Hider : Root
+				{
+					public new void Step() { }
+				}
+
+				public record Rec(int X);
+
+				public partial class Part : IGo { }
+
+				public partial class Part
+				{
+					public void Go() { }
+				}
+
+				public static class Calls
+				{
+					public static void Run(Explicit e, DimUser du, DimOwn own, Mid mid, Hider hider, Rec rec, Part part, List<int> list)
+					{
+						((IGo)e).Go();
+						((IDim)du).Hello();
+						own.Hello();
+						mid.Step();
+						hider.Step();
+						rec.ToString();
+						rec.Equals(rec);
+						part.Go();
+						list.Add(1);
+						"x".GetHashCode();
+					}
+				}
+			}
+			""";
+
+		static readonly Lazy<ProbeCompilation> _shapes = new(() => new ProbeCompilation(ShapesSource));
+
+		[TestMethod]
+		public void InheritsOverTheShapesOfCSharpTest()
+		{
+			var failures = new List<string>();
+
+			foreach (var (filter, call, expected) in new (string, string, Tri)[]
+			{
+				// Explicit implementation: the call is the interface member's.
+				("inherits: IGo.Go",                       "((IGo)e).Go()",       T),
+				("inherits: Explicit",                     "((IGo)e).Go()",       F),
+				("inherits: Explicit.Go",                  "((IGo)e).Go()",       F),
+
+				// A default interface method: called through the interface it is the member itself; a class method of the
+				// same name implements it.
+				("inherits: IDim.Hello",                   "((IDim)du).Hello()",  T),
+				("inherits: DimUser",                      "((IDim)du).Hello()",  F),
+				("inherits: IDim.Hello",                   "own.Hello()",         T),
+				("inherits: IDim",                         "own.Hello()",         T),
+
+				// A sealed override overrides; `new` hides, which is no overriding.
+				("inherits: Root.Step",                    "mid.Step()",          T),
+				("inherits: Root.Step and sealed",         "mid.Step()",          T),
+				("inherits: Root.Step and override",       "mid.Step()",          T),
+				("inherits: Root.Step",                    "hider.Step()",        F),
+				("inherits: Root",                         "hider.Step()",        T),
+
+				// The members the compiler writes for a record override and implement as any other.
+				("inherits: object.ToString",              "rec.ToString()",      T),
+				("inherits: IEquatable<Rec>.Equals",       "rec.Equals(rec)",     T),
+				("inherits: IEquatable<int>.Equals",       "rec.Equals(rec)",     F),
+
+				// The interface written on one part of a partial type, the method on another.
+				("inherits: IGo.Go",                       "part.Go()",           T),
+				("inherits: IGo",                          "part.Go()",           T),
+
+				// Types of referenced assemblies.
+				("inherits: ICollection<int>.Add",         "list.Add(1)",         T),
+				("inherits: ICollection<string>.Add",      "list.Add(1)",         F),
+				("inherits: IList<*>",                     "list.Add(1)",         T),
+				("inherits: object.GetHashCode",           "\"x\".GetHashCode()", T),
+				("inherits: object.GetHashCode and override", "\"x\".GetHashCode()", T),
+			})
+			{
+				var actual = FilterProbe.Answer(filter, _shapes.Value.Call(call), MatchPhase.Call);
+
+				if (actual != expected)
+					failures.Add($"'{filter}' on {call}: {actual}, expected {expected}");
+			}
+
+			Assert.AreEqual(0, failures.Count, string.Join(Environment.NewLine, failures));
+		}
+
 		[TestMethod]
 		public void ImplementsAndOverridesAreRefusedTest()
 		{

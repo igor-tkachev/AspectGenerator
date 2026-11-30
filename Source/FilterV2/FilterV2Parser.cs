@@ -221,6 +221,12 @@ namespace AspectGenerator.FilterV2
 		{
 			var lower = key.Text.ToLowerInvariant();
 
+			if (lower is "implements" or "overrides")
+			{
+				return new ErrorExpressionSyntax(new FilterSyntaxError(FilterSyntaxErrorKind.Legacy, key.Span,
+					$"'{key.Text}:' is no key: 'inherits:' says what it would; {MergedKeyHint(lower, rest)}."));
+			}
+
 			return new ErrorExpressionSyntax(new FilterSyntaxError(FilterSyntaxErrorKind.Legacy, key.Span,
 				$"Keys are lowercase: write '{lower}:'. A compact signature of a method named {key.Text} is written '@{key.Text}: …' or '{key.Text}(): …'."));
 		}
@@ -233,7 +239,17 @@ namespace AspectGenerator.FilterV2
 		/// <summary><c>implements:</c> and <c>overrides:</c>: <c>inherits:</c> with a method path says what they said.</summary>
 		static FilterExpressionSyntax MergedKey(SourceSpan span, NameToken key, string rest)
 		{
-			var value = rest.Trim();
+			return new ErrorExpressionSyntax(new FilterSyntaxError(FilterSyntaxErrorKind.UnknownKey, Trimmed(span, rest), $"'{key.Text}:' is now 'inherits:': {MergedKeyHint(key.Text, rest)}."));
+		}
+
+		/// <summary>
+		/// The <c>inherits:</c> condition that says what <c>implements:</c> or <c>overrides:</c> with this value said. The
+		/// value is the first pattern of <paramref name="rest"/>: a pattern is one lexeme at its top level, and what follows
+		/// it (<c>and type: A.B</c>, <c>or Load</c>) is no part of it.
+		/// </summary>
+		static string MergedKeyHint(string key, string rest)
+		{
+			var value = FirstValue(rest);
 
 			// A name of one segment is a type to `inherits:`: the method takes a type part. `any` and a reference stay what they are.
 			var path = value switch
@@ -242,15 +258,81 @@ namespace AspectGenerator.FilterV2
 				"any"                                         => value,
 				"aspect.implements" or "aspect.overrides"     => "aspect.inherits",
 				"assembly.implements" or "assembly.overrides" => "assembly.inherits",
-				_ when value.IndexOf('.') < 0                 => "*." + value,
+				_ when !HasTopLevelDot(value)                 => "*." + value,
 				_                                             => value,
 			};
 
-			var instead = key.Text == "overrides"
+			return key == "overrides"
 				? $"write 'inherits: {path}' for the method, its overrides and its implementations, 'inherits: {path} and override' for its overrides alone"
 				: $"write 'inherits: {path}' for the method, its implementations and its overrides";
+		}
 
-			return new ErrorExpressionSyntax(new FilterSyntaxError(FilterSyntaxErrorKind.UnknownKey, Trimmed(span, rest), $"'{key.Text}:' is now 'inherits:': {instead}."));
+		/// <summary>The text up to the first white space outside brackets and quotes.</summary>
+		static string FirstValue(string rest)
+		{
+			var text  = rest.TrimStart();
+			var depth = 0;
+
+			for (var i = 0; i < text.Length; i++)
+			{
+				var ch = text[i];
+
+				if (ch == '"')
+				{
+					for (i++; i < text.Length && text[i] != '"'; i++)
+						if (text[i] == '\\')
+							i++;
+				}
+				else if (ch is '<' or '(' or '{' or '[')
+				{
+					depth++;
+				}
+				else if (ch is '>' or ')' or '}' or ']')
+				{
+					depth--;
+				}
+				else if (depth <= 0 && ch is ' ' or '\t' or '#')
+				{
+					return text.Substring(0, i);
+				}
+			}
+
+			return text.TrimEnd();
+		}
+
+		/// <summary>
+		/// Whether a dot stands outside type arguments, parentheses and quotes: <c>IHandler&lt;Foo.Bar&gt;</c> is a name of one
+		/// segment; alternatives (<c>{A.Run, B.Go}</c>) are parts of the name.
+		/// </summary>
+		static bool HasTopLevelDot(string value)
+		{
+			var depth = 0;
+
+			for (var i = 0; i < value.Length; i++)
+			{
+				var ch = value[i];
+
+				if (ch == '"')
+				{
+					for (i++; i < value.Length && value[i] != '"'; i++)
+						if (value[i] == '\\')
+							i++;
+				}
+				else if (ch is '<' or '(' or '[')
+				{
+					depth++;
+				}
+				else if (ch is '>' or ')' or ']')
+				{
+					depth--;
+				}
+				else if (depth == 0 && ch == '.')
+				{
+					return true;
+				}
+			}
+
+			return false;
 		}
 
 		/// <summary>The span of a form that ends with <paramref name="rest"/>, without the white space it ends with.</summary>

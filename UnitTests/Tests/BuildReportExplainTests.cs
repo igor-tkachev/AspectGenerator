@@ -367,6 +367,62 @@ namespace AspectGenerator.Tests
 		}
 
 		[TestMethod]
+		public void ExplainSaysWhichReadingOfInheritsMatchedTest()
+		{
+			// `inherits:` with a path of two segments reads as a type and as a method: the explanation says which matched.
+			var report = ExplainReport(
+				[
+					ExplainAspect(),
+					"""
+					[assembly: AspectGenerator.Tests.GeneratorDriver.Log(TargetFilter = "inherits: {GeneratorDriver.IRun, IJob.Work}")]
+
+					namespace AspectGenerator.Tests.GeneratorDriver
+					{
+						interface IRun { void Run(); }
+						interface IJob { void Work(); }
+
+						class Runner : IRun
+						{
+							public void Run() { }
+						}
+
+						class Worker
+						{
+							public virtual void Work() { }
+						}
+
+						class Job : Worker, IJob
+						{
+							public override void Work() { }
+						}
+
+						static class Calls
+						{
+							public static void Go(Runner runner, Job job)
+							{
+								runner.Run();
+								job.Work();
+								((IRun)runner).Run();
+								((IJob)job).Work();
+							}
+						}
+					}
+					"""
+				],
+				trace: true);
+
+			var tables = ExplainTables(ReportSection(report, "Explained Methods"));
+			var run    = tables.Single(static t => t.Method.EndsWith(".Runner.Run()", StringComparison.Ordinal)).Text;
+			var work   = tables.Single(static t => t.Method.EndsWith(".Job.Work()", StringComparison.Ordinal)).Text;
+
+			StringAssert.Contains(run,  "selected: yes");
+			StringAssert.Contains(run,  "['inherits: {GeneratorDriver.IRun, IJob.Work}' matched as a type]");
+			StringAssert.Contains(work, "selected: yes");
+			StringAssert.Contains(work, "['inherits: {GeneratorDriver.IRun, IJob.Work}' matched as a method]");
+			AssertExplanationsAgreeWithTheSelection(report, "Explained Methods");
+		}
+
+		[TestMethod]
 		public void ExplainALibraryMethodItsLibraryBlocksDoNotSelectTest()
 		{
 			foreach (var metadataOnly in new[] { false, true })

@@ -37,13 +37,22 @@ namespace AspectGenerator.Cascade
 	/// <summary>A condition on a fact of the method: a key with a pattern, or a word.</summary>
 	sealed class CascadeTest<TFact> : CascadeCondition<TFact>
 	{
-		readonly Func<TFact,bool> _matches;
+		readonly Func<TFact,bool>     _matches;
+		readonly Func<TFact,string?>? _note;
 
-		public CascadeTest(CascadeProperty property, string text, Func<TFact,bool> matches)
+		/// <param name="note">What an explanation says of the test on a fact beside its value; <see langword="null"/> for nothing.</param>
+		public CascadeTest(CascadeProperty property, string text, Func<TFact,bool> matches, Func<TFact,string?>? note = null)
 		{
 			Property = property;
 			Text     = text;
 			_matches = matches;
+			_note    = note;
+		}
+
+		/// <summary>What an explanation says of the test on <paramref name="fact"/>, such as which reading of its value matched.</summary>
+		public string? Note(TFact fact)
+		{
+			return _note?.Invoke(fact);
 		}
 
 		public CascadeProperty Property { get; }

@@ -422,11 +422,22 @@ namespace AspectGenerator.Cascade
 						scope.ResolveFor(reference.Level, reference.Property, assembly), expands.ToImmutable()));
 				}
 
+				// A test can say which reading of its value matched (`inherits: X.M` as a type or as a method).
+				var text  = declaration.ToString();
+				var notes = new List<string>();
+
+				foreach (var leaf in declaration.Condition.Leaves())
+					if (leaf is CascadeTest<TFact> test && test.Note(scope.Fact) is { } note)
+						notes.Add(note);
+
+				if (notes.Count > 0)
+					text += " [" + string.Join("; ", notes) + "]";
+
 				return new(
 					declaration,
 					Ref(refs, declaration.Block),
 					declaration.Properties,
-					declaration.ToString(),
+					text,
 					declaration.Line?.Source ?? declaration.Block.Source,
 					declaration.IsImplicit,
 					declaration.IsSubtraction,
@@ -445,6 +456,9 @@ namespace AspectGenerator.Cascade
 
 			sealed partial class Scope
 			{
+				/// <summary>The method the explanation is about.</summary>
+				public TFact Fact => _fact;
+
 				/// <summary>Whether the declaration is satisfied in a chain through assembly block <paramref name="assembly"/> (-1: none).</summary>
 				public bool IsSatisfied(CascadeDeclaration<TFact> declaration, int assembly)
 				{

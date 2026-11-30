@@ -317,7 +317,29 @@ namespace AspectGenerator.Tests.FilterV2
 
 			// In a line with more, the error stands on its condition, and the line reads on.
 			Reports("public and implements: IRun.Run", FilterV2DiagnosticID.UnknownOrReserved, "implements: IRun.Run");
-			Reports("Implements: IRun.Run", FilterV2DiagnosticID.Legacy, "Implements");
+
+			// The hint is built from the value alone, not from what follows it on the line, and a dot inside type
+			// arguments makes no second segment.
+			foreach (var (text, hint, notIn) in new[]
+			{
+				("implements: Run and type: A.B",  "'inherits: *.Run'",               "type: A.B"),
+				("implements: Base.Save or Load",  "'inherits: Base.Save'",           "Load"),
+				("implements: IHandler<Foo.Bar>",  "'inherits: *.IHandler<Foo.Bar>'", "#"),
+				("implements: {A.Run, B.Go} # x",  "'inherits: {A.Run, B.Go}'",       "# x"),
+			})
+			{
+				var message = Read(text).Diagnostics.Single().Message;
+
+				StringAssert.Contains(message, hint, text);
+				Assert.IsFalse(message.Contains(notIn, StringComparison.Ordinal), $"{text}: {message}");
+			}
+
+			// Written in another case, the key is reported with the `inherits:` condition as well.
+			var cased = Reports("Implements: IRun.Run", FilterV2DiagnosticID.Legacy, "Implements");
+
+			StringAssert.Contains(cased.Message, "'inherits: IRun.Run'");
+			Assert.IsFalse(cased.Message.Contains("write 'implements:'", StringComparison.Ordinal), cased.Message);
+			StringAssert.Contains(Reports("OVERRIDES: Base.Save", FilterV2DiagnosticID.Legacy, "OVERRIDES").Message, "'inherits: Base.Save and override'");
 
 			Assert.AreEqual(FilterV2DiagnosticID.InvalidReference, Read("inherits: assembly.implements").Diagnostics.Single().Id);
 			Assert.AreEqual(FilterV2DiagnosticID.InvalidReference, Read("assembly.overrides").Diagnostics.Single().Id);
