@@ -39,7 +39,7 @@ namespace AspectGenerator.TargetFilterBinding
 		/// <summary><c>inherits:</c>: the containing type, its base classes and the interfaces it implements.</summary>
 		ImmutableArray<NamedTypeShape> InheritedTypes { get; }
 
-		/// <summary><c>implements:</c>: the interface members the method is or implements.</summary>
+		/// <summary><c>inherits:</c> with a method path: the interface members the method is or implements.</summary>
 		ImmutableArray<MethodShape> ImplementedMembers { get; }
 
 		/// <summary>The method, then the method it overrides, up to the one that introduced the slot.</summary>

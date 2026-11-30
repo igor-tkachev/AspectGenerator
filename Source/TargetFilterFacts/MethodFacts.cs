@@ -489,8 +489,9 @@ namespace AspectGenerator.TargetFilterFacts
 		ImmutableArray<IMethodSymbol> _implementedMembers;
 
 		/// <summary>
-		/// <c>implements:</c>: the interface members the method is: itself when it is an interface member, otherwise
-		/// every member of an interface of the containing type that the containing type implements with this method.
+		/// <c>inherits:</c> with a method path: the interface members the method is: itself when it is an interface
+		/// member, otherwise every member of an interface of the containing type that the containing type implements with
+		/// this method.
 		/// </summary>
 		public ImmutableArray<IMethodSymbol> ImplementedMembers
 		{
@@ -591,8 +592,8 @@ namespace AspectGenerator.TargetFilterFacts
 		ImmutableArray<IMethodSymbol> _overrideChain;
 
 		/// <summary>
-		/// <c>overrides:</c>: the method itself, then the method it overrides, then the one that one overrides, up to
-		/// the method that introduced the slot. Bases that are not public are walked too.
+		/// <c>inherits:</c> with a method path: the method itself, then the method it overrides, then the one that one
+		/// overrides, up to the method that introduced the slot. Bases that are not public are walked too.
 		/// </summary>
 		public ImmutableArray<IMethodSymbol> OverrideChain
 		{
