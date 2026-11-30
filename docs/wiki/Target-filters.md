@@ -97,7 +97,9 @@ atom     = key ":" ( value | "any" | level "." property ) | word | signature | l
 ```
 
 - `and`, `or`, `not` have C#'s precedence (`not` > `and` > `or`).
-- **After `and` or `or`, a bare pattern is a compact signature, that is a method name, not another value of the key before it.** `method: Save* or Get*` reads as two method conditions only because the key is `method:`. `type: *Service or *Job` means `type: *Service or method: *Job`, and `returns: int or string` means `returns: int or method: string`; neither is an error, and a `method:` condition names a place, so such an assembly filter also reaches methods of referenced assemblies. To give one key several values write a set, `type: {*Service,*Job}`, or repeat the key, `type: *Service or type: *Job`.
+- **After `or`, a bare name takes the key on its left.** A bare name is a name pattern alone, with no words, no parameter list and no `: return type`. As a whole operand of `or` right after a key condition it is another value of that key: `type: *Service or *Job` is `type: *Service or type: *Job`, and `returns: int or string` is `returns: int or returns: string` (which, like any filter on returns, stays inside the project). The key carries on along the chain, `type: A or B or C` is three types, and it never crosses parentheses, a line or an item: `(type: A or B) and public` is `(type: A or type: B) and public`. The keys that lend are `namespace:`, `type:`, `attribute:`, `inherits:`, `implements:`, `returns:` and `param:`; after `params:` or a property key a bare name is an error (`AG0220`), and after `any` it is a method name. A set says the same as the chain: `type: {*Service,*Job}`.
+- **Everywhere else a bare name is a compact signature, that is a method name**: first in a chain (`Save* or type: X`), after `method:` (`method: Save* or Get*`), after an operand with no key condition in it (`public and Save* or Get*`), and after `and` (`returns: Task and *Async`). So a name meant as a method after a key needs its key: `type: *DataProvider or InitCommand` selects the methods of types named `InitCommand`; for the method write `type: *DataProvider or method: InitCommand`.
+- **Precedence.** `and` binds tighter than `or`, so `type: A or type: B and public` is `type: A or (type: B and public)`. A bare name takes the key only as a whole operand, so where the key could be meant only across that precedence or across parentheses the bare spelling is an error (`AG0220`) that shows both readings: `type: A or B and public`, `type: A or not B`, `type: A or (B)`, and after an operand that holds a key condition but is no single condition, `public and type: A or B`, `(type: A) or B`, `(type: A or B) or C`. Write the parentheses where you mean them, `(type: A or B) and public`, or the key, `type: A or (type: B and public)`.
 - `not` stands only before a single condition: `not public`, `not method: Get*`. `not (a or b)` is an error; write `not a and not b`. A run of words or a compact signature is several conditions, so `not public static` and `not public Save*()` are errors too. Write what is meant: `not public and not static` (neither), or `not public or not static` (not both).
 
 ```target-filter
@@ -105,11 +107,27 @@ type: {*Service,*Job}
 ```
 
 ```target-filter
-type: *Service or type: *Job
+type: *Service or *Job
 ```
 
 ```target-filter
-returns: int or returns: string
+returns: int or string
+```
+
+```target-filter
+(type: *Service or *Job) and public
+```
+
+```target-filter
+type: *DataProvider or method: InitCommand
+```
+
+```target-filter error=AG0220
+type: *Service or *Job and public
+```
+
+```target-filter error=AG0220
+public and type: *Service or *Job
 ```
 
 ```target-filter
@@ -172,7 +190,7 @@ A line **declares** the properties it mentions. Within one filter:
 - An include splits at a top-level `and` between conditions on **different** properties: `method: Save* and public` declares `method: Save*` and `public`. A subtraction splits at a top-level `or`: `- method: X or public` is `- method: X` and `- public`.
 - Conditions on one property stay together: `namespace: Shop and type: Service` is one `location` declaration. More generally, a line splits only where its parts share no property: `method: Save* and (method: *A or public)` stays one line about `method` and `accessibility`.
 - A line that does not split and mentions several properties (`method: Save* or public`, `- method: *Internal* and public`) is a **compound line**; it belongs to all of its properties at once.
-- A filter may include each property **once**, and a compound line counts as an include of each of its properties. `method: Save*` and `method: Get*` as two lines is an error (write `method: {Save*,Get*}`, or `method: Save* or method: Get*` in one line), and so is `method: Save* or public` beside `method: Get*`. Subtractions may repeat.
+- A filter may include each property **once**, and a compound line counts as an include of each of its properties. `method: Save*` and `method: Get*` as two lines is an error (write `method: {Save*,Get*}`, or `method: Save* or Get*` in one line; `type: A or B` for two types), and so is `method: Save* or public` beside `method: Get*`. Subtractions may repeat.
 - The value of a property in one filter is its include (if any) and not any of its subtractions.
 
 The split is syntactic: lines declare properties, not alternatives. `method: Save* and public` followed by `method: Get*` is an error, not `(Save* and public) or Get*`.
@@ -577,7 +595,7 @@ protected internal
 
 ### Compact signature
 
-`public **.*Service.Save*(.., CancellationToken) : Task*` is shorthand for its words with `method:`, `params:` and `returns:`, and it splits by property like any `and` line. The return type follows `:`. A bare pattern after `and` or `or` is a compact signature too, which is why `type: *Service or *Job` does not mean what it seems to (see [Expressions](#expressions)).
+`public **.*Service.Save*(.., CancellationToken) : Task*` is shorthand for its words with `method:`, `params:` and `returns:`, and it splits by property like any `and` line. The return type follows `:`. A bare name after `and` is a compact signature too, and so is one after `or` unless it takes the key on its left: `type: *Service or *Job` is two types (see [Expressions](#expressions)).
 
 ```target-filter
 public **.*Service.Save*(.., CancellationToken) : Task*
@@ -663,7 +681,7 @@ A filter with one of these has an error, and its aspect selects nothing until th
 | --- | --- |
 | `contains:`, `regex:`, `signature:`, `pattern:`, `fulltype:`, `fullmethod:`, `path:`, `attributes:`, `;`, `&`, `\|`, `...`, backslash escapes | removed; AG0225 shows the v2 spelling |
 | `params:..., *CancellationToken` (a parameter list without parentheses) | `AG0220`, not `AG0225`; write `params: (.., CancellationToken)` |
-| two lines with the same key meant OR | a property is included once: `method: {Save*,Get*}` or `method: Save* or method: Get*` |
+| two lines with the same key meant OR | a property is included once: `method: {Save*,Get*}`, `method: Save* or Get*` or `method: Save* or method: Get*`; for other keys the same, `type: *Service or *Job` |
 | three lines on one key, `method: Save*`, `& method: *Async`, `method: Update*`: a line that repeats the key joins the latest bucket of that key, so they meant `Save*` and (`*Async` or `Update*`) | write it as one declaration: `method: Save* and (method: *Async or method: Update*)` |
 | `param: a & b` meant one parameter matching both patterns | `param: a and param: b` may be met by two different parameters; one parameter matching two type patterns has no spelling |
 | text 1.1 read without an error could be meaningless (`;` alone, `pub:lic`, unbalanced `<`) | it is an error (AG0220–AG0225) and the aspect selects nothing |

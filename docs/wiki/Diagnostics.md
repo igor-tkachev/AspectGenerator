@@ -31,7 +31,7 @@ The language of target filters is described in [Target filters](Target-filters).
 
 | Id | Severity | When |
 | --- | --- | --- |
-| `AG0220` | error | syntax error, with the expected input; `not (…)`; `Task<>` |
+| `AG0220` | error | syntax error, with the expected input; `not (…)`; `Task<>`; a bare name after `or` that could take the key on its left only across precedence or parentheses (`type: A or B and public`) |
 | `AG0221` | error | unknown or reserved key or word, wrong kind of value |
 | `AG0224` | error | invalid pattern (`**` inside a segment, `..` twice, `?` outside a type, empty `{}`) |
 | `AG0225` | error | 1.1 syntax, with the v2 spelling; a property included twice in one filter, with the rewrite |

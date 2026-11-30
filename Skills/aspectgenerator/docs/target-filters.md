@@ -27,7 +27,7 @@ The aspect attribute exposes `public string? TargetFilter { get; set; }` or `pub
 
 - A filter is a list of lines: an include (`expr`) or a subtraction (`- expr`). `#` starts a comment.
 - A line continues on the next only when that line begins with `and` or `or`, or while a `(` is open. In a `string[]`, every item holds whole lines.
-- After `and` or `or`, a bare pattern is a compact signature, that is a method name, not another value of the previous key: `type: *Service or *Job` means `type: *Service or method: *Job`, and `returns: int or string` means `returns: int or method: string`, with no error. Give one key several values with a set, `type: {*Service,*Job}`, or repeat the key, `type: *Service or type: *Job`.
+- After `or`, a bare name (a name pattern alone) takes the key of the condition on its left as a whole operand: `type: *Service or *Job` is two types, `returns: int or string` two return types, `type: A or B or C` three; a key never crosses parentheses, lines or items (`(type: A or B) and public`). First in a chain, after `method:`, after an operand without a key and after `and` a bare name is a method name; a method after a key is written with its key, `type: *DataProvider or method: InitCommand`. Where the key could be meant only across precedence (`type: A or B and public`, `public and type: A or B`, `(type: A) or B`) it is `AG0220`: write the parentheses, `(type: A or B) and public`, or the key.
 - `and`, `or`, `not` follow C# precedence. `not` stands before one condition only: `not public`, `not method: Get*`; write `not a and not b`, not `not (a or b)`.
 - Keys and words are lowercase. A name equal to a keyword is written with `@` (`method: @any`). Anything before `:` that is not a key is a compact signature: `public **.*Service.Save*(.., CancellationToken) : Task*`.
 
@@ -86,7 +86,7 @@ A condition describes the call with its type arguments (`method: List<int>.Add` 
 
 ## From 1.1
 
-The 1.1 language is gone: `contains:`, `regex:`, `signature:`, `pattern:`, `fulltype:`, `fullmethod:`, `path:`, `attributes:`, `;`, `&`, `|`, `...` and backslash escapes are errors (`AG0225`) that show the 1.2 spelling, and `params:` without parentheses is `AG0220` (write `params: (.., CancellationToken)`). Two lines with the same key are not OR (write `method: {Save*,Get*}`); `attributes:` is `attribute:`.
+The 1.1 language is gone: `contains:`, `regex:`, `signature:`, `pattern:`, `fulltype:`, `fullmethod:`, `path:`, `attributes:`, `;`, `&`, `|`, `...` and backslash escapes are errors (`AG0225`) that show the 1.2 spelling, and `params:` without parentheses is `AG0220` (write `params: (.., CancellationToken)`). Two lines with the same key are not OR (write `method: {Save*,Get*}` or `method: Save* or Get*`); `attributes:` is `attribute:`.
 
 Some 1.1 filters still read without an error and select differently: rules are no longer ordered and later ones do not win, `TargetFilter` on a method filters that method, a method-level aspect attribute is filtered, an assembly filter that names no place (`public`) stays in the project, names match trailing segments, accessibility words are exact, `Load<T>` is now `Load<*>`, `**` as a type is a name and no longer matches arrays and tuples, `?` means nullable. Check these; the wiki page has the full migration table, with the ones that do not give an error marked.
 

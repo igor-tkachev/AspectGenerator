@@ -22,7 +22,7 @@
 | `AG0107` | async hook requires supported async target | Use synchronous hooks or a supported Task / ValueTask target; async void is unsupported. |
 | `AG0108` | OnAfterCall/OnCatch/OnFinally/OnUsing on an iterator run before its body (warning when applied, information when filter-selected) | Guard the method that enumerates the sequence or materialize the result; hooks around sequence creation cannot cover its body. |
 | `AG0209` | invalid AspectGenerator diagnostic severity value | Choose Off, Hidden, Info, Warning or Error. |
-| `AG0220` | target filter syntax error (also `not (…)`, `Task<>`) | Fix the text at the reported characters; the message names the expected input. |
+| `AG0220` | target filter syntax error (also `not (…)`, `Task<>`, a bare name after `or` that could take the key on its left only across precedence: `type: A or B and public`) | Fix the text at the reported characters; the message names the expected input or the rewrite. |
 | `AG0221` | unknown or reserved key or word, or a wrong kind of value | Use a key or word from the target filters guide; a name equal to a keyword is written with `@`. |
 | `AG0224` | invalid target filter pattern (`**` inside a segment, `..` twice, `?` outside a type, empty `{}`) | Correct the pattern; `?` means nullable and `*` is the wildcard. |
 | `AG0225` | 1.1 filter syntax, or a property included twice in one filter | Use the 1.2 spelling the message shows; write `method: Save* or Get*` instead of two `method:` lines. |
