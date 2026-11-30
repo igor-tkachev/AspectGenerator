@@ -138,10 +138,28 @@ namespace AspectGenerator.Tests.FilterV2Contract
 			Reads("method: A or B and public",            "or{Method: A, and{[sig B], [Public]}}");
 
 			// A name heading an operand after one that holds a key: refused whatever the left operand is.
-			StringAssert.Contains(Refuses("public and type: A or B and static", FilterV2DiagnosticID.SyntaxError, "B").Message, "'(public and type: A or B) and static'");
-			Refuses("(type: A) or B and public",          FilterV2DiagnosticID.SyntaxError, "B");
-			Refuses("not type: A or B and public",        FilterV2DiagnosticID.SyntaxError, "B");
-			Refuses("type: A and type: C or B and public", FilterV2DiagnosticID.SyntaxError, "B");
+			// The parentheses go around the key condition the name leans on and the name, and the suggestion reads.
+			foreach (var (text, parentheses, key) in new[]
+			{
+				("public and type: A or B and static",  "'public and (type: A or B) and static'",  "'public and type: A or (type: B and static)'"),
+				("(type: A) or B and public",           "'(type: A or B) and public'",             "'(type: A) or (type: B and public)'"),
+				("not type: A or B and public",         null,                                      "'not type: A or (type: B and public)'"),
+				("type: A and type: C or B and public", "'type: A and (type: C or B) and public'", "'type: A and type: C or (type: B and public)'"),
+			})
+			{
+				var message = Refuses(text, FilterV2DiagnosticID.SyntaxError, "B").Message;
+
+				StringAssert.Contains(message, key, text);
+
+				if (parentheses is null)
+				{
+					Assert.IsFalse(message.Contains("parentheses", StringComparison.Ordinal), message);
+					continue;
+				}
+
+				StringAssert.Contains(message, parentheses, text);
+				Assert.AreEqual(0, FilterV2Reader.Read(parentheses.Trim('\'')).Diagnostics.Length, parentheses);
+			}
 
 			// One error per operand: on the name that heads it, with a rewrite that reads.
 			var chain = Refuses("type: A or B and C and D", FilterV2DiagnosticID.SyntaxError, "B");
@@ -167,7 +185,7 @@ namespace AspectGenerator.Tests.FilterV2Contract
 		public void NamespaceTakesNoTypeArgumentsTest()
 		{
 			StringAssert.Contains(Refuses("namespace: Acme.** or List<int>.Add", FilterV2DiagnosticID.InvalidPattern, "<int>").Message, "for a method write 'method: List<int>.Add'");
-			Refuses("namespace: Box<int>",       FilterV2DiagnosticID.InvalidPattern, "<int>");
+			Assert.IsFalse(Refuses("namespace: Box<int>", FilterV2DiagnosticID.InvalidPattern, "<int>").Message.Contains("method:", StringComparison.Ordinal));
 			Refuses("namespace: {A,B<*>}.C",     FilterV2DiagnosticID.InvalidPattern, "<*>");
 			Reads("namespace: Acme.** or Save*", "or{Namespace: Acme.**, Namespace: Save*}");
 		}

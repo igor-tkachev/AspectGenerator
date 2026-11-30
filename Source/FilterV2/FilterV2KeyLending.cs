@@ -292,9 +292,12 @@ namespace AspectGenerator.FilterV2
 
 				if (operand is AndExpressionSyntax and && Bare(and.Operands[0]) == name)
 				{
-					var rest = Clip(Text(TextSpan.FromBounds(and.Operands[1].Span.Start, and.Span.End)));
+					var rest   = Clip(Text(TextSpan.FromBounds(and.Operands[1].Span.Start, and.Span.End)));
+					var paired = Paired(or, index, value);
 
-					return $"{head}: put the parentheses where you mean them, '({chain} or {value}) and {rest}', or write the key, '{chain} or ({keyed} and {rest})'; for a method write 'method: {value}'.";
+					return paired is null
+						? $"{head}: write the key, '{chain} or ({keyed} and {rest})'; for a method write 'method: {value}'."
+						: $"{head}: put the parentheses where you mean them, '{paired} and {rest}', or write the key, '{chain} or ({keyed} and {rest})'; for a method write 'method: {value}'.";
 				}
 
 				if (operand is GroupExpressionSyntax { Expression: var only } && Bare(only) == name)
@@ -305,6 +308,32 @@ namespace AspectGenerator.FilterV2
 				var withKey = Clip(written.Substring(0, at) + keyed + written.Substring(at + name.Span.Length));
 
 				return $"{head}, and '{value}' stands inside '{Clip(written)}': write the key, '{chain} or {withKey}'; for a method write 'method: {value}'.";
+			}
+
+			/// <summary>
+			/// The name joined in parentheses with the key condition it would take the key of: <c>(type: A or B)</c> after a
+			/// single condition, <c>public and (type: A or B)</c> after an <c>and</c> that ends with one,
+			/// <c>(type: A or B)</c> for a group that holds such a chain; <see langword="null"/> where no such spelling reads.
+			/// </summary>
+			string? Paired(OrExpressionSyntax or, int index, string value)
+			{
+				var left   = or.Operands[index - 1];
+				var before = Before(or, index);
+
+				if (Keyed(left) is { Key: not FilterKey.Method } single && Lends(single.Key))
+					return $"({before}{Clip(Text(left.Span))} or {value})";
+
+				if (left is GroupExpressionSyntax group && EndsKeyed(group.Expression))
+					return $"({before}{Clip(Text(group.Expression.Span))} or {value})";
+
+				if (left is AndExpressionSyntax and && EndsKeyed(and.Operands[and.Operands.Length - 1]))
+				{
+					var last = and.Operands[and.Operands.Length - 1];
+
+					return $"{before}{Clip(Text(TextSpan.FromBounds(and.Span.Start, last.Span.Start)))}({Clip(Text(last.Span))} or {value})";
+				}
+
+				return null;
 			}
 
 			/// <summary>The chain before the left operand of operand <paramref name="index"/>, with the <c>or</c> after it; elided where it is long.</summary>

@@ -184,7 +184,7 @@ namespace AspectGenerator.FilterV2
 						CheckKey(condition, overridesIsKey, errors);
 
 						if (condition is { Key: FilterKey.Namespace, Value: NamePatternSyntax ns })
-							CheckNamespace(ns, text, errors);
+							CheckNamespace(ns, condition.IsLent, text, errors);
 
 						if (condition.Value is AnyValueSyntax any && (underNot || line.IsSubtraction))
 							errors.Add(new FilterSyntaxError(FilterSyntaxErrorKind.InvalidAny, any.Span, line.IsSubtraction
@@ -258,7 +258,7 @@ namespace AspectGenerator.FilterV2
 		/// <c>namespace: List&lt;int&gt;.Add</c>: a namespace has no type arguments, so the condition could never hold. A method
 		/// name after <c>namespace: … or</c> takes the key, and this is where it shows.
 		/// </summary>
-		static void CheckNamespace(NamePatternSyntax name, string text, List<FilterSyntaxError> errors)
+		static void CheckNamespace(NamePatternSyntax name, bool isLent, string text, List<FilterSyntaxError> errors)
 		{
 			var stack = new Stack<NamePatternSyntax>();
 
@@ -272,8 +272,9 @@ namespace AspectGenerator.FilterV2
 					{
 						var value = Text(text, name.Span);
 
-						errors.Add(new FilterSyntaxError(FilterSyntaxErrorKind.TypeArgumentsInNamespace, arguments.Span,
-							$"A namespace has no type arguments, so 'namespace: {value}' never holds; for a method write 'method: {value}'."));
+						errors.Add(new FilterSyntaxError(FilterSyntaxErrorKind.TypeArgumentsInNamespace, arguments.Span, isLent
+							? $"A namespace has no type arguments, so 'namespace: {value}' never holds; for a method write 'method: {value}'."
+							: $"A namespace has no type arguments, so 'namespace: {value}' never holds."));
 						return;
 					}
 
