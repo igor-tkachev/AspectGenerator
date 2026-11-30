@@ -28,38 +28,41 @@ namespace AspectGenerator.TargetFilterFacts
 		/// <summary><c>attribute:</c>.</summary>
 		Attribute     = 1 << 5,
 
-		/// <summary><c>inherits:</c>.</summary>
+		/// <summary><c>inherits:</c> with a type: the types the method's type is, derives from or implements.</summary>
 		Inherits      = 1 << 6,
 
-		/// <summary><c>implements:</c>.</summary>
-		Implements    = 1 << 7,
-
-		/// <summary><c>overrides:</c>.</summary>
-		Overrides     = 1 << 8,
-
 		/// <summary>The accessibility words (<c>public</c>, <c>internal</c>, ...).</summary>
-		Accessibility = 1 << 9,
+		Accessibility = 1 << 7,
 
 		/// <summary><c>static</c>, <c>instance</c>.</summary>
-		Static        = 1 << 10,
+		Static        = 1 << 8,
 
 		/// <summary><c>async</c>.</summary>
-		Async         = 1 << 11,
+		Async         = 1 << 9,
 
 		/// <summary><c>virtual</c>, <c>override</c>, <c>abstract</c>, <c>sealed</c>.</summary>
-		Virtuality    = 1 << 12,
+		Virtuality    = 1 << 10,
 
 		/// <summary><c>extern</c>.</summary>
-		Extern        = 1 << 13,
+		Extern        = 1 << 11,
 
 		/// <summary><c>extension</c>.</summary>
-		Extension     = 1 << 14,
+		Extension     = 1 << 12,
 
 		/// <summary><c>project</c>: the method is declared in the current compilation.</summary>
-		Origin        = 1 << 15,
+		Origin        = 1 << 13,
 
 		/// <summary><c>generated</c>.</summary>
-		Generated     = 1 << 16,
+		Generated     = 1 << 14,
+
+		// The two below are facts of `inherits:` as well, read where its value can be the path of a method. They follow
+		// the properties of the language, so that each of those has the value it has in the cascade.
+
+		/// <summary><c>inherits:</c> with a method path: the interface members the method implements.</summary>
+		Implements    = 1 << 15,
+
+		/// <summary><c>inherits:</c> with a method path: the method and the members it overrides.</summary>
+		Overrides     = 1 << 16,
 
 		All           = (1 << 17) - 1,
 	}

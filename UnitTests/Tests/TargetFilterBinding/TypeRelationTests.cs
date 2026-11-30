@@ -170,26 +170,26 @@ namespace AspectGenerator.Tests.TargetFilterBinding
 		static ProbeCompilation Probe => _probe.Value;
 
 		/// <summary>The answer of a filter on the call written <paramref name="call"/>.</summary>
-		static Tri OnCall(string filter, string call, bool? overridesIsKey = null)
+		static Tri OnCall(string filter, string call)
 		{
-			return FilterProbe.Answer(filter, Probe.Call(call), MatchPhase.Call, overridesIsKey);
+			return FilterProbe.Answer(filter, Probe.Call(call), MatchPhase.Call);
 		}
 
 		/// <summary>The answer of a filter on the definition of the method the call written <paramref name="call"/> binds to.</summary>
-		static Tri OnDefinition(string filter, string call, bool? overridesIsKey = null)
+		static Tri OnDefinition(string filter, string call)
 		{
 			var (_, method) = Probe.Calls().First(c => c.Syntax.ToString() == call);
 
-			return FilterProbe.Answer(filter, Probe.Definition(method), MatchPhase.Definition, overridesIsKey);
+			return FilterProbe.Answer(filter, Probe.Definition(method), MatchPhase.Definition);
 		}
 
-		static void Check(IEnumerable<(string Filter, string Call, Tri Expected)> rows, bool? overridesIsKey = null)
+		static void Check(IEnumerable<(string Filter, string Call, Tri Expected)> rows)
 		{
 			var failures = new List<string>();
 
 			foreach (var (filter, call, expected) in rows)
 			{
-				var actual = OnCall(filter, call, overridesIsKey);
+				var actual = OnCall(filter, call);
 
 				if (actual != expected)
 					failures.Add($"'{filter}' on {call}: {actual}, expected {expected}");
@@ -259,75 +259,56 @@ namespace AspectGenerator.Tests.TargetFilterBinding
 		}
 
 		[TestMethod]
-		public void ImplementsCoversOverridesWhereOverridesIsNoKeyTest()
+		public void InheritsWithAMethodPathCoversImplementingAndOverridingTest()
 		{
 			Check(
 			[
 				// The interface member itself, and the methods that implement it.
-				("implements: IHandler<*>.Handle",       "handler.Handle(\"x\")",  T),
-				("implements: IHandler<string>.Handle",  "handler.Handle(\"x\")",  T),
-				("implements: IHandler<int>.Handle",     "handler.Handle(\"x\")",  F),
-				("implements: IHandler<*>.Handle",       "concrete.Handle(\"x\")", T),
-				("implements: IHandler<string>.Handle",  "concrete.Handle(\"x\")", T),
-				("implements: IHandler<int>.Handle",     "concrete.Handle(\"x\")", F),
-				("implements: IHandler<*>.Handle",       "concrete.Other()",       F),
+				("inherits: IHandler<*>.Handle",       "handler.Handle(\"x\")",  T),
+				("inherits: IHandler<string>.Handle",  "handler.Handle(\"x\")",  T),
+				("inherits: IHandler<int>.Handle",     "handler.Handle(\"x\")",  F),
+				("inherits: IHandler<*>.Handle",       "concrete.Handle(\"x\")", T),
+				("inherits: IHandler<string>.Handle",  "concrete.Handle(\"x\")", T),
+				("inherits: IHandler<int>.Handle",     "concrete.Handle(\"x\")", F),
+				("inherits: IHandler<*>.Handle",       "concrete.Other()",       F),
 
 				// An override implements what the method it overrides implements.
-				("implements: IHandler<int>.Handle",     "ints32.Handle(1)",       T),
-				("implements: IHandler<string>.Handle",  "ints32.Handle(1)",       F),
-				("implements: IHandler<int>.Handle",     "new GenericHandler<int>().Handle(1)",        T),
-				("implements: IHandler<int>.Handle",     "new GenericHandler<string>().Handle(\"x\")", F),
+				("inherits: IHandler<int>.Handle",     "ints32.Handle(1)",       T),
+				("inherits: IHandler<string>.Handle",  "ints32.Handle(1)",       F),
+				("inherits: IHandler<int>.Handle",     "new GenericHandler<int>().Handle(1)",        T),
+				("inherits: IHandler<int>.Handle",     "new GenericHandler<string>().Handle(\"x\")", F),
 
 				// The members a method overrides, and the method itself.
-				("implements: Base.Save",                "derived.Save()",         T),
-				("implements: Derived.Save",             "derived.Save()",         T),
-				("implements: Base.Load",                "derived.Save()",         F),
-				("implements: Base.Save",                "leaf.Save()",            T),
-				("implements: Derived.Save",             "leaf.Save()",            T),
-				("implements: Base.Load",                "derived.Load()",         T),
-				("implements: HandlerBase<int>.Handle",  "ints32.Handle(1)",       T),
-				("implements: HandlerBase<*>.Handle",    "ints32.Handle(1)",       T),
+				("inherits: Base.Save",                "derived.Save()",         T),
+				("inherits: Derived.Save",             "derived.Save()",         T),
+				("inherits: Base.Load",                "derived.Save()",         F),
+				("inherits: Base.Save",                "leaf.Save()",            T),
+				("inherits: Derived.Save",             "leaf.Save()",            T),
+				("inherits: Base.Load",                "derived.Load()",         T),
+				("inherits: HandlerBase<int>.Handle",  "ints32.Handle(1)",       T),
+				("inherits: HandlerBase<*>.Handle",    "ints32.Handle(1)",       T),
 
 				// Hiding is no overriding.
-				("implements: Base.Plain",               "leaf.Plain()",           F),
-				("implements: Leaf.Plain",               "leaf.Plain()",           T),
-			], overridesIsKey: false);
+				("inherits: Base.Plain",               "leaf.Plain()",           F),
+				("inherits: Leaf.Plain",               "leaf.Plain()",           T),
+
+				// The overrides alone, with the word.
+				("inherits: Base.Save and override",   "derived.Save()",         T),
+				("inherits: IHandler<*>.Handle and override", "ints32.Handle(1)", T),
+				("inherits: IHandler<*>.Handle and override", "concrete.Handle(\"x\")", F),
+			]);
 		}
 
 		[TestMethod]
-		public void ImplementsAndOverridesAreApartWhereOverridesIsAKeyTest()
+		public void ImplementsAndOverridesAreRefusedTest()
 		{
-			Check(
-			[
-				("implements: IHandler<*>.Handle",       "handler.Handle(\"x\")",  T),
-				("implements: IHandler<*>.Handle",       "concrete.Handle(\"x\")", T),
-				("implements: IHandler<int>.Handle",     "ints32.Handle(1)",       T),
-				("implements: Base.Save",                "derived.Save()",         F),
-				("implements: OrderHandler.Other",       "concrete.Other()",       T),
-				("implements: Derived.Save",             "derived.Save()",         T),
-				("implements: Leaf.Plain",               "leaf.Plain()",           T),
-				("implements: Base.Plain",               "leaf.Plain()",           F),
-				("overrides: Base.Save",                 "derived.Save()",         T),
-				("overrides: Derived.Save",              "derived.Save()",         T),
-				("overrides: Base.Save",                 "leaf.Save()",            T),
-				("overrides: Base.Load",                 "derived.Save()",         F),
-				("overrides: Base.Plain",                "leaf.Plain()",           F),
-				("overrides: HandlerBase<int>.Handle",   "ints32.Handle(1)",       T),
-				("overrides: IHandler<*>.Handle",        "ints32.Handle(1)",       F),
-				("overrides: IHandler<*>.Handle",        "handler.Handle(\"x\")",  T),
-			], overridesIsKey: true);
-		}
+			foreach (var key in new[] { "implements", "overrides" })
+			{
+				var block = FilterBlockBuilder.Build(CascadeLevel.Assembly, [key + ": Base.Save"]);
 
-		[TestMethod]
-		public void OverridesIsRefusedWhereItIsNoKeyTest()
-		{
-			var block = FilterBlockBuilder.Build(CascadeLevel.Assembly, ["overrides: Base.Save"], overridesIsKey: false);
-
-			Assert.AreEqual("AG0221", block.Diagnostics.Single().Id);
-
-			block = FilterBlockBuilder.Build(CascadeLevel.Assembly, ["overrides: Base.Save"], overridesIsKey: true);
-
-			Assert.AreEqual(0, block.Diagnostics.Length);
+				Assert.AreEqual("AG0221", block.Diagnostics.Single().Id, key);
+				StringAssert.Contains(block.Diagnostics.Single().Message, "'inherits: Base.Save", key);
+			}
 		}
 
 		[TestMethod]
@@ -444,12 +425,12 @@ namespace AspectGenerator.Tests.TargetFilterBinding
 				("inherits: IHandler<int>",         "new GenericHandler<int>().Handle(1)", D),
 				("inherits: IHandler<*>",           "new GenericHandler<int>().Handle(1)", T),
 				("inherits: IEntity",               "new GenericHandler<int>().Handle(1)", F),
-				("implements: IHandler<int>.Handle", "new GenericHandler<int>().Handle(1)", D),
-				("implements: IHandler<*>.Handle",  "new GenericHandler<int>().Handle(1)", T),
-				("implements: IHandler<int>.Other", "new GenericHandler<int>().Handle(1)", F),
+				("inherits: IHandler<int>.Handle", "new GenericHandler<int>().Handle(1)", D),
+				("inherits: IHandler<*>.Handle",  "new GenericHandler<int>().Handle(1)", T),
+				("inherits: IHandler<int>.Other", "new GenericHandler<int>().Handle(1)", F),
 
 				// A method that nothing constructs is decided by its definition.
-				("implements: IHandler<int>.Handle", "ints32.Handle(1)",          T),
+				("inherits: IHandler<int>.Handle", "ints32.Handle(1)",          T),
 				("method: IHandler<string>.Handle", "concrete.Handle(\"x\")",     F),
 				("public and type: Derived",        "derived.Save()",             T),
 			];
@@ -518,8 +499,8 @@ namespace AspectGenerator.Tests.TargetFilterBinding
 				"method: All<int[]>", "method: List<int>.Add", "method: List<*>.Add", "method: Enumerable.Any<int>", "method: Any<*>", "method: *",
 				"method: Handle", "method: IHandler<*>.Handle", "method: IHandler<string>.Handle", "method: {Get,Put}", "method: {Box<int>.Get,Find<*>}",
 				"inherits: IHandler<int>", "inherits: IHandler<*>", "inherits: IHandler<string>", "inherits: Base", "inherits: HandlerBase<int>",
-				"inherits: object", "inherits: Box<int>", "implements: IHandler<int>.Handle", "implements: IHandler<*>.Handle",
-				"implements: IHandler<string>.Handle", "implements: Base.Save", "implements: Box<int>.Get", "implements: Box<*>.Get",
+				"inherits: object", "inherits: Box<int>", "inherits: IHandler<int>.Handle", "inherits: IHandler<*>.Handle",
+				"inherits: IHandler<string>.Handle", "inherits: Base.Save", "inherits: Box<int>.Get", "inherits: Box<*>.Get",
 				"async", "not async", "public", "static", "extension", "virtual", "override", "abstract", "sealed", "project", "generated", "extern",
 				"namespace: Shop", "namespace: System.**", "attribute: *", "not method: Box<int>.Get", "not returns: int",
 				"returns: int and method: Get", "method: Get and returns: int", "returns: int or public", "public or returns: int",

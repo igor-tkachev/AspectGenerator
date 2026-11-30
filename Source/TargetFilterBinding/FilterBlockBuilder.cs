@@ -145,11 +145,10 @@ namespace AspectGenerator.TargetFilterBinding
 			IReadOnlyDictionary<string,object?>? settings       = null,
 			string?                              label          = null,
 			object?                              source         = null,
-			bool                                 overridesIsKey   = FilterV2Language.OverridesIsKey,
 			AssemblyFilterReach                  assemblyReach    = CascadeDefaults.AssemblyReach,
 			ParameterModifierMatching            modifierMatching = PatternDefaults.ModifierMatching)
 		{
-			var state = new State(level, overridesIsKey, modifierMatching);
+			var state = new State(level, modifierMatching);
 
 			for (var i = 0; i < items.Count; i++)
 				state.ReadItem(i, items[i]);
@@ -206,8 +205,6 @@ namespace AspectGenerator.TargetFilterBinding
 				FilterProperty.Param         => CascadeProperty.Param,
 				FilterProperty.Attribute     => CascadeProperty.Attribute,
 				FilterProperty.Inherits      => CascadeProperty.Inherits,
-				FilterProperty.Implements    => CascadeProperty.Implements,
-				FilterProperty.Overrides     => CascadeProperty.Overrides,
 				FilterProperty.Accessibility => CascadeProperty.Accessibility,
 				FilterProperty.Static        => CascadeProperty.Static,
 				FilterProperty.Async         => CascadeProperty.Async,
@@ -269,7 +266,7 @@ namespace AspectGenerator.TargetFilterBinding
 			}
 		}
 
-		sealed class State(CascadeLevel level, bool overridesIsKey, ParameterModifierMatching modifierMatching)
+		sealed class State(CascadeLevel level, ParameterModifierMatching modifierMatching)
 		{
 			readonly Dictionary<CascadeCondition<FilterTarget>, Origin>         _origins = [];
 			readonly Dictionary<CascadeCondition<FilterTarget>, BindingAnchors> _anchors = [];
@@ -292,7 +289,7 @@ namespace AspectGenerator.TargetFilterBinding
 				_item = index;
 				_text = text;
 
-				var reading = FilterV2Reader.Read(text, overridesIsKey);
+				var reading = FilterV2Reader.Read(text);
 
 				foreach (var diagnostic in reading.Diagnostics)
 					Diagnostics.Add(new FilterBlockDiagnostic(diagnostic.Id, index, diagnostic.Span, diagnostic.Message));
@@ -639,7 +636,7 @@ namespace AspectGenerator.TargetFilterBinding
 
 			CascadeCondition<FilterTarget>? Reference(ReferenceSyntax reference, CascadeProperty? keyProperty, TextSpan span)
 			{
-				if (!FilterV2Language.TryGetProperty(reference.Target, overridesIsKey, out var property))
+				if (!FilterV2Language.TryGetProperty(reference.Target, out var property))
 					return null;
 
 				var condition = new CascadeReference<FilterTarget>(
@@ -775,8 +772,14 @@ namespace AspectGenerator.TargetFilterBinding
 					case FilterKey.Inherits when condition.Value is TypePatternSyntax type:
 					{
 						var pattern = PatternCompiler.CompileType(type);
+						var member  = MemberPath(type);
 
-						return Test(property, FactProperty.Inherits, condition.Span, null, written, t =>
+						// `inherits: X`: the method's type is, derives from or implements X. `inherits: X.M` besides: the
+						// method is, implements or overrides X.M (the override chain begins with the method itself). The
+						// facts of the members are read only where the value can name one.
+						var facts = member is null ? FactProperty.Inherits : FactProperty.Inherits | FactProperty.Implements | FactProperty.Overrides;
+
+						return Test(property, facts, condition.Span, null, written, t =>
 						{
 							var best = Tri.False;
 
@@ -785,48 +788,34 @@ namespace AspectGenerator.TargetFilterBinding
 								best = best.Or(pattern.Match(inherited, t.Phase));
 
 								if (best == Tri.True)
-									break;
+									return best;
 							}
 
-							return best;
+							if (member is null)
+								return best;
+
+							best = best.Or(MatchAny(member, t.Facts.ImplementedMembers, t.Phase));
+
+							return best == Tri.True ? best : best.Or(MatchAny(member, t.Facts.OverrideChain, t.Phase));
 						});
-					}
-
-					case FilterKey.Implements when condition.Value is NamePatternSyntax name:
-					{
-						var pattern = PatternCompiler.CompileName(name, PatternCompiler.Anchoring.Trailing, isMethodPath: true);
-
-						// The method itself counts, whatever it is. Where `overrides:` is no key of its own, `implements:`
-						// covers the members the method overrides too (the first of which is the method).
-						if (overridesIsKey)
-						{
-							return Test(property, FactProperty.Implements | FactProperty.Method, condition.Span, null, written, t =>
-							{
-								var itself = pattern.Match(new SegmentPath(t.Facts.ContainingType.Segments, t.Facts.Method), t.Phase);
-
-								return itself == Tri.True ? itself : itself.Or(MatchAny(pattern, t.Facts.ImplementedMembers, t.Phase));
-							});
-						}
-
-						return Test(property, FactProperty.Implements | FactProperty.Overrides, condition.Span, null, written, t =>
-						{
-							var implemented = MatchAny(pattern, t.Facts.ImplementedMembers, t.Phase);
-
-							return implemented == Tri.True ? implemented : implemented.Or(MatchAny(pattern, t.Facts.OverrideChain, t.Phase));
-						});
-					}
-
-					case FilterKey.Overrides when overridesIsKey && condition.Value is NamePatternSyntax name:
-					{
-						var pattern = PatternCompiler.CompileName(name, PatternCompiler.Anchoring.Trailing, isMethodPath: true);
-
-						return Test(property, FactProperty.Overrides, condition.Span, null, written,
-							t => MatchAny(pattern, t.Facts.OverrideChain, t.Phase));
 					}
 
 					default:
 						return null;
 				}
+			}
+
+			/// <summary>
+			/// The value of <c>inherits:</c> read as the path of a method, where it can be one: a plain dotted name of two
+			/// segments or more besides <c>**</c> (alternatives of the whole name count one by one). A name of one segment
+			/// is a type only, so <c>inherits: *Service</c> never names a method <c>GetService</c>.
+			/// </summary>
+			static NamePatternSet? MemberPath(TypePatternSyntax type)
+			{
+				if (!type.Suffixes.IsEmpty || type.Core is not NamedTypeSyntax { Name: var name })
+					return null;
+
+				return PatternCompiler.CompileMemberPath(name);
 			}
 
 			static Tri MatchAny(NamePatternSet pattern, ImmutableArray<MethodShape> methods, MatchPhase phase)

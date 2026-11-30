@@ -22,6 +22,7 @@ The aspect attribute exposes `public string? TargetFilter { get; set; }` or `pub
 
 - Only calls are intercepted (not constructors, property accessors or operators), and the target is the method the call binds to at compile time: a call through an interface targets the interface member, a call on a derived type that does not override targets the base method.
 - A filter on a type covers the methods declared in that type, not those of nested or derived types.
+- An aspect applied to a virtual, abstract or interface method covers the calls bound to it, with the override running inside: a call through a derived type that overrides it binds to the override, and a call through an interface binds to the interface member, so neither is intercepted. For every form of the method use a filter: `inherits: IDataProvider.InitCommand` (the interface member, its implementations and their overrides); `inherits: Base.M and override` for the overrides alone.
 
 ## Lines and expressions
 
@@ -45,7 +46,7 @@ namespace: Shop.Services.**
 | `location` | `namespace:` (rooted, `MyApp.**`), `type:` (trailing segments) |
 | `method`, `returns`, `params`, `param` | `method:`, `returns:`, `params: (int, ..)`, `param:` |
 | `attribute` | `attribute:`: `X` matches `X` or `XAttribute`, on the method or a containing type, as the compiler reports it |
-| `inherits`, `implements` | `inherits:` (the containing type is, derives from or implements it), `implements:` (the method is, implements or overrides a matching member) |
+| `inherits` | `inherits: X` (the containing type is, derives from or implements `X`); `inherits: X.M`, a path of two segments or more, also the method that is, implements or overrides `X.M`. A name of one segment is always a type. `implements:` and `overrides:` are errors that write the `inherits:` condition |
 | `accessibility` | `public`, `internal`, `protected`, `private`, `protected internal`, `private protected` (exact) |
 | `static`, `async`, `virtuality`, `extern`, `extension`, `origin`, `generated` | `static`/`instance`, `async`, `virtual`/`override`/`abstract`/`sealed`, `extern`, `extension`, `project`, `generated` |
 

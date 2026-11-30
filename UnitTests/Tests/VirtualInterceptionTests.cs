@@ -102,6 +102,104 @@ namespace AspectGenerator.Tests
 			Assert.AreEqual("AG0003=0 | " + expected, RunReviewProbe([VirtualAspect, VirtualHierarchy.Replace("CALLS", calls, System.StringComparison.Ordinal)]));
 		}
 
+		/// <summary>
+		/// A provider hierarchy: an interface, a base class that implements it with a virtual method, and a provider that
+		/// overrides it. ASSEMBLY, BASE and OVERRIDE are where the aspect is applied; CALLS the calls.
+		/// </summary>
+		const string ProviderHierarchy =
+			"""
+			using System;
+			using AspectGenerator;
+			ASSEMBLY
+			[Aspect(OnBeforeCall = nameof(Before))]
+			[AttributeUsage(AttributeTargets.Assembly | AttributeTargets.Method)]
+			sealed class LogAttribute : Attribute
+			{
+				public string? TargetFilter { get; set; }
+				public static void Before(InterceptInfo info) { Calls.Events += "log;"; }
+			}
+			interface IProvider
+			{
+				void Init();
+			}
+			class ProviderBase : IProvider
+			{
+				BASE public virtual void Init() { Calls.Events += "ProviderBase.Init;"; }
+			}
+			class OracleProvider : ProviderBase
+			{
+				OVERRIDE public override void Init() { Calls.Events += "OracleProvider.Init;"; }
+			}
+			static class Calls
+			{
+				public static string Events = "";
+				public static string Run()
+				{
+					OracleProvider oracle = new();
+					ProviderBase provider = oracle;
+					IProvider contract = oracle;
+
+					CALLS
+
+					return Events;
+				}
+			}
+			""";
+
+		static string RunProvider(string assembly, string onBase, string onOverride, string calls)
+		{
+			var source = ProviderHierarchy
+				.Replace("ASSEMBLY", assembly, System.StringComparison.Ordinal)
+				.Replace("BASE", onBase, System.StringComparison.Ordinal)
+				.Replace("OVERRIDE", onOverride, System.StringComparison.Ordinal)
+				.Replace("CALLS", calls, System.StringComparison.Ordinal);
+
+			return RunReviewProbe([source]);
+		}
+
+		[TestMethod]
+		[DataRow("provider.Init();", "log;OracleProvider.Init;", DisplayName = "Aspect on the virtual base method: a call through the base type is intercepted, the override runs")]
+		[DataRow("oracle.Init();",   "OracleProvider.Init;",     DisplayName = "Aspect on the virtual base method: a call through the derived type binds to the override, not intercepted")]
+		[DataRow("contract.Init();", "OracleProvider.Init;",     DisplayName = "Aspect on the virtual base method: a call through the interface binds to the interface member, not intercepted")]
+		public void Virtual_AspectOnTheBaseMethodTest(string calls, string expected)
+		{
+			Assert.AreEqual("AG0003=0 | " + expected, RunProvider("", "[Log]", "", calls));
+		}
+
+		[TestMethod]
+		[DataRow("oracle.Init();",   "log;OracleProvider.Init;", DisplayName = "Aspect on the override: a call through the derived type is intercepted")]
+		[DataRow("provider.Init();", "OracleProvider.Init;",     DisplayName = "Aspect on the override: a call through the base type binds to the virtual method, not intercepted")]
+		[DataRow("contract.Init();", "OracleProvider.Init;",     DisplayName = "Aspect on the override: a call through the interface binds to the interface member, not intercepted")]
+		public void Virtual_AspectOnTheOverrideTest(string calls, string expected)
+		{
+			Assert.AreEqual("AG0003=0 | " + expected, RunProvider("", "", "[Log]", calls));
+		}
+
+		const string AllThreeCalls = "provider.Init(); Calls.Events += \"|\"; oracle.Init(); Calls.Events += \"|\"; contract.Init();";
+
+		[TestMethod]
+		public void Virtual_InheritsWithTheInterfaceMemberCatchesEveryCallTest()
+		{
+			// The interface member, the base method that implements it and the override that implements it through the base.
+			Assert.AreEqual(
+				"AG0003=0 | log;OracleProvider.Init;|log;OracleProvider.Init;|log;OracleProvider.Init;",
+				RunProvider("[assembly: Log(TargetFilter = \"inherits: IProvider.Init\")]", "", "", AllThreeCalls));
+		}
+
+		[TestMethod]
+		public void Virtual_InheritsWithTheBaseMethodCatchesTheBaseAndItsOverridesTest()
+		{
+			// The base method and its overrides; a call through the interface binds to the interface member, which is none of them.
+			Assert.AreEqual(
+				"AG0003=0 | log;OracleProvider.Init;|log;OracleProvider.Init;|OracleProvider.Init;",
+				RunProvider("[assembly: Log(TargetFilter = \"inherits: ProviderBase.Init\")]", "", "", AllThreeCalls));
+
+			// With the word, the overrides alone: the call bound to the base method is left alone.
+			Assert.AreEqual(
+				"AG0003=0 | OracleProvider.Init;|log;OracleProvider.Init;|OracleProvider.Init;",
+				RunProvider("[assembly: Log(TargetFilter = \"inherits: ProviderBase.Init and override\")]", "", "", AllThreeCalls));
+		}
+
 		const string MemberInfoAspect =
 			"""
 			using System;

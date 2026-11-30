@@ -9,7 +9,7 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 	/// <summary>The properties of the reference text.</summary>
 	enum OProperty
 	{
-		Location, Method, Returns, Params, Param, Attribute, Inherits, Implements,
+		Location, Method, Returns, Params, Param, Attribute, Inherits,
 		Accessibility, Static, Async, Virtuality, Extern, Extension, Origin, Generated,
 	}
 
@@ -487,7 +487,7 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 		{
 			["namespace"] = OProperty.Location, ["type"] = OProperty.Location, ["method"] = OProperty.Method,
 			["returns"] = OProperty.Returns, ["params"] = OProperty.Params, ["param"] = OProperty.Param,
-			["attribute"] = OProperty.Attribute, ["inherits"] = OProperty.Inherits, ["implements"] = OProperty.Implements,
+			["attribute"] = OProperty.Attribute, ["inherits"] = OProperty.Inherits,
 		};
 
 		/// <summary>The property names: keys for <c>any</c> and references only (and the names references use).</summary>
@@ -495,16 +495,13 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 		{
 			["location"] = OProperty.Location, ["method"] = OProperty.Method, ["returns"] = OProperty.Returns,
 			["params"] = OProperty.Params, ["param"] = OProperty.Param, ["attribute"] = OProperty.Attribute,
-			["inherits"] = OProperty.Inherits, ["implements"] = OProperty.Implements,
+			["inherits"] = OProperty.Inherits,
 			["accessibility"] = OProperty.Accessibility, ["static"] = OProperty.Static, ["async"] = OProperty.Async,
 			["virtuality"] = OProperty.Virtuality, ["extern"] = OProperty.Extern, ["extension"] = OProperty.Extension,
 			["origin"] = OProperty.Origin, ["generated"] = OProperty.Generated,
 		};
 
 		static readonly HashSet<string> _wordOnlyKeys = ["location", "accessibility", "static", "async", "virtuality", "extern", "extension", "origin", "generated"];
-
-		/// <summary><c>overrides:</c> is not a key of its own: <c>implements:</c> covers what a method overrides.</summary>
-		public const bool OverridesIsKey = false;
 
 		bool End => _p >= s.Length;
 		char C   => _p < s.Length ? s[_p] : '\0';
@@ -617,7 +614,7 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 		/// <summary>The bare names (a signature with a name only, no words), with their text.</summary>
 		readonly Dictionary<OExpr,string> _bare = new(ReferenceEqualityComparer.Instance);
 
-		static readonly HashSet<string> _lendingKeys = ["namespace", "type", "attribute", "inherits", "implements", "returns", "param"];
+		static readonly HashSet<string> _lendingKeys = ["namespace", "type", "attribute", "inherits", "returns", "param"];
 
 		/// <summary>
 		/// For each operand but the first, its leftmost leaf decides where it is a bare name: after an operand with no key
@@ -925,8 +922,8 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 			if (key is "within" or "assembly")
 				throw Error($"'{key}:' is reserved.");
 
-			if (key == "overrides" && !OverridesIsKey)
-				throw Error("'overrides:' is not a key; 'implements:' covers overrides.");
+			if (key is "implements" or "overrides")
+				throw Error($"'{key}:' is now 'inherits:'.");
 
 			var isKey      = _keys.TryGetValue(key, out var property);
 			var isWordOnly = _wordOnlyKeys.Contains(key);
@@ -1013,19 +1010,54 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 				case "inherits":
 				{
 					var pattern = Type();
-					result = new OCondition(property, "inherits: " + Written(start), m => m.Inherited.Any(pattern.Matches));
-					break;
-				}
+					var members = MemberPaths(pattern);
 
-				case "implements":
-				{
-					var pattern = Name(isNamespace: false);
-					result = new OCondition(property, "implements: " + Written(start), m => m.Implemented.Any(i => pattern.Matches(i.Path, OAnchor.Trailing, aliasHead: true)));
+					// The type is, derives from or implements the pattern; or, where the pattern is a dotted name of two
+					// segments or more, the method is, overrides or implements a member it names.
+					result = new OCondition(property, "inherits: " + Written(start),
+						m => m.Inherited.Any(pattern.Matches) || m.Implemented.Any(i => members.Any(p => p.Matches(i.Path, OAnchor.Trailing, aliasHead: true))));
 					break;
 				}
 
 				default:
 					throw Error($"'{key}:' is not a key ({text}).");
+			}
+
+			return result;
+		}
+
+		/// <summary>The alternatives of a type pattern of names alone that have two segments or more besides <c>**</c>.</summary>
+		static List<ONamePattern> MemberPaths(OTypePattern pattern)
+		{
+			var result  = new List<ONamePattern>();
+			var pending = new Stack<OTypePattern>();
+
+			pending.Push(pattern);
+
+			while (pending.Count > 0)
+			{
+				switch (pending.Pop())
+				{
+					case ONamedTypePattern { Name: var name }:
+						foreach (var path in name.Alternatives ?? [name])
+						{
+							if (path.Alternatives is not null)
+								pending.Push(new ONamedTypePattern(path));
+							else if (path.Segments.Count(static g => g is not OGlobstar) >= 2)
+								result.Add(path);
+						}
+
+						break;
+
+					case OTypeAlternatives { Alternatives: var alternatives } when alternatives.All(static a => a is ONamedTypePattern or OTypeAlternatives):
+						foreach (var alternative in alternatives)
+							pending.Push(alternative);
+
+						break;
+
+					default:
+						return [];
+				}
 			}
 
 			return result;

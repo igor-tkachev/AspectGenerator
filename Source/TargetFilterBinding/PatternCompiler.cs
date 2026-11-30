@@ -131,6 +131,30 @@ namespace AspectGenerator.TargetFilterBinding
 		}
 
 		/// <summary>
+		/// A type name read as the path of a method (<c>inherits: IHandler&lt;*&gt;.Handle</c>): the alternatives of the
+		/// whole name that have two segments or more besides <c>**</c>, each a trailing method path; <see langword="null"/>
+		/// where none has.
+		/// </summary>
+		public static NamePatternSet? CompileMemberPath(NamePatternSyntax syntax)
+		{
+			var patterns = ImmutableArray.CreateBuilder<NamePattern>();
+
+			foreach (var alternative in WholeAlternatives(syntax))
+			{
+				var named = 0;
+
+				foreach (var segment in alternative.Segments)
+					if (!segment.IsGlobstar)
+						named++;
+
+				if (named >= 2)
+					patterns.Add(CompileOneName(alternative, Anchoring.Trailing, true, 0, PatternDefaults.WholeTypeDoubleStarIsAnyType));
+			}
+
+			return patterns.Count == 0 ? null : new NamePatternSet(patterns.ToImmutable());
+		}
+
+		/// <summary>
 		/// The patterns a name stands for as a whole: itself, or, where it is <c>{a,b}</c> and nothing else, each of the
 		/// alternatives, and theirs in turn where one is again nothing but alternatives.
 		/// </summary>

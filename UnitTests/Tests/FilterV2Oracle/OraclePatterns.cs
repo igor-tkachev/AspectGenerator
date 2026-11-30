@@ -214,9 +214,11 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 
 	sealed class OTypeAlternatives(IReadOnlyList<OTypePattern> alternatives) : OTypePattern
 	{
+		public IReadOnlyList<OTypePattern> Alternatives { get; } = alternatives;
+
 		public override bool Matches(OType type)
 		{
-			return alternatives.Any(a => a.Matches(type));
+			return Alternatives.Any(a => a.Matches(type));
 		}
 	}
 

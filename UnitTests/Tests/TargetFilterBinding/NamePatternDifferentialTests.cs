@@ -271,8 +271,7 @@ namespace AspectGenerator.Tests.TargetFilterBinding
 				returns: Task<(int, string?)[]>
 				attribute: {Audited, Obsolete}
 				- attribute: NoLog
-				inherits: IService<*>
-				implements: IService<int>.{Save,Load}*
+				inherits: IService<*> or IService<int>.{Save,Load}*
 				public and instance and not async and not generated and project
 				"""
 			]);

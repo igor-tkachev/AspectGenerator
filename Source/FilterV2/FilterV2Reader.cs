@@ -96,12 +96,11 @@ namespace AspectGenerator.FilterV2
 	{
 		public static FilterItemReading Read(string text)
 		{
-			return Read(text, FilterV2Language.OverridesIsKey);
+			return Read(text, hints: true);
 		}
 
-		/// <summary>Reads with <c>overrides:</c> a key of its own or not, whatever <see cref="FilterV2Language.OverridesIsKey"/> says.</summary>
 		/// <param name="hints">Whether a line the grammar refuses is read again for a hint on a value after <c>or</c>.</param>
-		internal static FilterItemReading Read(string text, bool overridesIsKey, bool hints = true)
+		internal static FilterItemReading Read(string text, bool hints)
 		{
 			FilterItemSyntax item;
 
@@ -120,7 +119,7 @@ namespace AspectGenerator.FilterV2
 				}
 
 				// A bare name after `or` takes the key on its left: the tree the grammar reads holds it as a method name.
-				item = FilterV2KeyLending.Apply(match.Value!, text, overridesIsKey, hints);
+				item = FilterV2KeyLending.Apply(match.Value!, text, hints);
 			}
 			catch (InsufficientExecutionStackException)
 			{
@@ -128,10 +127,10 @@ namespace AspectGenerator.FilterV2
 					FilterSyntaxErrorKind.NestedTooDeeply, new TextSpan(0, text.Length), "The filter is nested too deeply to be read."))));
 			}
 
-			return new FilterItemReading(item, Check(item, text, overridesIsKey));
+			return new FilterItemReading(item, Check(item, text));
 		}
 
-		static ImmutableArray<FilterDiagnostic> Check(FilterItemSyntax item, string text, bool overridesIsKey)
+		static ImmutableArray<FilterDiagnostic> Check(FilterItemSyntax item, string text)
 		{
 			var errors = new List<FilterSyntaxError>();
 
@@ -139,7 +138,7 @@ namespace AspectGenerator.FilterV2
 				errors.Add(item.LeadingOperator);
 
 			foreach (var line in item.Lines)
-				CheckLine(line, text, overridesIsKey, errors);
+				CheckLine(line, text, errors);
 
 			return errors
 				.OrderBy(static e => e.Span.Start)
@@ -149,7 +148,7 @@ namespace AspectGenerator.FilterV2
 		}
 
 		/// <summary>Walks a line without recursion: a tree is as deep as the brackets of the filter.</summary>
-		static void CheckLine(FilterLineSyntax line, string text, bool overridesIsKey, List<FilterSyntaxError> errors)
+		static void CheckLine(FilterLineSyntax line, string text, List<FilterSyntaxError> errors)
 		{
 			var stack = new Stack<(FilterSyntaxNode Node, bool UnderNot)>();
 
@@ -181,7 +180,7 @@ namespace AspectGenerator.FilterV2
 						break;
 
 					case KeyConditionSyntax condition:
-						CheckKey(condition, overridesIsKey, errors);
+						CheckKey(condition, errors);
 
 						if (condition is { Key: FilterKey.Namespace, Value: NamePatternSyntax ns })
 							CheckNamespace(ns, condition.IsLent, text, errors);
@@ -193,7 +192,7 @@ namespace AspectGenerator.FilterV2
 						break;
 
 					case ReferenceSyntax reference:
-						CheckReferenceTarget(reference, overridesIsKey, errors);
+						CheckReferenceTarget(reference, errors);
 						break;
 				}
 
@@ -285,16 +284,9 @@ namespace AspectGenerator.FilterV2
 			}
 		}
 
-		static void CheckKey(KeyConditionSyntax condition, bool overridesIsKey, List<FilterSyntaxError> errors)
+		static void CheckKey(KeyConditionSyntax condition, List<FilterSyntaxError> errors)
 		{
-			if (condition.Key == FilterKey.Overrides && !overridesIsKey)
-			{
-				errors.Add(new FilterSyntaxError(FilterSyntaxErrorKind.UnknownKey, condition.KeySpan,
-					"Unknown key 'overrides:': 'implements:' matches a method that overrides a matching member as well as one that implements it."));
-				return;
-			}
-
-			if (condition.Value is not ReferenceSyntax reference || !FilterV2Language.TryGetProperty(reference.Target, overridesIsKey, out var target))
+			if (condition.Value is not ReferenceSyntax reference || !FilterV2Language.TryGetProperty(reference.Target, out var target))
 				return;
 
 			var property = FilterV2Language.Property(condition.Key);
@@ -305,18 +297,18 @@ namespace AspectGenerator.FilterV2
 		}
 
 		/// <summary>The checks of a reference that its own text decides: whether it names a property at all.</summary>
-		static void CheckReferenceTarget(ReferenceSyntax reference, bool overridesIsKey, List<FilterSyntaxError> errors)
+		static void CheckReferenceTarget(ReferenceSyntax reference, List<FilterSyntaxError> errors)
 		{
-			if (FilterV2Language.TryGetProperty(reference.Target, overridesIsKey, out _))
+			if (FilterV2Language.TryGetProperty(reference.Target, out _))
 				return;
 
 			var level = LevelName(reference.Level);
 
 			var message = reference.Target switch
 			{
-				"namespace" or "type" => $"'namespace:' and 'type:' are both about the location of a method: write '{level}.location'.",
-				"overrides"           => $"'implements' covers overriding: write '{level}.implements'.",
-				_                     => $"'{level}.{reference.Target}' names no property. A name that begins with '{level}.' is written '@{level}.{reference.Target}'.",
+				"namespace" or "type"       => $"'namespace:' and 'type:' are both about the location of a method: write '{level}.location'.",
+				"implements" or "overrides" => $"'{reference.Target}' is now 'inherits': write '{level}.inherits'.",
+				_                           => $"'{level}.{reference.Target}' names no property. A name that begins with '{level}.' is written '@{level}.{reference.Target}'.",
 			};
 
 			errors.Add(new FilterSyntaxError(FilterSyntaxErrorKind.InvalidReference, reference.TargetSpan, message));

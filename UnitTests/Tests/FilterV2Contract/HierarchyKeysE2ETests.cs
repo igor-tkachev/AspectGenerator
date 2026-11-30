@@ -10,8 +10,8 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace AspectGenerator.Tests
 {
 	/// <summary>
-	/// The hierarchy keys through the generator, for the choice the language makes today about <c>overrides:</c>; the
-	/// block-level tests run both. What depends on a key's name goes through <see cref="HierarchyKeys"/>.
+	/// <c>inherits:</c> through the generator, in both its forms. What depends on a key's name goes through
+	/// <see cref="HierarchyKeys"/>.
 	/// </summary>
 	public partial class CompilerTests
 	{
@@ -74,9 +74,6 @@ namespace AspectGenerator.Tests
 			}
 			""";
 
-		// A copy of the constant, so that the branches below stay reachable whichever value it has.
-		static readonly bool OverridesIsKeyToday = FilterV2Language.OverridesIsKey;
-
 		static readonly string[] HierarchyCalls = ["derived.Save()", "derived.Load()", "concrete.Handle(\"x\")", "concrete.Other()", "ints.Handle(1)", "job.Run()", "handler.Handle(\"x\")"];
 
 		/// <summary>The calls of <see cref="HierarchySource"/> that the assembly filter selects, in the order of <see cref="HierarchyCalls"/>.</summary>
@@ -110,37 +107,34 @@ namespace AspectGenerator.Tests
 		}
 
 		[TestMethod]
-		public void ImplementsSelectsTheMethodsThatImplementAnInterfaceMemberTest()
+		public void InheritsWithAMethodPathSelectsTheMethodsThatImplementOrOverrideItTest()
 		{
-			AssertHierarchy(HierarchyKeys.ImplementsFilter("IHandler<*>.Handle"), "concrete.Handle(\"x\")", "ints.Handle(1)", "handler.Handle(\"x\")");
-			AssertHierarchy(HierarchyKeys.ImplementsFilter("IHandler<string>.Handle"), "concrete.Handle(\"x\")", "handler.Handle(\"x\")");
+			AssertHierarchy(HierarchyKeys.InheritsFilter("IHandler<*>.Handle"), "concrete.Handle(\"x\")", "ints.Handle(1)", "handler.Handle(\"x\")");
+			AssertHierarchy(HierarchyKeys.InheritsFilter("IHandler<string>.Handle"), "concrete.Handle(\"x\")", "handler.Handle(\"x\")");
 
-			// The base method that only a derived type uses to implement an interface does not count for the base.
-			AssertHierarchy(HierarchyKeys.ImplementsFilter("IRun.Run"));
+			// The base method that only a derived type uses to implement an interface does not count for the interface.
+			AssertHierarchy(HierarchyKeys.InheritsFilter("IRun.Run"));
 
 			// The method itself counts.
-			AssertHierarchy(HierarchyKeys.ImplementsFilter("OrderHandler.Other"), "concrete.Other()");
+			AssertHierarchy(HierarchyKeys.InheritsFilter("OrderHandler.Other"), "concrete.Other()");
+
+			// An override, and with the word the overrides alone.
+			AssertHierarchy(HierarchyKeys.InheritsFilter("Base.Save"), "derived.Save()");
+			AssertHierarchy(HierarchyKeys.InheritsFilter("Base.Load"), "derived.Load()");
+			AssertHierarchy(HierarchyKeys.InheritsFilter("Base.{Save,Load} and override"), "derived.Save()");
+			AssertHierarchy(HierarchyKeys.InheritsFilter("HandlerBase<*>.Handle and override"), "ints.Handle(1)");
 		}
 
 		[TestMethod]
-		public void OverridesAreCoveredAsTheChoiceSaysTest()
+		public void TheMergedKeysAreErrorsTest()
 		{
-			var coversOverrides = HierarchyKeys.ImplementsCoversOverrides(OverridesIsKeyToday);
-
-			AssertHierarchy(HierarchyKeys.ImplementsFilter("Base.Save"), coversOverrides ? ["derived.Save()"] : []);
-
-			// Where overrides is a key of its own it selects what overrides a matching member; where it is not the key is an
-			// error, and the aspect selects nothing.
-			var selected = HierarchySelected(HierarchyKeys.OverridesFilter("Base.Save"), out var diagnostics);
-
-			if (OverridesIsKeyToday)
+			foreach (var key in new[] { HierarchyKeys.Implements, HierarchyKeys.Overrides })
 			{
-				Assert.AreEqual("derived.Save()", selected, diagnostics);
-			}
-			else
-			{
+				var selected = HierarchySelected(key + ": Base.Save", out var diagnostics);
+
 				Assert.AreEqual("", selected, diagnostics);
 				StringAssert.Contains(diagnostics, AspectDiagnosticID.FilterUnknownKeyOrWord);
+				StringAssert.Contains(diagnostics, "'inherits: Base.Save");
 			}
 		}
 	}

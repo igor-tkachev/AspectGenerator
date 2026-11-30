@@ -212,13 +212,12 @@ namespace AspectGenerator.Tests.TargetFilterBinding
 		}
 
 		[TestMethod]
-		public void ImplementsTakesTheMethodItselfTest()
+		public void InheritsWithAMethodPathTakesTheMethodItselfTest()
 		{
 			var other = _probe.Value.Definition("N.Shapes", "Other");
 
-			Assert.AreEqual(T, FilterProbe.Answer("implements: Shapes.Other", other, overridesIsKey: true));
-			Assert.AreEqual(T, FilterProbe.Answer("implements: Shapes.Other", other, overridesIsKey: false));
-			Assert.AreEqual(F, FilterProbe.Answer("implements: Shapes.Another", other, overridesIsKey: true));
+			Assert.AreEqual(T, FilterProbe.Answer("inherits: Shapes.Other", other));
+			Assert.AreEqual(F, FilterProbe.Answer("inherits: Shapes.Another", other));
 		}
 
 		[TestMethod]

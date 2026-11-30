@@ -20,7 +20,7 @@ namespace AspectGenerator.FilterV2
 	/// <item>Where the operand on its left holds no key condition other than <c>method:</c>, it is a method name.</item>
 	/// <item>Where it is the whole operand, and the operand on its left is a single key condition (or a bare name that took
 	/// a key) whose key takes a name, it takes the key: <c>namespace:</c>, <c>type:</c>, <c>attribute:</c>,
-	/// <c>inherits:</c>, <c>implements:</c>, <c>returns:</c>, <c>param:</c> (and <c>overrides:</c> where it is a key). Its
+	/// <c>inherits:</c>, <c>returns:</c>, <c>param:</c>. Its
 	/// value is read as the key reads it, so <c>returns: int or string</c> reads <c>string</c> as a type, and the key
 	/// carries on along the chain: <c>type: A or B or C</c>.</item>
 	/// <item>Anywhere else it is a syntax error that says where the parentheses or the key go: after a key whose value
@@ -33,7 +33,7 @@ namespace AspectGenerator.FilterV2
 	/// </summary>
 	internal static class FilterV2KeyLending
 	{
-		public static FilterItemSyntax Apply(FilterItemSyntax item, string text, bool overridesIsKey, bool hints = true)
+		public static FilterItemSyntax Apply(FilterItemSyntax item, string text, bool hints = true)
 		{
 			var lines   = default(ImmutableArray<FilterLineSyntax>.Builder);
 			var changed = false;
@@ -42,8 +42,8 @@ namespace AspectGenerator.FilterV2
 			{
 				var line       = item.Lines[i];
 				var expression = hints && line.Expression is ErrorExpressionSyntax bad
-					? Hint(line, bad, text, overridesIsKey)
-					: Apply(line.Expression, text, overridesIsKey);
+					? Hint(line, bad, text)
+					: Apply(line.Expression, text);
 
 				if (!ReferenceEquals(expression, line.Expression))
 				{
@@ -69,7 +69,7 @@ namespace AspectGenerator.FilterV2
 		/// key on its left but is no bare name (<c>returns: int or int[]</c>, <c>param: int or ref int</c>): the error
 		/// says that the key is lent to a name only, and how to write the value.
 		/// </summary>
-		static FilterExpressionSyntax Hint(FilterLineSyntax line, ErrorExpressionSyntax bad, string text, bool overridesIsKey)
+		static FilterExpressionSyntax Hint(FilterLineSyntax line, ErrorExpressionSyntax bad, string text)
 		{
 			if (bad.Error.Kind != FilterSyntaxErrorKind.Syntax || !bad.ErrorParts.IsEmpty)
 				return bad;
@@ -111,7 +111,7 @@ namespace AspectGenerator.FilterV2
 			if (left.StartsWith("-", StringComparison.Ordinal))
 				left = left.Substring(1);
 
-			var reading = FilterV2Reader.Read(left, overridesIsKey, hints: false);
+			var reading = FilterV2Reader.Read(left, hints: false);
 
 			if (reading.HasErrors || reading.Item is not { Lines: [{ Expression: var expression }] })
 				return bad;
@@ -119,11 +119,11 @@ namespace AspectGenerator.FilterV2
 			if (expression is OrExpressionSyntax chain)
 				expression = chain.Operands[chain.Operands.Length - 1];
 
-			if (expression is not KeyConditionSyntax { Key: var key } lender || key == FilterKey.Method || !Lends(key) || (key == FilterKey.Overrides && !overridesIsKey))
+			if (expression is not KeyConditionSyntax { Key: var key } lender || key == FilterKey.Method || !Lends(key))
 				return bad;
 
 			var keyed = left.Substring(lender.KeySpan.Start, lender.KeySpan.Length) + ": " + rest;
-			var value = FilterV2Reader.Read(keyed, overridesIsKey, hints: false);
+			var value = FilterV2Reader.Read(keyed, hints: false);
 
 			if (value.HasErrors || value.Item is not { Lines: [{ Minus: null, Expression: KeyConditionSyntax }] })
 				return bad;
@@ -133,7 +133,7 @@ namespace AspectGenerator.FilterV2
 		}
 
 		/// <summary>What the operands of the <c>or</c> chains of one line decided, and the facts the decisions read.</summary>
-		sealed class Pass(string text, bool overridesIsKey)
+		sealed class Pass(string text)
 		{
 			/// <summary>What a bare name is read as instead of a method name: a lent condition, or its error.</summary>
 			public readonly Dictionary<FilterSyntaxNode, FilterExpressionSyntax> Replacements = [];
@@ -160,8 +160,7 @@ namespace AspectGenerator.FilterV2
 					var lender = Keyed(left);
 					var inside = lender is { Key: not FilterKey.Method } ? lender : LastKey.TryGetValue(left, out var last) ? last : null;
 
-					// A key that is no key here is reported as such, and lends nothing.
-					if (inside is null || (inside.Key == FilterKey.Overrides && !overridesIsKey))
+					if (inside is null)
 						continue;
 
 					if (ReferenceEquals(leaf, operand) && ReferenceEquals(lender, inside))
@@ -375,10 +374,10 @@ namespace AspectGenerator.FilterV2
 			return quoted.Length <= QuoteLength ? quoted : quoted.Substring(0, QuoteLength / 2) + " … " + quoted.Substring(quoted.Length - QuoteLength / 2);
 		}
 
-		static FilterExpressionSyntax Apply(FilterExpressionSyntax root, string text, bool overridesIsKey)
+		static FilterExpressionSyntax Apply(FilterExpressionSyntax root, string text)
 		{
 			// The facts are gathered bottom up, without recursion: a tree is as deep as the brackets of the filter.
-			var pass  = new Pass(text, overridesIsKey);
+			var pass  = new Pass(text);
 			var ors   = new List<OrExpressionSyntax>();
 			var stack = new Stack<(FilterExpressionSyntax Node, bool Expanded)>();
 
@@ -451,8 +450,8 @@ namespace AspectGenerator.FilterV2
 
 		static bool Lends(FilterKey key)
 		{
-			return key is FilterKey.Namespace or FilterKey.Type or FilterKey.Attribute or FilterKey.Inherits or FilterKey.Implements
-				or FilterKey.Overrides or FilterKey.Returns or FilterKey.Param;
+			return key is FilterKey.Namespace or FilterKey.Type or FilterKey.Attribute or FilterKey.Inherits or FilterKey.Returns
+				or FilterKey.Param;
 		}
 
 		/// <summary>The tree with the replaced nodes in their places, built bottom up without recursion.</summary>

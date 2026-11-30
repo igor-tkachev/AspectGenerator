@@ -95,12 +95,13 @@ KeyCondition : @FilterExpressionSyntax
 	| key: ParamsKey    & ':' & ?=Lex.WrongListStart & Lex.RestOfAtom => @(WrongValue(parserSpan, key))
 	| legacy: LegacyKey & ':' & rest: Lex.RestOfValue => @(LegacyKey(parserSpan, legacy, rest))
 	| reserved: ReservedKey & ':' & rest: Lex.RestOfValue => @(ReservedKey(parserSpan, reserved, rest))
+	| merged: MergedKey & ':' & rest: Lex.RestOfValue => @(MergedKey(parserSpan, merged, rest))
 	| cased: CasedKey   & ':' & rest: Lex.RestOfValue => @(CasedKey(parserSpan, cased, rest))
 	| unknown: UnknownKey & ':' & Lex.RestOfAtom      => @(UnknownKey(parserSpan, unknown))
 
 NameKey     : @KeyToken = k: "namespace" => @(Key(k, parserSpan))
 TypeKey     : @KeyToken = k: ("type" | "attribute" | "inherits") => @(Key(k, parserSpan))
-MethodKey   : @KeyToken = k: ("method" | "implements" | "overrides") => @(Key(k, parserSpan))
+MethodKey   : @KeyToken = k: "method" => @(Key(k, parserSpan))
 ReturnsKey  : @KeyToken = k: "returns" => @(Key(k, parserSpan))
 ParamsKey   : @KeyToken = k: "params" => @(Key(k, parserSpan))
 ParamKey    : @KeyToken = k: "param" => @(Key(k, parserSpan))
@@ -114,6 +115,9 @@ LegacyKey   : @NameToken = k: ("contains" | "regex" | "pattern" | "fulltype" | "
 
 ReservedKey : @NameToken = k: ("within" | "assembly") => @(new NameToken(k, Span(parserSpan)))
 
+// The keys `inherits:` took the place of: reported with the condition to write instead; the words stay reserved.
+MergedKey   : @NameToken = k: ("implements" | "overrides") => @(new NameToken(k, Span(parserSpan)))
+
 // Keys are lowercase: an identifier with no uppercase letter before `:` is a key (`save: x` an unknown one), anything
 // else a compact signature (`Save: Task`). A known key whose value cannot be read is a syntax error in its value, not an
 // unknown key. A key written in another case (`Method:`, 1.1 read keys ignoring case) is reported with its spelling.
@@ -121,7 +125,7 @@ UnknownKey  : @NameToken = ?!KnownKey & k: Lex.Identifier & when @(IsLowercase(k
 
 CasedKey    : @NameToken = k: Lex.Identifier & when @(IsKeyInAnotherCase(k)) & ?=(':' & ?!':') => @(new NameToken(k, Span(parserSpan, k)))
 
-KnownKey = NameKey | TypeKey | MethodKey | ReturnsKey | ParamsKey | ParamKey | PropertyKey | LegacyKey | ReservedKey
+KnownKey = NameKey | TypeKey | MethodKey | ReturnsKey | ParamsKey | ParamKey | PropertyKey | LegacyKey | ReservedKey | MergedKey
 
 NameValue     : @FilterValueSyntax = v: CommonValue => v | p: Lex.NamePattern => p | k: Lex.KeywordName => k
 TypeValue     : @FilterValueSyntax = v: CommonValue => v | p: Lex.TypePattern => p | k: Lex.KeywordName => k

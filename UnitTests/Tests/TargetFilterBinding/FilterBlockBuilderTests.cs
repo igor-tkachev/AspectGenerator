@@ -247,9 +247,9 @@ namespace AspectGenerator.Tests.TargetFilterBinding
 		[TestMethod]
 		public void TheBlockNamesTheFactsItsConditionsReadTest()
 		{
-			static FactProperty Facts(string filter, CascadeLevel level = CascadeLevel.Aspect, bool? overridesIsKey = null)
+			static FactProperty Facts(string filter, CascadeLevel level = CascadeLevel.Aspect)
 			{
-				var block = overridesIsKey is { } isKey ? FilterBlockBuilder.Build(level, [filter], overridesIsKey: isKey) : FilterBlockBuilder.Build(level, [filter]);
+				var block = FilterBlockBuilder.Build(level, [filter]);
 
 				Assert.AreEqual(0, block.Diagnostics.Length, filter);
 
@@ -265,9 +265,10 @@ namespace AspectGenerator.Tests.TargetFilterBinding
 			Assert.AreEqual(FactProperty.Param,                                 Facts("param: int"));
 			Assert.AreEqual(FactProperty.Attribute,                             Facts("- attribute: NoLog"));
 			Assert.AreEqual(FactProperty.Inherits,                              Facts("inherits: Base"));
-			Assert.AreEqual(FactProperty.Implements | FactProperty.Overrides,   Facts("implements: Base.Save", overridesIsKey: false));
-			Assert.AreEqual(FactProperty.Implements | FactProperty.Method,      Facts("implements: Base.Save", overridesIsKey: true));
-			Assert.AreEqual(FactProperty.Overrides,                             Facts("overrides: Base.Save",  overridesIsKey: true));
+			Assert.AreEqual(FactProperty.Inherits,                              Facts("inherits: IHandler<*>"));
+			Assert.AreEqual(FactProperty.Inherits,                              Facts("inherits: **.Base"));
+			Assert.AreEqual(FactProperty.Inherits | FactProperty.Implements | FactProperty.Overrides, Facts("inherits: Base.Save"));
+			Assert.AreEqual(FactProperty.Inherits | FactProperty.Implements | FactProperty.Overrides, Facts("inherits: {Base, IRun.Run}"));
 			Assert.AreEqual(FactProperty.Accessibility | FactProperty.Static,   Facts("public static"));
 			Assert.AreEqual(FactProperty.Static,                                Facts("instance"));
 			Assert.AreEqual(FactProperty.Async | FactProperty.Virtuality,       Facts("async or sealed"));

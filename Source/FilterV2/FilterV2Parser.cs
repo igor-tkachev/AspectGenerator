@@ -55,7 +55,7 @@ namespace AspectGenerator.FilterV2
 
 			var lower = identifier.ToLowerInvariant();
 
-			return FilterV2Language.IsKey(lower) || lower is "contains" or "regex" or "pattern" or "fulltype" or "fullmethod" or "path" or "attributes" or "signature" or "within" or "assembly";
+			return FilterV2Language.IsKey(lower) || lower is "contains" or "regex" or "pattern" or "fulltype" or "fullmethod" or "path" or "attributes" or "signature" or "within" or "assembly" or "implements" or "overrides";
 		}
 
 		static ImmutableArray<T> Array<T>(T[]? items)
@@ -228,6 +228,29 @@ namespace AspectGenerator.FilterV2
 		static FilterExpressionSyntax ReservedKey(SourceSpan span, NameToken key, string rest)
 		{
 			return new ErrorExpressionSyntax(new FilterSyntaxError(FilterSyntaxErrorKind.Reserved, Trimmed(span, rest), $"'{key.Text}:' is reserved for a later version."));
+		}
+
+		/// <summary><c>implements:</c> and <c>overrides:</c>: <c>inherits:</c> with a method path says what they said.</summary>
+		static FilterExpressionSyntax MergedKey(SourceSpan span, NameToken key, string rest)
+		{
+			var value = rest.Trim();
+
+			// A name of one segment is a type to `inherits:`: the method takes a type part. `any` and a reference stay what they are.
+			var path = value switch
+			{
+				""                                            => "IHandler<*>.Handle",
+				"any"                                         => value,
+				"aspect.implements" or "aspect.overrides"     => "aspect.inherits",
+				"assembly.implements" or "assembly.overrides" => "assembly.inherits",
+				_ when value.IndexOf('.') < 0                 => "*." + value,
+				_                                             => value,
+			};
+
+			var instead = key.Text == "overrides"
+				? $"write 'inherits: {path}' for the method, its overrides and its implementations, 'inherits: {path} and override' for its overrides alone"
+				: $"write 'inherits: {path}' for the method, its implementations and its overrides";
+
+			return new ErrorExpressionSyntax(new FilterSyntaxError(FilterSyntaxErrorKind.UnknownKey, Trimmed(span, rest), $"'{key.Text}:' is now 'inherits:': {instead}."));
 		}
 
 		/// <summary>The span of a form that ends with <paramref name="rest"/>, without the white space it ends with.</summary>

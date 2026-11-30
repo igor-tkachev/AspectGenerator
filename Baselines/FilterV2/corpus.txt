@@ -75,10 +75,11 @@
 [keys] inherits: DataConnection
   Inherits: DataConnection
 [keys] implements: ICommandHandler<*>.Handle
-  Implements: ICommandHandler<*>.Handle
+  !UnknownKey
+  AG0221 0+37 'implements:' is now 'inherits:': write 'inherits: ICommandHandler<*>.Handle' for the method, its implementations and its overrides.
 [keys] overrides: Base.Save
-  Overrides: Base.Save
-  AG0221 0+9 Unknown key 'overrides:': 'implements:' matches a method that overrides a matching member as well as one that implements it.
+  !UnknownKey
+  AG0221 0+20 'overrides:' is now 'inherits:': write 'inherits: Base.Save' for the method, its overrides and its implementations, 'inherits: Base.Save and override' for its overrides alone.
 [keys] namespace : Shop
   Namespace: Shop
 [keys] method:Save

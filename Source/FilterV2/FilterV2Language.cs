@@ -14,8 +14,6 @@ namespace AspectGenerator.FilterV2
 		Param,
 		Attribute,
 		Inherits,
-		Implements,
-		Overrides,
 
 		// The properties written with words take their property name as a key, for `any` and references only.
 		Accessibility,
@@ -42,8 +40,6 @@ namespace AspectGenerator.FilterV2
 		Param,
 		Attribute,
 		Inherits,
-		Implements,
-		Overrides,
 		Accessibility,
 		Static,
 		Async,
@@ -106,14 +102,6 @@ namespace AspectGenerator.FilterV2
 	/// <summary>The vocabulary of the language and the choices it makes in one place.</summary>
 	internal static class FilterV2Language
 	{
-		/// <summary>
-		/// Whether <c>overrides:</c> is a key of its own. When it is not, <c>implements:</c> also matches a method that
-		/// overrides a matching member, and <c>overrides:</c> is reported as an unknown key that names
-		/// <c>implements:</c>. The word stays reserved either way, so that the choice can change without breaking a
-		/// filter that names it with <c>@</c>.
-		/// </summary>
-		public const bool OverridesIsKey = false;
-
 		static readonly Dictionary<string, FilterKey> _keys = new(StringComparer.Ordinal)
 		{
 			["namespace"]     = FilterKey.Namespace,
@@ -124,8 +112,6 @@ namespace AspectGenerator.FilterV2
 			["param"]         = FilterKey.Param,
 			["attribute"]     = FilterKey.Attribute,
 			["inherits"]      = FilterKey.Inherits,
-			["implements"]    = FilterKey.Implements,
-			["overrides"]     = FilterKey.Overrides,
 			["accessibility"] = FilterKey.Accessibility,
 			["static"]        = FilterKey.Static,
 			["async"]         = FilterKey.Async,
@@ -165,8 +151,6 @@ namespace AspectGenerator.FilterV2
 			["param"]         = FilterProperty.Param,
 			["attribute"]     = FilterProperty.Attribute,
 			["inherits"]      = FilterProperty.Inherits,
-			["implements"]    = FilterProperty.Implements,
-			["overrides"]     = FilterProperty.Overrides,
 			["accessibility"] = FilterProperty.Accessibility,
 			["static"]        = FilterProperty.Static,
 			["async"]         = FilterProperty.Async,
@@ -192,18 +176,9 @@ namespace AspectGenerator.FilterV2
 			return _words[text];
 		}
 
-		/// <summary>
-		/// The property a reference names, by its property name; <see langword="false"/> for any other text, and for
-		/// <c>overrides</c> unless it is a key of its own.
-		/// </summary>
-		public static bool TryGetProperty(string name, bool overridesIsKey, out FilterProperty property)
+		/// <summary>The property a reference names, by its property name; <see langword="false"/> for any other text.</summary>
+		public static bool TryGetProperty(string name, out FilterProperty property)
 		{
-			if (name == "overrides" && !overridesIsKey)
-			{
-				property = default;
-				return false;
-			}
-
 			return _properties.TryGetValue(name, out property);
 		}
 
@@ -221,8 +196,6 @@ namespace AspectGenerator.FilterV2
 				FilterKey.Param         => FilterProperty.Param,
 				FilterKey.Attribute     => FilterProperty.Attribute,
 				FilterKey.Inherits      => FilterProperty.Inherits,
-				FilterKey.Implements    => FilterProperty.Implements,
-				FilterKey.Overrides     => FilterProperty.Overrides,
 				FilterKey.Accessibility => FilterProperty.Accessibility,
 				FilterKey.Static        => FilterProperty.Static,
 				FilterKey.Async         => FilterProperty.Async,
@@ -273,8 +246,6 @@ namespace AspectGenerator.FilterV2
 				FilterProperty.Param         => "param",
 				FilterProperty.Attribute     => "attribute",
 				FilterProperty.Inherits      => "inherits",
-				FilterProperty.Implements    => "implements",
-				FilterProperty.Overrides     => "overrides",
 				FilterProperty.Accessibility => "accessibility",
 				FilterProperty.Static        => "static",
 				FilterProperty.Async         => "async",

@@ -50,7 +50,7 @@ namespace AspectGenerator.Tests.FilterV2Contract
 			Reads("attribute: A or B",                "or{Attribute: A, Attribute: B}");
 			Reads("param: int or string",             "or{Param: int, Param: string}");
 			Reads("inherits: IFoo or IBar",           "or{Inherits: IFoo, Inherits: IBar}");
-			Reads("implements: IFoo.Run or IBar.Run", "or{Implements: IFoo.Run, Implements: IBar.Run}");
+			Reads("inherits: IFoo.Run or IBar.Run", "or{Inherits: IFoo.Run, Inherits: IBar.Run}");
 			Reads("type: assembly.location or B",     "or{Type: assembly->location, Type: B}");
 			Reads("- type: A or B",                   "- or{Type: A, Type: B}");
 			Reads("(type: A or B) and public",        "and{(or{Type: A, Type: B}), [Public]}");
@@ -223,8 +223,8 @@ namespace AspectGenerator.Tests.FilterV2Contract
 		[TestMethod]
 		public void LentValueIsTheKeyedValueMovedTest()
 		{
-			string[] keys   = ["namespace", "type", "attribute", "inherits", "implements", "returns", "param"];
-			string[] values = ["A", "*", "**.A", "global::A.B", "@static", "\"<Main>$\"", "{A,B}C", "A.{B,C}", "List<int>", "Dictionary<*,List<int?>>", "A<(int, string)>", "A<{int[],string}>", "A<delegate*<int, void>>", "int"];
+			string[] keys   = ["namespace", "type", "attribute", "inherits", "returns", "param"];
+			string[] values = ["A", "*", "**.A", "global::A.B", "@static", "\"<Main>$\"", "{A,B}C", "A.{B,C}", "List<int>", "Dictionary<*,List<int?>>", "A<(int, string)>", "A<{int[],string}>", "A<delegate*<int, void>>", "int", "IFoo<*>.Run"];
 			var    checkedPairs = 0;
 
 			foreach (var key in keys)

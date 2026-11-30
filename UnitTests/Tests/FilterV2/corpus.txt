@@ -39,8 +39,8 @@ keys	attribute: Obsolete	Line@0+19 [Condition@0+19] !{}
 keys	attribute: ObsoleteAttribute	Line@0+28 [Condition@0+28] !{}
 keys	attribute: System.ObsoleteAttribute	Line@0+35 [Condition@0+35] !{}
 keys	inherits: DataConnection	Line@0+24 [Condition@0+24] !{}
-keys	implements: ICommandHandler<*>.Handle	Line@0+37 [Condition@0+37] !{}
-keys	overrides: Base.Save	Line@0+20 [Condition@0+20] !{}
+keys	implements: ICommandHandler<*>.Handle	Line@0+37 [Condition@0+37] !{}	Line@0+37 [] !{UnknownKey}	'inherits:' took the place of 'implements:'; the key is an error that writes the condition with it
+keys	overrides: Base.Save	Line@0+20 [Condition@0+20] !{}	Line@0+20 [] !{UnknownKey}	'inherits:' took the place of 'overrides:'; the key is an error that writes the condition with it
 keys	namespace : Shop	Line@0+16 [Condition@0+16] !{}
 keys	method:Save	Line@0+11 [Condition@0+11] !{}
 words	public	Line@0+6 [Words@0+6] !{}

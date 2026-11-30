@@ -248,503 +248,513 @@ namespace AspectGenerator.FilterV2
                                                            (ReservedKey(parserSpan, reserved, rest));
 #line default
 
-		static FilterExpressionSyntax New11_DotGram_KeyCondition(SourceSpan parserSpan, string rest, NameToken cased) =>
+		static FilterExpressionSyntax New11_DotGram_KeyCondition(SourceSpan parserSpan, string rest, NameToken merged) =>
 #line 98 "../../FilterV2/FilterV2.gram"
+                                                       (MergedKey(parserSpan, merged, rest));
+#line default
+
+		static FilterExpressionSyntax New12_DotGram_KeyCondition(SourceSpan parserSpan, string rest, NameToken cased) =>
+#line 99 "../../FilterV2/FilterV2.gram"
                                                        (CasedKey(parserSpan, cased, rest));
 #line default
 
-		static FilterExpressionSyntax New12_DotGram_KeyCondition(SourceSpan parserSpan, NameToken unknown) =>
-#line 99 "../../FilterV2/FilterV2.gram"
+		static FilterExpressionSyntax New13_DotGram_KeyCondition(SourceSpan parserSpan, NameToken unknown) =>
+#line 100 "../../FilterV2/FilterV2.gram"
                                                        (UnknownKey(parserSpan, unknown));
 #line default
 
 		static KeyToken New_DotGram_NameKey(SourceSpan parserSpan, string k) =>
-#line 101 "../../FilterV2/FilterV2.gram"
+#line 102 "../../FilterV2/FilterV2.gram"
                                              (Key(k, parserSpan));
 #line default
 
 		static KeyToken New_DotGram_TypeKey(SourceSpan parserSpan, string k) =>
-#line 102 "../../FilterV2/FilterV2.gram"
+#line 103 "../../FilterV2/FilterV2.gram"
                                                                      (Key(k, parserSpan));
 #line default
 
 		static KeyToken New_DotGram_MethodKey(SourceSpan parserSpan, string k) =>
-#line 103 "../../FilterV2/FilterV2.gram"
-                                                                         (Key(k, parserSpan));
+#line 104 "../../FilterV2/FilterV2.gram"
+                                          (Key(k, parserSpan));
 #line default
 
 		static KeyToken New_DotGram_ReturnsKey(SourceSpan parserSpan, string k) =>
-#line 104 "../../FilterV2/FilterV2.gram"
+#line 105 "../../FilterV2/FilterV2.gram"
                                            (Key(k, parserSpan));
 #line default
 
 		static KeyToken New_DotGram_ParamsKey(SourceSpan parserSpan, string k) =>
-#line 105 "../../FilterV2/FilterV2.gram"
+#line 106 "../../FilterV2/FilterV2.gram"
                                           (Key(k, parserSpan));
 #line default
 
 		static KeyToken New_DotGram_ParamKey(SourceSpan parserSpan, string k) =>
-#line 106 "../../FilterV2/FilterV2.gram"
+#line 107 "../../FilterV2/FilterV2.gram"
                                          (Key(k, parserSpan));
 #line default
 
 		static KeyToken New_DotGram_PropertyKey(SourceSpan parserSpan, string k) =>
-#line 110 "../../FilterV2/FilterV2.gram"
+#line 111 "../../FilterV2/FilterV2.gram"
      (Key(k, parserSpan));
 #line default
 
 		static NameToken New_DotGram_LegacyKey(SourceSpan parserSpan, string k) =>
-#line 113 "../../FilterV2/FilterV2.gram"
+#line 114 "../../FilterV2/FilterV2.gram"
      (new NameToken(k, Span(parserSpan)));
 #line default
 
 		static NameToken New_DotGram_ReservedKey(SourceSpan parserSpan, string k) =>
-#line 115 "../../FilterV2/FilterV2.gram"
+#line 116 "../../FilterV2/FilterV2.gram"
                                                           (new NameToken(k, Span(parserSpan)));
 #line default
 
+		static NameToken New_DotGram_MergedKey(SourceSpan parserSpan, string k) =>
+#line 119 "../../FilterV2/FilterV2.gram"
+                                                               (new NameToken(k, Span(parserSpan)));
+#line default
+
 		static NameToken New_DotGram_UnknownKey(SourceSpan parserSpan, string k) =>
-#line 120 "../../FilterV2/FilterV2.gram"
+#line 124 "../../FilterV2/FilterV2.gram"
                                                                                                          (new NameToken(k, Span(parserSpan, k)));
 #line default
 
 		static NameToken New_DotGram_CasedKey(SourceSpan parserSpan, string k) =>
-#line 122 "../../FilterV2/FilterV2.gram"
+#line 126 "../../FilterV2/FilterV2.gram"
                                                                                                    (new NameToken(k, Span(parserSpan, k)));
 #line default
 
 		static FilterValueSyntax New_DotGram_NameValue(FilterValueSyntax v) =>
-#line 126 "../../FilterV2/FilterV2.gram"
+#line 130 "../../FilterV2/FilterV2.gram"
                                                        v;
 #line default
 
 		static FilterValueSyntax New1_DotGram_NameValue(NamePatternSyntax p) =>
-#line 126 "../../FilterV2/FilterV2.gram"
+#line 130 "../../FilterV2/FilterV2.gram"
                                                                                  p;
 #line default
 
 		static FilterValueSyntax New2_DotGram_NameValue(FilterValueSyntax k) =>
-#line 126 "../../FilterV2/FilterV2.gram"
+#line 130 "../../FilterV2/FilterV2.gram"
                                                                                                            k;
 #line default
 
 		static FilterValueSyntax New_DotGram_TypeValue(FilterValueSyntax v) =>
-#line 127 "../../FilterV2/FilterV2.gram"
+#line 131 "../../FilterV2/FilterV2.gram"
                                                        v;
 #line default
 
 		static FilterValueSyntax New1_DotGram_TypeValue(TypePatternSyntax p) =>
-#line 127 "../../FilterV2/FilterV2.gram"
+#line 131 "../../FilterV2/FilterV2.gram"
                                                                                  p;
 #line default
 
 		static FilterValueSyntax New2_DotGram_TypeValue(FilterValueSyntax k) =>
-#line 127 "../../FilterV2/FilterV2.gram"
+#line 131 "../../FilterV2/FilterV2.gram"
                                                                                                            k;
 #line default
 
 		static FilterValueSyntax New_DotGram_ReturnsValue(FilterValueSyntax v) =>
-#line 128 "../../FilterV2/FilterV2.gram"
+#line 132 "../../FilterV2/FilterV2.gram"
                                                        v;
 #line default
 
 		static FilterValueSyntax New1_DotGram_ReturnsValue(ReturnsPatternSyntax p) =>
-#line 128 "../../FilterV2/FilterV2.gram"
+#line 132 "../../FilterV2/FilterV2.gram"
                                                                                  p;
 #line default
 
 		static FilterValueSyntax New_DotGram_ParamsValue(FilterValueSyntax v) =>
-#line 129 "../../FilterV2/FilterV2.gram"
+#line 133 "../../FilterV2/FilterV2.gram"
                                                        v;
 #line default
 
 		static FilterValueSyntax New1_DotGram_ParamsValue(ParameterListPatternSyntax p) =>
-#line 129 "../../FilterV2/FilterV2.gram"
+#line 133 "../../FilterV2/FilterV2.gram"
                                                                                  p;
 #line default
 
 		static FilterValueSyntax New_DotGram_ParamValue(FilterValueSyntax v) =>
-#line 130 "../../FilterV2/FilterV2.gram"
+#line 134 "../../FilterV2/FilterV2.gram"
                                                        v;
 #line default
 
 		static FilterValueSyntax New1_DotGram_ParamValue(ParameterPatternSyntax p) =>
-#line 130 "../../FilterV2/FilterV2.gram"
+#line 134 "../../FilterV2/FilterV2.gram"
                                                                                  p;
 #line default
 
 		static FilterValueSyntax New_DotGram_CommonValue(SourceSpan parserSpan) =>
-#line 133 "../../FilterV2/FilterV2.gram"
+#line 137 "../../FilterV2/FilterV2.gram"
                                (new AnyValueSyntax(Span(parserSpan)));
 #line default
 
 		static FilterValueSyntax New1_DotGram_CommonValue(ReferenceSyntax r) =>
-#line 134 "../../FilterV2/FilterV2.gram"
+#line 138 "../../FilterV2/FilterV2.gram"
                               r;
 #line default
 
 		static ReferenceSyntax New_DotGram_Reference(SourceSpan parserSpan, string level, NameToken target) =>
-#line 138 "../../FilterV2/FilterV2.gram"
+#line 142 "../../FilterV2/FilterV2.gram"
                                                                                         (Reference(parserSpan, level, target));
 #line default
 
 		static FilterExpressionSyntax New_DotGram_WordsOrSignature(SourceSpan parserSpan, WordSyntax first, WordSyntax[] more, SignatureSyntax? signature) =>
-#line 144 "../../FilterV2/FilterV2.gram"
+#line 148 "../../FilterV2/FilterV2.gram"
                                                          (Words(parserSpan, first, more, signature));
 #line default
 
 		static FilterExpressionSyntax New1_DotGram_WordsOrSignature(SourceSpan parserSpan, SignatureSyntax signature) =>
-#line 145 "../../FilterV2/FilterV2.gram"
+#line 149 "../../FilterV2/FilterV2.gram"
                                                         (Words(parserSpan, null, null, signature));
 #line default
 
 		static WordSyntax New_DotGram_Word(SourceSpan parserSpan) =>
-#line 150 "../../FilterV2/FilterV2.gram"
+#line 154 "../../FilterV2/FilterV2.gram"
                                                     (new WordSyntax(Span(parserSpan), FilterWord.ProtectedInternal));
 #line default
 
 		static WordSyntax New1_DotGram_Word(SourceSpan parserSpan) =>
-#line 151 "../../FilterV2/FilterV2.gram"
+#line 155 "../../FilterV2/FilterV2.gram"
                                                     (new WordSyntax(Span(parserSpan), FilterWord.ProtectedInternal));
 #line default
 
 		static WordSyntax New2_DotGram_Word(SourceSpan parserSpan) =>
-#line 152 "../../FilterV2/FilterV2.gram"
+#line 156 "../../FilterV2/FilterV2.gram"
                                                     (new WordSyntax(Span(parserSpan), FilterWord.PrivateProtected));
 #line default
 
 		static WordSyntax New3_DotGram_Word(SourceSpan parserSpan) =>
-#line 153 "../../FilterV2/FilterV2.gram"
+#line 157 "../../FilterV2/FilterV2.gram"
                                                     (new WordSyntax(Span(parserSpan), FilterWord.PrivateProtected));
 #line default
 
 		static WordSyntax New4_DotGram_Word(SourceSpan parserSpan, string w) =>
-#line 157 "../../FilterV2/FilterV2.gram"
+#line 161 "../../FilterV2/FilterV2.gram"
                                   (new WordSyntax(Span(parserSpan), FilterV2Language.Word(w)));
 #line default
 
 		static WordSyntax New5_DotGram_Word(SourceSpan parserSpan, string w) =>
-#line 159 "../../FilterV2/FilterV2.gram"
+#line 163 "../../FilterV2/FilterV2.gram"
                                   (ReservedWord(parserSpan, w));
 #line default
 
 		static SignatureSyntax New_DotGram_Signature(SourceSpan parserSpan, NamePatternSyntax name, ParameterListPatternSyntax? parameters, TypePatternSyntax? returns) =>
-#line 164 "../../FilterV2/FilterV2.gram"
+#line 168 "../../FilterV2/FilterV2.gram"
      (new SignatureSyntax(Span(parserSpan), name, parameters, returns));
 #line default
 
 		static ParameterListPatternSyntax New_DotGram_SignatureParameters(ParameterListPatternSyntax list) =>
-#line 166 "../../FilterV2/FilterV2.gram"
+#line 170 "../../FilterV2/FilterV2.gram"
                                                                                     list;
 #line default
 
 		static TypePatternSyntax New_DotGram_SignatureReturns(TypePatternSyntax type) =>
-#line 168 "../../FilterV2/FilterV2.gram"
+#line 172 "../../FilterV2/FilterV2.gram"
                                                                                          type;
 #line default
 
 		static FilterExpressionSyntax New_DotGram_ReservedLiteral(SourceSpan parserSpan) =>
-#line 171 "../../FilterV2/FilterV2.gram"
+#line 175 "../../FilterV2/FilterV2.gram"
                                                                      (ReservedLiteral(parserSpan));
 #line default
 
 		static NameToken New_DotGram_Lex_ReferenceTarget(SourceSpan parserSpan, string t) =>
-#line 225 "../../FilterV2/FilterV2.gram"
+#line 229 "../../FilterV2/FilterV2.gram"
                                                                                                              (new NameToken(t, Span(parserSpan)));
 #line default
 
 		static NamePatternSyntax New_DotGram_Lex_NamePattern(SourceSpan parserSpan, NamePatternSyntax name, SpanToken? question) =>
-#line 228 "../../FilterV2/FilterV2.gram"
+#line 232 "../../FilterV2/FilterV2.gram"
                                                                            (QuestionAfterName(parserSpan, name, question));
 #line default
 
 		static SpanToken New_DotGram_Lex_Question(SourceSpan parserSpan) =>
-#line 230 "../../FilterV2/FilterV2.gram"
+#line 234 "../../FilterV2/FilterV2.gram"
                                  (new SpanToken(Span(parserSpan)));
 #line default
 
 		static NamePatternSyntax New_DotGram_Lex_Dotted(SourceSpan parserSpan, SpanToken? global, NameSegmentSyntax first, NameSegmentSyntax[] more) =>
-#line 232 "../../FilterV2/FilterV2.gram"
+#line 236 "../../FilterV2/FilterV2.gram"
                                                                                                  (Name(parserSpan, global, first, more));
 #line default
 
 		static NameSegmentSyntax New_DotGram_Lex_NextSegment(NameSegmentSyntax segment) =>
-#line 236 "../../FilterV2/FilterV2.gram"
+#line 240 "../../FilterV2/FilterV2.gram"
                             segment;
 #line default
 
 		static NameSegmentSyntax New1_DotGram_Lex_NextSegment(SourceSpan parserSpan, string word) =>
-#line 237 "../../FilterV2/FilterV2.gram"
+#line 241 "../../FilterV2/FilterV2.gram"
                              (KeywordSegment(parserSpan, word));
 #line default
 
 		static FilterValueSyntax New_DotGram_Lex_KeywordName(SourceSpan parserSpan, string word) =>
-#line 240 "../../FilterV2/FilterV2.gram"
+#line 244 "../../FilterV2/FilterV2.gram"
                                                       (KeywordName(parserSpan, word));
 #line default
 
 		static SpanToken New_DotGram_Lex_Global(SourceSpan parserSpan) =>
-#line 242 "../../FilterV2/FilterV2.gram"
+#line 246 "../../FilterV2/FilterV2.gram"
                                       (new SpanToken(Span(parserSpan)));
 #line default
 
 		static NameSegmentSyntax New_DotGram_Lex_Segment(SourceSpan parserSpan) =>
-#line 245 "../../FilterV2/FilterV2.gram"
+#line 249 "../../FilterV2/FilterV2.gram"
                                                    (new NameSegmentSyntax(Span(parserSpan), true, ImmutableArray<NamePartSyntax>.Empty, null));
 #line default
 
 		static NameSegmentSyntax New1_DotGram_Lex_Segment(SourceSpan parserSpan, NamePartSyntax[] parts, TypeArgumentsSyntax? args) =>
-#line 246 "../../FilterV2/FilterV2.gram"
+#line 250 "../../FilterV2/FilterV2.gram"
                                                     (Segment(parserSpan, parts, args));
 #line default
 
 		static NamePartSyntax New_DotGram_Lex_Part(SourceSpan parserSpan, string name) =>
-#line 249 "../../FilterV2/FilterV2.gram"
+#line 253 "../../FilterV2/FilterV2.gram"
                                                     (NamePartSyntax.Name(Span(parserSpan), name));
 #line default
 
 		static NamePartSyntax New1_DotGram_Lex_Part(SourceSpan parserSpan, string name) =>
-#line 250 "../../FilterV2/FilterV2.gram"
+#line 254 "../../FilterV2/FilterV2.gram"
                                                     (NamePartSyntax.Name(Span(parserSpan), name));
 #line default
 
 		static NamePartSyntax New2_DotGram_Lex_Part(SourceSpan parserSpan) =>
-#line 251 "../../FilterV2/FilterV2.gram"
+#line 255 "../../FilterV2/FilterV2.gram"
                                                     (NamePartSyntax.Star(Span(parserSpan)));
 #line default
 
 		static NamePartSyntax New3_DotGram_Lex_Part(SourceSpan parserSpan) =>
-#line 252 "../../FilterV2/FilterV2.gram"
+#line 256 "../../FilterV2/FilterV2.gram"
                                                     (GlobstarInSegment(parserSpan));
 #line default
 
 		static NamePartSyntax New4_DotGram_Lex_Part(NamePartSyntax alt) =>
-#line 253 "../../FilterV2/FilterV2.gram"
+#line 257 "../../FilterV2/FilterV2.gram"
                                                    alt;
 #line default
 
 		static NamePartSyntax New5_DotGram_Lex_Part(NamePartSyntax q) =>
-#line 254 "../../FilterV2/FilterV2.gram"
+#line 258 "../../FilterV2/FilterV2.gram"
                                                    q;
 #line default
 
 		static NamePartSyntax New6_DotGram_Lex_Part(SourceSpan parserSpan) =>
-#line 255 "../../FilterV2/FilterV2.gram"
+#line 259 "../../FilterV2/FilterV2.gram"
                                                     (LegacyEscape(parserSpan));
 #line default
 
 		static NamePartSyntax New7_DotGram_Lex_Part(SourceSpan parserSpan) =>
-#line 256 "../../FilterV2/FilterV2.gram"
+#line 260 "../../FilterV2/FilterV2.gram"
                                                     (QuestionInName(parserSpan));
 #line default
 
 		static NamePartSyntax New_DotGram_Lex_NameAlternatives(SourceSpan parserSpan, NamePatternSyntax first, NamePatternSyntax[] more) =>
-#line 259 "../../FilterV2/FilterV2.gram"
+#line 263 "../../FilterV2/FilterV2.gram"
                                                                               (Alternatives(parserSpan, first, more));
 #line default
 
 		static NamePartSyntax New1_DotGram_Lex_NameAlternatives(SourceSpan parserSpan) =>
-#line 260 "../../FilterV2/FilterV2.gram"
+#line 264 "../../FilterV2/FilterV2.gram"
                                                                                  (EmptyAlternatives(parserSpan));
 #line default
 
 		static NamePartSyntax New_DotGram_Lex_Quoted(SourceSpan parserSpan, string text) =>
-#line 262 "../../FilterV2/FilterV2.gram"
+#line 266 "../../FilterV2/FilterV2.gram"
                                                                                                                (Quoted(parserSpan, text));
 #line default
 
 		static TypeArgumentsSyntax New_DotGram_Lex_TypeArgs(SourceSpan parserSpan, TypePatternSyntax first, TypePatternSyntax[] more) =>
-#line 265 "../../FilterV2/FilterV2.gram"
+#line 269 "../../FilterV2/FilterV2.gram"
                                                                                         (TypeArguments(parserSpan, first, more));
 #line default
 
 		static TypeArgumentsSyntax New1_DotGram_Lex_TypeArgs(string parserText, SourceSpan parserSpan) =>
-#line 266 "../../FilterV2/FilterV2.gram"
+#line 270 "../../FilterV2/FilterV2.gram"
                                                                                            (OpenGeneric(parserSpan, parserText));
 #line default
 
 		static TypePatternSyntax New_DotGram_Lex_TypePattern(SourceSpan parserSpan, TypeCoreSyntax core, TypeSuffixSyntax[] suffixes) =>
-#line 269 "../../FilterV2/FilterV2.gram"
+#line 273 "../../FilterV2/FilterV2.gram"
                                                                                (new TypePatternSyntax(Span(parserSpan), core, Array(suffixes)));
 #line default
 
 		static TypeSuffixSyntax New_DotGram_Lex_TypeSuffix(SourceSpan parserSpan, string commas) =>
-#line 272 "../../FilterV2/FilterV2.gram"
+#line 276 "../../FilterV2/FilterV2.gram"
                                                  (Rank(parserSpan, commas));
 #line default
 
 		static TypeSuffixSyntax New1_DotGram_Lex_TypeSuffix(SourceSpan parserSpan) =>
-#line 273 "../../FilterV2/FilterV2.gram"
+#line 277 "../../FilterV2/FilterV2.gram"
                                                  (new TypeSuffixSyntax(Span(parserSpan), 0));
 #line default
 
 		static TypeCoreSyntax New_DotGram_Lex_TypeCore(TypeCoreSyntax f) =>
-#line 279 "../../FilterV2/FilterV2.gram"
+#line 283 "../../FilterV2/FilterV2.gram"
                            f;
 #line default
 
 		static TypeCoreSyntax New1_DotGram_Lex_TypeCore(TypeCoreSyntax t) =>
-#line 280 "../../FilterV2/FilterV2.gram"
+#line 284 "../../FilterV2/FilterV2.gram"
                            t;
 #line default
 
 		static TypeCoreSyntax New2_DotGram_Lex_TypeCore(TypeCoreSyntax b) =>
-#line 281 "../../FilterV2/FilterV2.gram"
+#line 285 "../../FilterV2/FilterV2.gram"
                            b;
 #line default
 
 		static TypeCoreSyntax New3_DotGram_Lex_TypeCore(NamePatternSyntax d) =>
-#line 282 "../../FilterV2/FilterV2.gram"
+#line 286 "../../FilterV2/FilterV2.gram"
                             (new NamedTypeSyntax(d));
 #line default
 
 		static TypeCoreSyntax New_DotGram_Lex_BracedType(SourceSpan parserSpan, TypePatternSyntax first, TypePatternSyntax[] more, SpanToken close, NameTailToken tail) =>
-#line 286 "../../FilterV2/FilterV2.gram"
+#line 290 "../../FilterV2/FilterV2.gram"
         (Braced(parserSpan, first, more, close, tail));
 #line default
 
 		static TypeCoreSyntax New1_DotGram_Lex_BracedType(SourceSpan parserSpan, SpanToken close, NameTailToken tail) =>
-#line 288 "../../FilterV2/FilterV2.gram"
+#line 292 "../../FilterV2/FilterV2.gram"
         (Braced(parserSpan, null, null, close, tail));
 #line default
 
 		static SpanToken New_DotGram_Lex_Close(SourceSpan parserSpan) =>
-#line 290 "../../FilterV2/FilterV2.gram"
+#line 294 "../../FilterV2/FilterV2.gram"
                               (new SpanToken(Span(parserSpan)));
 #line default
 
 		static NameTailToken New_DotGram_Lex_NameTail(SourceSpan parserSpan, NamePartSyntax[] parts, TypeArgumentsSyntax? args, NameSegmentSyntax[] more) =>
-#line 293 "../../FilterV2/FilterV2.gram"
+#line 297 "../../FilterV2/FilterV2.gram"
                                                                                              (new NameTailToken(Span(parserSpan), Array(parts), args, Array(more)));
 #line default
 
 		static TypeCoreSyntax New_DotGram_Lex_Tuple(SourceSpan parserSpan, TypePatternSyntax first, TypePatternSyntax[] more) =>
-#line 296 "../../FilterV2/FilterV2.gram"
+#line 300 "../../FilterV2/FilterV2.gram"
                                                                                         (new TupleTypeSyntax(Span(parserSpan), List(first, more)));
 #line default
 
 		static TypeCoreSyntax New_DotGram_Lex_FunctionPointer(SourceSpan parserSpan, CallingConventionToken? convention, FunctionPointerParameterSyntax first, FunctionPointerParameterSyntax[] more) =>
-#line 302 "../../FilterV2/FilterV2.gram"
+#line 306 "../../FilterV2/FilterV2.gram"
       (FunctionPointer(parserSpan, convention, first, more));
 #line default
 
 		static CallingConventionToken New_DotGram_Lex_CallingConvention(string kind, string first, string[] more) =>
-#line 306 "../../FilterV2/FilterV2.gram"
+#line 310 "../../FilterV2/FilterV2.gram"
                                         (Convention(kind, first, more));
 #line default
 
 		static CallingConventionToken New1_DotGram_Lex_CallingConvention(string kind) =>
-#line 307 "../../FilterV2/FilterV2.gram"
+#line 311 "../../FilterV2/FilterV2.gram"
                                         (Convention(kind, null, null));
 #line default
 
 		static string New_DotGram_Lex_ConventionName(string name) =>
-#line 309 "../../FilterV2/FilterV2.gram"
+#line 313 "../../FilterV2/FilterV2.gram"
                                                   (name);
 #line default
 
 		static FunctionPointerParameterSyntax New_DotGram_Lex_FunctionPointerParameter(SourceSpan parserSpan, FilterParameterModifier modifier, TypePatternSyntax type) =>
-#line 312 "../../FilterV2/FilterV2.gram"
+#line 316 "../../FilterV2/FilterV2.gram"
                                                                     (new FunctionPointerParameterSyntax(Span(parserSpan), modifier, type));
 #line default
 
 		static FunctionPointerParameterSyntax New1_DotGram_Lex_FunctionPointerParameter(SourceSpan parserSpan, TypePatternSyntax type) =>
-#line 313 "../../FilterV2/FilterV2.gram"
+#line 317 "../../FilterV2/FilterV2.gram"
                                                                     (new FunctionPointerParameterSyntax(Span(parserSpan), null, type));
 #line default
 
 		static FilterParameterModifier New_DotGram_Lex_FunctionPointerModifier() =>
-#line 316 "../../FilterV2/FilterV2.gram"
+#line 320 "../../FilterV2/FilterV2.gram"
                                  (FilterParameterModifier.RefReadonly);
 #line default
 
 		static FilterParameterModifier New1_DotGram_Lex_FunctionPointerModifier() =>
-#line 317 "../../FilterV2/FilterV2.gram"
+#line 321 "../../FilterV2/FilterV2.gram"
                                  (FilterParameterModifier.Ref);
 #line default
 
 		static FilterParameterModifier New2_DotGram_Lex_FunctionPointerModifier() =>
-#line 318 "../../FilterV2/FilterV2.gram"
+#line 322 "../../FilterV2/FilterV2.gram"
                                  (FilterParameterModifier.In);
 #line default
 
 		static FilterParameterModifier New3_DotGram_Lex_FunctionPointerModifier() =>
-#line 319 "../../FilterV2/FilterV2.gram"
+#line 323 "../../FilterV2/FilterV2.gram"
                                  (FilterParameterModifier.Out);
 #line default
 
 		static ReturnsPatternSyntax New_DotGram_Lex_Returns(SourceSpan parserSpan, TypePatternSyntax type) =>
-#line 322 "../../FilterV2/FilterV2.gram"
+#line 326 "../../FilterV2/FilterV2.gram"
                                                            (new ReturnsPatternSyntax(Span(parserSpan), FilterRefKind.RefReadonly, type));
 #line default
 
 		static ReturnsPatternSyntax New1_DotGram_Lex_Returns(SourceSpan parserSpan, TypePatternSyntax type) =>
-#line 323 "../../FilterV2/FilterV2.gram"
+#line 327 "../../FilterV2/FilterV2.gram"
                                                            (new ReturnsPatternSyntax(Span(parserSpan), FilterRefKind.Ref, type));
 #line default
 
 		static ReturnsPatternSyntax New2_DotGram_Lex_Returns(SourceSpan parserSpan, TypePatternSyntax type) =>
-#line 324 "../../FilterV2/FilterV2.gram"
+#line 328 "../../FilterV2/FilterV2.gram"
                                                            (new ReturnsPatternSyntax(Span(parserSpan), FilterRefKind.Any, type));
 #line default
 
 		static ParameterListPatternSyntax New_DotGram_Lex_ParamList(SourceSpan parserSpan, ParameterPatternSyntax first, ParameterPatternSyntax[] more) =>
-#line 327 "../../FilterV2/FilterV2.gram"
+#line 331 "../../FilterV2/FilterV2.gram"
                                                                             (Parameters(parserSpan, first, more));
 #line default
 
 		static ParameterListPatternSyntax New1_DotGram_Lex_ParamList(SourceSpan parserSpan) =>
-#line 328 "../../FilterV2/FilterV2.gram"
+#line 332 "../../FilterV2/FilterV2.gram"
                                                                                (Parameters(parserSpan, null, null));
 #line default
 
 		static ParameterPatternSyntax New_DotGram_Lex_Param(SourceSpan parserSpan) =>
-#line 331 "../../FilterV2/FilterV2.gram"
+#line 335 "../../FilterV2/FilterV2.gram"
                                                (LegacyAnyRun(parserSpan));
 #line default
 
 		static ParameterPatternSyntax New1_DotGram_Lex_Param(SourceSpan parserSpan) =>
-#line 332 "../../FilterV2/FilterV2.gram"
+#line 336 "../../FilterV2/FilterV2.gram"
                                                (new ParameterPatternSyntax(Span(parserSpan), ParameterPatternKind.AnyRun, default, null));
 #line default
 
 		static ParameterPatternSyntax New2_DotGram_Lex_Param(SourceSpan parserSpan) =>
-#line 333 "../../FilterV2/FilterV2.gram"
+#line 337 "../../FilterV2/FilterV2.gram"
                                                (new ParameterPatternSyntax(Span(parserSpan), ParameterPatternKind.AnyOne, default, null));
 #line default
 
 		static ParameterPatternSyntax New3_DotGram_Lex_Param(SourceSpan parserSpan, FilterParameterModifier[] modifiers, TypePatternSyntax type) =>
-#line 334 "../../FilterV2/FilterV2.gram"
+#line 338 "../../FilterV2/FilterV2.gram"
                                                       (new ParameterPatternSyntax(Span(parserSpan), ParameterPatternKind.Typed, Array(modifiers), type));
 #line default
 
 		static FilterParameterModifier New_DotGram_Lex_ParamModifier() =>
-#line 337 "../../FilterV2/FilterV2.gram"
+#line 341 "../../FilterV2/FilterV2.gram"
                                        (FilterParameterModifier.RefReadonly);
 #line default
 
 		static FilterParameterModifier New1_DotGram_Lex_ParamModifier() =>
-#line 338 "../../FilterV2/FilterV2.gram"
+#line 342 "../../FilterV2/FilterV2.gram"
                                        (FilterParameterModifier.Ref);
 #line default
 
 		static FilterParameterModifier New2_DotGram_Lex_ParamModifier() =>
-#line 339 "../../FilterV2/FilterV2.gram"
+#line 343 "../../FilterV2/FilterV2.gram"
                                        (FilterParameterModifier.Out);
 #line default
 
 		static FilterParameterModifier New3_DotGram_Lex_ParamModifier() =>
-#line 340 "../../FilterV2/FilterV2.gram"
+#line 344 "../../FilterV2/FilterV2.gram"
                                        (FilterParameterModifier.In);
 #line default
 
 		static FilterParameterModifier New4_DotGram_Lex_ParamModifier() =>
-#line 341 "../../FilterV2/FilterV2.gram"
+#line 345 "../../FilterV2/FilterV2.gram"
                                        (FilterParameterModifier.Params);
 #line default
 
 		static FilterParameterModifier New5_DotGram_Lex_ParamModifier() =>
-#line 342 "../../FilterV2/FilterV2.gram"
+#line 346 "../../FilterV2/FilterV2.gram"
                                        (FilterParameterModifier.This);
 #line default
 
@@ -853,73 +863,78 @@ namespace AspectGenerator.FilterV2
                                                            (ReservedKey(parserSpan, reserved, rest));
 #line default
 
-		static FilterExpressionSyntax New11_DotGram_KeyCondition_With1(SourceSpan parserSpan, string rest, NameToken cased) =>
+		static FilterExpressionSyntax New11_DotGram_KeyCondition_With1(SourceSpan parserSpan, string rest, NameToken merged) =>
 #line 98 "../../FilterV2/FilterV2.gram"
+                                                       (MergedKey(parserSpan, merged, rest));
+#line default
+
+		static FilterExpressionSyntax New12_DotGram_KeyCondition_With1(SourceSpan parserSpan, string rest, NameToken cased) =>
+#line 99 "../../FilterV2/FilterV2.gram"
                                                        (CasedKey(parserSpan, cased, rest));
 #line default
 
-		static FilterExpressionSyntax New12_DotGram_KeyCondition_With1(SourceSpan parserSpan, NameToken unknown) =>
-#line 99 "../../FilterV2/FilterV2.gram"
+		static FilterExpressionSyntax New13_DotGram_KeyCondition_With1(SourceSpan parserSpan, NameToken unknown) =>
+#line 100 "../../FilterV2/FilterV2.gram"
                                                        (UnknownKey(parserSpan, unknown));
 #line default
 
 		static NameToken New_DotGram_UnknownKey_With1(SourceSpan parserSpan, string k) =>
-#line 120 "../../FilterV2/FilterV2.gram"
+#line 124 "../../FilterV2/FilterV2.gram"
                                                                                                          (new NameToken(k, Span(parserSpan, k)));
 #line default
 
 		static NameToken New_DotGram_CasedKey_With1(SourceSpan parserSpan, string k) =>
-#line 122 "../../FilterV2/FilterV2.gram"
+#line 126 "../../FilterV2/FilterV2.gram"
                                                                                                    (new NameToken(k, Span(parserSpan, k)));
 #line default
 
 		static FilterExpressionSyntax New_DotGram_WordsOrSignature_With1(SourceSpan parserSpan, WordSyntax first, WordSyntax[] more, SignatureSyntax? signature) =>
-#line 144 "../../FilterV2/FilterV2.gram"
+#line 148 "../../FilterV2/FilterV2.gram"
                                                          (Words(parserSpan, first, more, signature));
 #line default
 
 		static FilterExpressionSyntax New1_DotGram_WordsOrSignature_With1(SourceSpan parserSpan, SignatureSyntax signature) =>
-#line 145 "../../FilterV2/FilterV2.gram"
+#line 149 "../../FilterV2/FilterV2.gram"
                                                         (Words(parserSpan, null, null, signature));
 #line default
 
 		static WordSyntax New_DotGram_Word_With1(SourceSpan parserSpan) =>
-#line 150 "../../FilterV2/FilterV2.gram"
+#line 154 "../../FilterV2/FilterV2.gram"
                                                     (new WordSyntax(Span(parserSpan), FilterWord.ProtectedInternal));
 #line default
 
 		static WordSyntax New1_DotGram_Word_With1(SourceSpan parserSpan) =>
-#line 151 "../../FilterV2/FilterV2.gram"
+#line 155 "../../FilterV2/FilterV2.gram"
                                                     (new WordSyntax(Span(parserSpan), FilterWord.ProtectedInternal));
 #line default
 
 		static WordSyntax New2_DotGram_Word_With1(SourceSpan parserSpan) =>
-#line 152 "../../FilterV2/FilterV2.gram"
+#line 156 "../../FilterV2/FilterV2.gram"
                                                     (new WordSyntax(Span(parserSpan), FilterWord.PrivateProtected));
 #line default
 
 		static WordSyntax New3_DotGram_Word_With1(SourceSpan parserSpan) =>
-#line 153 "../../FilterV2/FilterV2.gram"
+#line 157 "../../FilterV2/FilterV2.gram"
                                                     (new WordSyntax(Span(parserSpan), FilterWord.PrivateProtected));
 #line default
 
 		static WordSyntax New4_DotGram_Word_With1(SourceSpan parserSpan, string w) =>
-#line 157 "../../FilterV2/FilterV2.gram"
+#line 161 "../../FilterV2/FilterV2.gram"
                                   (new WordSyntax(Span(parserSpan), FilterV2Language.Word(w)));
 #line default
 
 		static WordSyntax New5_DotGram_Word_With1(SourceSpan parserSpan, string w) =>
-#line 159 "../../FilterV2/FilterV2.gram"
+#line 163 "../../FilterV2/FilterV2.gram"
                                   (ReservedWord(parserSpan, w));
 #line default
 
 		static SignatureSyntax New_DotGram_Signature_With1(SourceSpan parserSpan, NamePatternSyntax name, ParameterListPatternSyntax? parameters, TypePatternSyntax? returns) =>
-#line 164 "../../FilterV2/FilterV2.gram"
+#line 168 "../../FilterV2/FilterV2.gram"
      (new SignatureSyntax(Span(parserSpan), name, parameters, returns));
 #line default
 
 		static FilterExpressionSyntax New_DotGram_ReservedLiteral_With1(SourceSpan parserSpan) =>
-#line 171 "../../FilterV2/FilterV2.gram"
+#line 175 "../../FilterV2/FilterV2.gram"
                                                                      (ReservedLiteral(parserSpan));
 #line default
 
@@ -985,20 +1000,20 @@ namespace AspectGenerator.FilterV2
 				var capture42 = 0;
 				var capture44 = 0;
 				var capture46 = 0;
-				var capture57 = 0;
-				var capture58 = 0;
-				var capture85 = 0;
-				var capture102 = 0;
-				var capture107 = 0;
-				var capture130 = 0;
-				var capture146 = 0;
-				var capture170 = 0;
-				var capture172 = 0;
-				var capture174 = 0;
-				var capture176 = 0;
+				var capture48 = 0;
+				var capture60 = 0;
+				var capture61 = 0;
+				var capture88 = 0;
+				var capture105 = 0;
+				var capture110 = 0;
+				var capture133 = 0;
+				var capture149 = 0;
+				var capture173 = 0;
+				var capture175 = 0;
 				var capture177 = 0;
-				var opened48 = -1;
-				var opened49 = -1;
+				var capture179 = 0;
+				var capture181 = 0;
+				var capture182 = 0;
 				var opened50 = -1;
 				var opened51 = -1;
 				var opened52 = -1;
@@ -1006,17 +1021,20 @@ namespace AspectGenerator.FilterV2
 				var opened54 = -1;
 				var opened55 = -1;
 				var opened56 = -1;
-				var opened72 = -1;
-				var opened78 = -1;
-				var opened79 = -1;
-				var opened92 = -1;
-				var opened93 = -1;
+				var opened57 = -1;
+				var opened58 = -1;
+				var opened59 = -1;
+				var opened75 = -1;
+				var opened81 = -1;
+				var opened82 = -1;
+				var opened95 = -1;
 				var opened96 = -1;
-				var opened97 = -1;
-				var opened126 = -1;
+				var opened99 = -1;
+				var opened100 = -1;
 				var opened129 = -1;
-				var opened182 = -1;
-				var opened183 = -1;
+				var opened132 = -1;
+				var opened187 = -1;
+				var opened188 = -1;
 
 				entries.Add(new ParserEntry(ParserEntry.Call, 1, pos, -1, -1, -1, -1, 0, rootRule));
 				call = 0;
@@ -1117,10 +1135,10 @@ namespace AspectGenerator.FilterV2
 					case 184:
 					case 187:
 					case 190:
-					case 193:
 						state = RecognizePart6_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
+					case 193:
 					case 196:
 					case 199:
 					case 201:
@@ -1167,10 +1185,10 @@ namespace AspectGenerator.FilterV2
 					case 276:
 					case 278:
 					case 286:
-					case 295:
 						state = RecognizePart11_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
+					case 295:
 					case 299:
 					case 302:
 					case 308:
@@ -1213,11 +1231,10 @@ namespace AspectGenerator.FilterV2
 					case 433:
 					case 444:
 					case 445:
-					case 446:
 						state = RecognizePart15_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 447:
+					case 446:
 					case 455:
 					case 456:
 					case 458:
@@ -1298,720 +1315,739 @@ namespace AspectGenerator.FilterV2
 					case 639:
 					case 641:
 					case 643:
+					case 648:
+					case 650:
+					case 652:
 						state = RecognizePart20_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 647:
-					case 649:
-					case 651:
 					case 653:
 					case 655:
 					case 657:
-					case 658:
-					case 660:
 					case 662:
+					case 664:
+					case 666:
 					case 667:
 					case 669:
+					case 671:
 						state = RecognizePart21_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 671:
-					case 672:
-					case 674:
-					case 676:
-					case 687:
-					case 689:
+					case 682:
+					case 684:
+					case 690:
+					case 692:
+					case 693:
 					case 695:
 					case 697:
-					case 698:
-					case 700:
-					case 702:
+					case 699:
+					case 701:
+					case 706:
+					case 708:
 						state = RecognizePart22_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 704:
-					case 706:
+					case 710:
 					case 711:
 					case 713:
-					case 715:
-					case 716:
-					case 718:
-					case 722:
-					case 726:
-					case 730:
+					case 717:
+					case 721:
+					case 725:
+					case 731:
+					case 732:
+					case 733:
 					case 736:
-					case 737:
 						state = RecognizePart23_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 738:
-					case 740:
-					case 741:
+					case 744:
+					case 754:
 					case 759:
+					case 764:
 						state = RecognizePart24_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 765:
 					case 769:
 					case 774:
-					case 779:
-					case 780:
-					case 781:
-					case 792:
+					case 775:
+					case 776:
+					case 787:
+					case 788:
+					case 789:
 					case 793:
-					case 794:
+					case 795:
+					case 796:
 					case 798:
 					case 800:
+					case 802:
+					case 807:
+					case 809:
 						state = RecognizePart25_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 801:
-					case 803:
-					case 805:
-					case 807:
+					case 811:
 					case 812:
 					case 814:
 					case 816:
 					case 817:
 					case 819:
 					case 821:
-					case 822:
-					case 824:
-					case 826:
-					case 828:
+					case 823:
+					case 827:
 						state = RecognizePart26_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 832:
-					case 834:
-					case 836:
-					case 838:
+					case 833:
+					case 835:
+					case 837:
 					case 840:
 					case 842:
 					case 845:
 					case 847:
+					case 849:
+					case 851:
 						state = RecognizePart27_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 849:
-					case 850:
 					case 852:
 					case 854:
 					case 856:
-					case 857:
-					case 859:
-					case 861:
-					case 863:
+					case 858:
+					case 860:
+					case 862:
 					case 865:
-					case 867:
-					case 870:
+					case 869:
+					case 872:
+					case 874:
+					case 876:
 						state = RecognizePart28_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 874:
-					case 879:
-					case 881:
+					case 882:
+					case 888:
+					case 892:
 					case 893:
-					case 897:
-					case 898:
+					case 899:
+					case 903:
 					case 904:
+					case 906:
+					case 908:
+					case 910:
 						state = RecognizePart29_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 908:
-					case 909:
-					case 911:
-					case 913:
-					case 915:
+					case 912:
 					case 917:
-					case 922:
+					case 927:
+					case 931:
 					case 932:
-					case 936:
+					case 934:
 						state = RecognizePart30_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 937:
-					case 939:
-					case 943:
+					case 938:
+					case 940:
+					case 942:
+					case 945:
+					case 947:
 					case 950:
+					case 952:
 						state = RecognizePart31_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 953:
-					case 955:
-					case 957:
-					case 959:
-					case 961:
-					case 963:
-					case 965:
-					case 968:
-					case 972:
+					case 954:
+					case 956:
+					case 958:
+					case 960:
+					case 967:
+					case 977:
+					case 981:
 						state = RecognizePart32_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 976:
 					case 982:
-					case 986:
-					case 987:
-					case 989:
-					case 997:
+					case 984:
+					case 992:
+					case 994:
+					case 996:
 					case 999:
+					case 1003:
 						state = RecognizePart33_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1001:
-					case 1008:
+					case 1007:
+					case 1013:
+					case 1017:
 					case 1018:
-					case 1022:
-					case 1023:
+					case 1020:
+					case 1028:
 					case 1030:
-					case 1033:
-					case 1035:
 						state = RecognizePart34_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1037:
+					case 1032:
 					case 1039:
-					case 1046:
-					case 1056:
-					case 1060:
+					case 1049:
+					case 1053:
+					case 1054:
 					case 1061:
-					case 1064:
-					case 1065:
-					case 1066:
-					case 1068:
-					case 1069:
-					case 1074:
-					case 1077:
 						state = RecognizePart35_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1078:
-					case 1079:
-					case 1080:
-					case 1081:
-					case 1082:
-					case 1083:
-					case 1084:
-					case 1089:
+					case 1064:
+					case 1066:
+					case 1068:
+					case 1070:
+					case 1077:
+					case 1087:
+					case 1091:
 					case 1092:
-					case 1094:
+					case 1095:
 					case 1096:
-					case 1098:
+					case 1097:
+					case 1099:
 					case 1100:
-					case 1103:
+					case 1105:
+					case 1108:
 						state = RecognizePart36_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1107:
+					case 1109:
+					case 1110:
+					case 1111:
+					case 1112:
 					case 1113:
-					case 1117:
-					case 1118:
-					case 1120:
-					case 1122:
+					case 1114:
+					case 1115:
+					case 1116:
+					case 1121:
 					case 1124:
+					case 1126:
 					case 1128:
-					case 1129:
+					case 1130:
+					case 1132:
+					case 1135:
 						state = RecognizePart37_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1133:
-					case 1137:
 					case 1139:
-					case 1141:
-					case 1143:
 					case 1145:
+					case 1149:
+					case 1150:
+					case 1152:
+					case 1154:
+					case 1156:
+					case 1160:
+					case 1161:
 						state = RecognizePart38_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1150:
-					case 1155:
-					case 1160:
 					case 1165:
+					case 1169:
+					case 1171:
+					case 1173:
+					case 1175:
+					case 1177:
 						state = RecognizePart39_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1170:
-					case 1175:
-					case 1176:
-					case 1180:
+					case 1182:
 					case 1187:
+					case 1192:
+					case 1197:
 						state = RecognizePart40_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1189:
-					case 1192:
-					case 1195:
-					case 1198:
-					case 1200:
 					case 1202:
-					case 1205:
+					case 1207:
+					case 1208:
+					case 1212:
 						state = RecognizePart41_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1207:
-					case 1209:
-					case 1212:
-					case 1214:
-					case 1217:
 					case 1219:
+					case 1221:
+					case 1224:
+					case 1227:
+					case 1230:
+					case 1232:
+					case 1234:
 						state = RecognizePart42_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1224:
-					case 1229:
-					case 1231:
-					case 1232:
-					case 1233:
-					case 1234:
-					case 1236:
-					case 1238:
-					case 1245:
-					case 1247:
-					case 1248:
+					case 1237:
+					case 1239:
+					case 1241:
+					case 1244:
+					case 1246:
+					case 1249:
+					case 1251:
 						state = RecognizePart43_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1249:
-					case 1255:
-					case 1259:
-					case 1260:
-					case 1262:
+					case 1253:
+					case 1256:
+					case 1261:
+					case 1263:
+					case 1264:
+					case 1265:
 					case 1266:
 					case 1268:
-					case 1269:
-					case 1271:
-					case 1272:
-					case 1274:
-					case 1275:
-					case 1278:
+					case 1270:
+					case 1277:
 					case 1279:
 					case 1280:
-					case 1281:
-					case 1282:
-					case 1284:
-					case 1286:
-					case 1290:
-					case 1292:
-					case 1294:
 						state = RecognizePart44_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
+					case 1281:
+					case 1287:
+					case 1291:
+					case 1292:
+					case 1294:
 					case 1298:
+					case 1300:
+					case 1301:
+					case 1303:
 					case 1304:
-					case 1308:
-					case 1309:
+					case 1306:
+					case 1307:
+					case 1310:
 					case 1311:
+					case 1312:
+					case 1313:
+					case 1314:
 					case 1316:
 					case 1318:
-					case 1320:
 					case 1322:
-					case 1323:
-					case 1325:
+					case 1324:
+					case 1326:
 						state = RecognizePart45_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1327:
-					case 1329:
-					case 1331:
-					case 1338:
-					case 1339:
+					case 1330:
+					case 1336:
+					case 1340:
+					case 1341:
+					case 1343:
 					case 1348:
 					case 1350:
 					case 1352:
+					case 1354:
+					case 1355:
+					case 1357:
 						state = RecognizePart46_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
+					case 1359:
+					case 1361:
 					case 1363:
-					case 1364:
-					case 1368:
+					case 1370:
 					case 1371:
-					case 1372:
-					case 1373:
-					case 1375:
-					case 1376:
-					case 1378:
-					case 1379:
 					case 1380:
-					case 1381:
+					case 1382:
+					case 1384:
+					case 1389:
 						state = RecognizePart47_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1383:
-					case 1387:
-					case 1388:
-					case 1389:
-					case 1393:
 					case 1394:
+					case 1395:
+					case 1396:
 					case 1400:
-					case 1402:
+					case 1403:
 					case 1404:
+					case 1405:
+					case 1407:
+					case 1408:
+					case 1410:
+					case 1411:
+					case 1412:
+					case 1413:
 						state = RecognizePart48_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1416:
+					case 1415:
+					case 1419:
 					case 1420:
-					case 1423:
-					case 1424:
+					case 1421:
 					case 1425:
-					case 1427:
-					case 1428:
-					case 1429:
+					case 1426:
 					case 1432:
-					case 1433:
+					case 1434:
+					case 1436:
 						state = RecognizePart49_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1435:
 					case 1447:
-					case 1449:
+					case 1448:
+					case 1452:
 					case 1455:
+					case 1456:
+					case 1457:
 					case 1459:
+					case 1460:
+					case 1461:
 					case 1464:
-					case 1466:
-					case 1468:
-					case 1473:
-					case 1475:
-					case 1477:
 						state = RecognizePart50_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1482:
-					case 1484:
-					case 1486:
+					case 1465:
+					case 1467:
+					case 1479:
+					case 1481:
+					case 1487:
 					case 1491:
-					case 1493:
-					case 1495:
+					case 1496:
+					case 1498:
 					case 1500:
-					case 1502:
-					case 1504:
-					case 1509:
-					case 1511:
-					case 1513:
-					case 1518:
-					case 1520:
-					case 1522:
-					case 1528:
+					case 1505:
+					case 1507:
 						state = RecognizePart51_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1531:
+					case 1509:
+					case 1514:
+					case 1516:
+					case 1518:
+					case 1523:
+					case 1525:
+					case 1527:
+					case 1532:
+					case 1534:
+					case 1536:
 					case 1541:
+					case 1543:
 					case 1545:
-					case 1546:
-					case 1548:
-					case 1556:
-					case 1559:
+					case 1550:
+					case 1552:
+					case 1554:
 						state = RecognizePart52_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
+					case 1559:
 					case 1563:
-					case 1569:
 					case 1573:
-					case 1574:
-					case 1576:
-					case 1583:
-					case 1587:
+					case 1577:
+					case 1578:
+					case 1580:
 						state = RecognizePart53_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
+					case 1587:
 					case 1591:
-					case 1597:
 					case 1601:
-					case 1602:
-					case 1604:
-					case 1611:
+					case 1605:
+					case 1606:
+					case 1608:
 					case 1615:
+					case 1619:
 						state = RecognizePart54_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1620:
-					case 1625:
+					case 1623:
 					case 1629:
-					case 1630:
+					case 1633:
+					case 1634:
 					case 1636:
-					case 1642:
-					case 1649:
-					case 1653:
+					case 1643:
+					case 1647:
 						state = RecognizePart55_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
+					case 1651:
 					case 1657:
-					case 1663:
-					case 1667:
-					case 1668:
+					case 1661:
+					case 1662:
+					case 1664:
 					case 1671:
-					case 1672:
 					case 1675:
-					case 1676:
-					case 1681:
-					case 1684:
-					case 1688:
-					case 1689:
-					case 1690:
 						state = RecognizePart56_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1695:
-					case 1704:
-					case 1714:
-					case 1718:
-					case 1719:
-					case 1721:
-					case 1723:
-					case 1725:
+					case 1680:
+					case 1685:
+					case 1689:
+					case 1690:
+					case 1696:
+					case 1702:
+					case 1709:
+					case 1713:
 						state = RecognizePart57_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
+					case 1717:
+					case 1723:
 					case 1727:
-					case 1729:
-					case 1730:
-					case 1734:
+					case 1728:
+					case 1731:
+					case 1732:
+					case 1736:
+					case 1741:
+					case 1744:
+					case 1749:
+					case 1750:
+					case 1751:
 						state = RecognizePart58_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1744:
-					case 1746:
 					case 1756:
+					case 1765:
+					case 1775:
+					case 1779:
+					case 1780:
+					case 1782:
+					case 1784:
+					case 1786:
+					case 1790:
 						state = RecognizePart59_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1763:
-					case 1766:
-					case 1776:
-					case 1777:
+					case 1791:
+					case 1795:
 						state = RecognizePart60_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1781:
-					case 1785:
-					case 1788:
-					case 1790:
-					case 1793:
-					case 1796:
-					case 1799:
+					case 1805:
+					case 1807:
+					case 1817:
 						state = RecognizePart61_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1801:
-					case 1803:
-					case 1806:
-					case 1808:
-					case 1810:
-					case 1813:
-					case 1815:
+					case 1824:
+					case 1827:
+					case 1837:
+					case 1838:
 						state = RecognizePart62_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1816:
-					case 1818:
-					case 1820:
-					case 1830:
-					case 1833:
-					case 1835:
-					case 1837:
+					case 1842:
+					case 1846:
+					case 1849:
+					case 1851:
+					case 1854:
+					case 1857:
+					case 1860:
 						state = RecognizePart63_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1839:
-					case 1846:
-					case 1848:
-					case 1850:
-					case 1856:
-					case 1858:
 					case 1862:
 					case 1864:
-					case 1865:
 					case 1867:
-					case 1868:
-					case 1872:
-					case 1873:
+					case 1869:
+					case 1871:
 					case 1874:
-					case 1875:
-					case 1877:
+					case 1876:
 						state = RecognizePart64_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
 					case 1879:
-					case 1887:
-					case 1897:
-					case 1901:
-					case 1902:
-					case 1904:
-					case 1909:
-					case 1911:
+					case 1881:
+					case 1891:
+					case 1894:
+					case 1896:
+					case 1898:
 						state = RecognizePart65_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1913:
-					case 1915:
-					case 1916:
-					case 1918:
-					case 1922:
-					case 1931:
-					case 1937:
-					case 1941:
+					case 1900:
+					case 1907:
+					case 1909:
+					case 1911:
+					case 1917:
+					case 1919:
+					case 1923:
+					case 1925:
+					case 1926:
+					case 1928:
+					case 1929:
+					case 1933:
+					case 1934:
+					case 1935:
+					case 1936:
+					case 1938:
 						state = RecognizePart66_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1943:
-					case 1957:
-					case 1961:
-					case 1964:
+					case 1940:
+					case 1948:
+					case 1958:
+					case 1962:
+					case 1963:
 					case 1965:
+					case 1970:
+					case 1972:
 						state = RecognizePart67_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 1966:
-					case 1968:
-					case 1969:
-					case 1972:
-					case 1973:
 					case 1974:
-					case 1981:
-					case 1987:
-					case 1989:
-					case 1993:
-					case 1995:
-					case 1997:
+					case 1976:
+					case 1977:
+					case 1979:
+					case 1983:
+					case 1992:
+					case 1998:
+					case 2002:
 						state = RecognizePart68_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 2002:
-					case 2006:
-					case 2008:
-					case 2009:
-					case 2013:
-					case 2016:
-					case 2017:
+					case 2004:
 					case 2018:
-					case 2020:
+					case 2022:
+					case 2025:
+					case 2026:
+					case 2027:
 						state = RecognizePart69_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 2021:
-					case 2022:
-					case 2024:
+					case 2029:
+					case 2030:
 					case 2033:
-					case 2043:
-					case 2047:
+					case 2034:
+					case 2035:
+					case 2042:
 					case 2048:
 					case 2050:
-					case 2052:
+					case 2054:
+					case 2056:
+					case 2058:
 						state = RecognizePart70_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 2055:
-					case 2057:
-					case 2061:
-					case 2062:
-					case 2065:
-					case 2068:
+					case 2063:
+					case 2067:
+					case 2069:
 					case 2070:
 					case 2074:
 					case 2077:
+					case 2078:
+					case 2079:
+					case 2081:
 						state = RecognizePart71_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 2078:
-					case 2079:
 					case 2082:
-					case 2086:
-					case 2087:
-					case 2088:
-					case 2090:
-					case 2091:
-					case 2095:
-					case 2097:
-					case 2099:
-					case 2100:
+					case 2083:
+					case 2085:
+					case 2094:
+					case 2104:
+					case 2108:
+					case 2109:
+					case 2111:
+					case 2113:
 						state = RecognizePart72_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 2103:
-					case 2109:
-					case 2111:
-					case 2115:
+					case 2116:
 					case 2118:
-					case 2119:
-					case 2120:
+					case 2122:
 					case 2123:
+					case 2126:
+					case 2129:
+					case 2131:
+					case 2135:
+					case 2138:
 						state = RecognizePart73_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 2124:
-					case 2127:
-					case 2128:
-					case 2129:
-					case 2134:
-					case 2136:
-					case 2138:
+					case 2139:
+					case 2140:
 					case 2143:
+					case 2147:
 					case 2148:
-					case 2150:
+					case 2149:
+					case 2151:
+					case 2152:
+					case 2156:
+					case 2158:
+					case 2160:
+					case 2161:
 						state = RecognizePart74_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 2154:
-					case 2160:
 					case 2164:
-					case 2165:
-					case 2167:
-					case 2168:
+					case 2170:
 					case 2172:
-					case 2175:
 					case 2176:
-						state = RecognizePart75_DotGram(text, ref failure);
-						if (state == 2) goto Fail;
-						goto Dispatch;
-					case 2177:
 					case 2179:
 					case 2180:
 					case 2181:
-					case 2191:
+					case 2184:
+					case 2188:
+					case 2189:
+						state = RecognizePart75_DotGram(text, ref failure);
+						if (state == 2) goto Fail;
+						goto Dispatch;
+					case 2190:
 					case 2195:
-					case 2196:
 					case 2197:
-					case 2198:
-					case 2200:
+					case 2199:
+					case 2204:
+					case 2209:
+					case 2211:
 						state = RecognizePart76_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 2201:
-					case 2205:
-					case 2208:
-					case 2209:
-					case 2212:
-					case 2218:
-					case 2220:
+					case 2216:
 					case 2221:
+					case 2225:
+					case 2226:
+					case 2228:
+					case 2229:
+					case 2233:
+					case 2236:
+					case 2237:
 						state = RecognizePart77_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 2222:
-					case 2226:
-					case 2229:
-					case 2230:
-					case 2231:
-					case 2235:
 					case 2238:
+					case 2240:
 					case 2241:
-					case 2244:
-					case 2249:
-					case 2253:
+					case 2242:
+					case 2252:
+					case 2256:
+					case 2257:
+					case 2258:
+					case 2259:
+					case 2261:
 						state = RecognizePart78_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
-					case 2254:
-					case 2256:
-					case 2257:
-					case 2260:
 					case 2262:
-					case 2263:
-					case 2264:
-					case 2268:
-					case 2271:
+					case 2266:
+					case 2269:
+					case 2270:
+					case 2273:
+					case 2279:
+					case 2281:
+					case 2282:
 						state = RecognizePart79_DotGram(text, ref failure);
+						if (state == 2) goto Fail;
+						goto Dispatch;
+					case 2283:
+					case 2287:
+					case 2290:
+					case 2291:
+					case 2292:
+					case 2296:
+					case 2299:
+					case 2302:
+					case 2305:
+					case 2310:
+					case 2314:
+						state = RecognizePart80_DotGram(text, ref failure);
+						if (state == 2) goto Fail;
+						goto Dispatch;
+					case 2315:
+					case 2317:
+					case 2318:
+					case 2321:
+					case 2323:
+					case 2324:
+					case 2325:
+					case 2329:
+					case 2332:
+						state = RecognizePart81_DotGram(text, ref failure);
 						if (state == 2) goto Fail;
 						goto Dispatch;
 					default: expected = null; goto Fail;
@@ -2161,8 +2197,8 @@ namespace AspectGenerator.FilterV2
 							case 27:
 								recognized = values8[0];
 								break;
-							case 29:
-								recognized = values9[0];
+							case 28:
+								recognized = values8[0];
 								break;
 							case 30:
 								recognized = values9[0];
@@ -2180,52 +2216,52 @@ namespace AspectGenerator.FilterV2
 								recognized = values9[0];
 								break;
 							case 35:
-								recognized = values10[0];
-								break;
-							case 37:
-								recognized = values5[0];
-								break;
-							case 38:
-								recognized = values11[0];
-								break;
-							case 39:
-								recognized = values12[0];
-								break;
-							case 40:
-								recognized = values13[0];
-								break;
-							case 41:
-								recognized = values14[0];
-								break;
-							case 42:
-								recognized = values5[0];
-								break;
-							case 64:
-								recognized = values8[0];
-								break;
-							case 65:
-								recognized = values15[0];
-								break;
-							case 66:
-								recognized = values16[0];
-								break;
-							case 67:
-								recognized = values15[0];
-								break;
-							case 68:
-								recognized = values17[0];
-								break;
-							case 69:
 								recognized = values9[0];
 								break;
-							case 70:
+							case 36:
+								recognized = values10[0];
+								break;
+							case 38:
+								recognized = values5[0];
+								break;
+							case 39:
+								recognized = values11[0];
+								break;
+							case 40:
+								recognized = values12[0];
+								break;
+							case 41:
+								recognized = values13[0];
+								break;
+							case 42:
+								recognized = values14[0];
+								break;
+							case 43:
+								recognized = values5[0];
+								break;
+							case 65:
+								recognized = values8[0];
+								break;
+							case 66:
+								recognized = values15[0];
+								break;
+							case 67:
 								recognized = values16[0];
 								break;
-							case 71:
+							case 68:
+								recognized = values15[0];
+								break;
+							case 69:
 								recognized = values17[0];
 								break;
+							case 70:
+								recognized = values9[0];
+								break;
+							case 71:
+								recognized = values16[0];
+								break;
 							case 72:
-								recognized = values18[0];
+								recognized = values17[0];
 								break;
 							case 73:
 								recognized = values18[0];
@@ -2234,67 +2270,67 @@ namespace AspectGenerator.FilterV2
 								recognized = values18[0];
 								break;
 							case 75:
-								recognized = values19[0];
+								recognized = values18[0];
 								break;
 							case 76:
-								recognized = values14[0];
+								recognized = values19[0];
 								break;
 							case 77:
-								recognized = values20[0];
+								recognized = values14[0];
 								break;
 							case 78:
-								recognized = values21[0];
+								recognized = values20[0];
 								break;
 							case 79:
 								recognized = values21[0];
 								break;
 							case 80:
-								recognized = values16[0];
+								recognized = values21[0];
 								break;
 							case 81:
-								recognized = values22[0];
+								recognized = values16[0];
 								break;
 							case 82:
-								recognized = values21[0];
+								recognized = values22[0];
 								break;
 							case 83:
 								recognized = values21[0];
 								break;
 							case 84:
-								recognized = values23[0];
+								recognized = values21[0];
 								break;
 							case 85:
-								recognized = values24[0];
+								recognized = values23[0];
 								break;
 							case 86:
-								recognized = values25[0];
+								recognized = values24[0];
 								break;
 							case 87:
-								recognized = values26[0];
+								recognized = values25[0];
 								break;
 							case 88:
-								recognized = values27[0];
-								break;
-							case 89:
-								recognized = values13[0];
-								break;
-							case 90:
-								recognized = values28[0];
-								break;
-							case 91:
 								recognized = values26[0];
 								break;
-							case 95:
-								recognized = values5[0];
+							case 89:
+								recognized = values27[0];
+								break;
+							case 90:
+								recognized = values13[0];
+								break;
+							case 91:
+								recognized = values28[0];
+								break;
+							case 92:
+								recognized = values26[0];
 								break;
 							case 96:
 								recognized = values5[0];
 								break;
-							case 98:
-								recognized = values6[0];
+							case 97:
+								recognized = values5[0];
 								break;
 							case 99:
-								recognized = values5[0];
+								recognized = values6[0];
 								break;
 							case 100:
 								recognized = values5[0];
@@ -2303,24 +2339,27 @@ namespace AspectGenerator.FilterV2
 								recognized = values5[0];
 								break;
 							case 102:
-								recognized = values8[0];
+								recognized = values5[0];
 								break;
 							case 103:
 								recognized = values8[0];
 								break;
 							case 104:
-								recognized = values5[0];
+								recognized = values8[0];
 								break;
 							case 105:
-								recognized = values11[0];
-								break;
-							case 106:
-								recognized = values12[0];
-								break;
-							case 107:
 								recognized = values5[0];
 								break;
+							case 106:
+								recognized = values11[0];
+								break;
+							case 107:
+								recognized = values12[0];
+								break;
 							case 108:
+								recognized = values5[0];
+								break;
+							case 109:
 								recognized = values5[0];
 								break;
 							default:
@@ -2506,7 +2545,7 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 2221; goto Leave; }
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 2282; goto Leave; }
 						}
 					}
 
@@ -2529,7 +2568,7 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c == 'a' || c == 'o') { state = 2209; goto Leave; }
+							if (c == 'a' || c == 'o') { state = 2270; goto Leave; }
 						}
 					}
 
@@ -2548,7 +2587,7 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 2200; goto Leave; }
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 2261; goto Leave; }
 						}
 					}
 
@@ -2569,7 +2608,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 2198, p, call, atomic, repeat, lookahead, 0, 3));
+						entries.Add(new ParserEntry(ParserEntry.Call, 2259, p, call, atomic, repeat, lookahead, 0, 3));
 						call = callIndex;
 					}
 
@@ -2587,14 +2626,14 @@ namespace AspectGenerator.FilterV2
 						stood0 = failure.Position; tied0 = failure.ExpectedMore?.Count ?? 0;
 						if (repeating.Value >= 0)
 							entries.Add(new ParserEntry(ParserEntry.Choice, 16, p, call, atomic, repeat, lookahead, 0));
-						if (repeating.Value >= 0) { state = 2197; goto Leave; }
+						if (repeating.Value >= 0) { state = 2258; goto Leave; }
 					}
 
 					S16:
 					{
 						reach = p;
 						reach0 = p;
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2090, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2151, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -2603,13 +2642,13 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 2088, p, call, atomic, repeat, lookahead, 0, 4));
+						entries.Add(new ParserEntry(ParserEntry.Call, 2149, p, call, atomic, repeat, lookahead, 0, 4));
 						call = callIndex;
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 2057, p, call, atomic, repeat, lookahead, 0, 6));
+						entries.Add(new ParserEntry(ParserEntry.Call, 2118, p, call, atomic, repeat, lookahead, 0, 6));
 						call = callIndex;
 					}
 
@@ -2620,8 +2659,8 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '-') { state = 2050; goto Leave; }
-						if (c == '&' || c == '|') { state = 2024; goto Leave; }
+						if (c == '-') { state = 2111; goto Leave; }
+						if (c == '&' || c == '|') { state = 2085; goto Leave; }
 						if (RecognizeIn_DotGram(RecognizeSet0_DotGram, c)) goto S21;
 						expected = ExpectedSet_DotGram(20);
 						{ state = 2; goto Leave; }
@@ -2630,21 +2669,21 @@ namespace AspectGenerator.FilterV2
 					S21:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 2022, p, call, atomic, repeat, lookahead, 0, 9));
+						entries.Add(new ParserEntry(ParserEntry.Call, 2083, p, call, atomic, repeat, lookahead, 0, 9));
 						call = callIndex;
 					}
 
 					S22:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1974, p, call, atomic, repeat, lookahead, 0, 10));
+						entries.Add(new ParserEntry(ParserEntry.Call, 2035, p, call, atomic, repeat, lookahead, 0, 10));
 						call = callIndex;
 					}
 
 					S23:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1918, p, call, atomic, repeat, lookahead, 0, 13));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1979, p, call, atomic, repeat, lookahead, 0, 13));
 						call = callIndex;
 					}
 
@@ -2653,9 +2692,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'n')) { state = 1911; goto Leave; }
+							if (!(c == 'n')) { state = 1972; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1435, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1467, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -2713,7 +2752,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1433, p, call, atomic, repeat, lookahead, 0, 14));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1465, p, call, atomic, repeat, lookahead, 0, 14));
 						call = callIndex;
 					}
 
@@ -2931,21 +2970,21 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1429, p, call, atomic, repeat, lookahead, 0, 95));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1461, p, call, atomic, repeat, lookahead, 0, 96));
 						call = callIndex;
 					}
 
 					S47:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1381, p, call, atomic, repeat, lookahead, 0, 96));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1413, p, call, atomic, repeat, lookahead, 0, 97));
 						call = callIndex;
 					}
 
 					S48:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1325, p, call, atomic, repeat, lookahead, 0, 99));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1357, p, call, atomic, repeat, lookahead, 0, 100));
 						call = callIndex;
 					}
 
@@ -2954,7 +2993,7 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'n')) { state = 1318; goto Leave; }
+							if (!(c == 'n')) { state = 1350; goto Leave; }
 						}
 						entries.Add(new ParserEntry(ParserEntry.Choice, 67, p, call, atomic, repeat, lookahead, 0));
 					}
@@ -3019,7 +3058,7 @@ namespace AspectGenerator.FilterV2
 					S54:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 65, p, call, atomic, repeat, lookahead, 0, 100));
+						entries.Add(new ParserEntry(ParserEntry.Call, 65, p, call, atomic, repeat, lookahead, 0, 101));
 						call = callIndex;
 					}
 
@@ -3062,7 +3101,7 @@ namespace AspectGenerator.FilterV2
 					S59:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 60, p, call, atomic, repeat, lookahead, 0, 95));
+						entries.Add(new ParserEntry(ParserEntry.Call, 60, p, call, atomic, repeat, lookahead, 0, 96));
 						call = callIndex;
 						goto S47;
 					}
@@ -3071,8 +3110,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 95 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 152, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 96 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 155, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -3116,8 +3155,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 100 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 147, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 101 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 150, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -3130,7 +3169,7 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'n')) { state = 1318; goto Leave; }
+							if (!(c == 'n')) { state = 1350; goto Leave; }
 						}
 						entries.Add(new ParserEntry(ParserEntry.Choice, 82, p, call, atomic, repeat, lookahead, 0));
 					}
@@ -3277,7 +3316,7 @@ namespace AspectGenerator.FilterV2
 					S78:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 79, p, call, atomic, repeat, lookahead, 0, 99));
+						entries.Add(new ParserEntry(ParserEntry.Call, 79, p, call, atomic, repeat, lookahead, 0, 100));
 						call = callIndex;
 						{ state = 49; goto Leave; }
 					}
@@ -3286,8 +3325,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 99 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 148, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 100 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 151, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -3306,9 +3345,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'n')) { state = 1318; goto Leave; }
+							if (!(c == 'n')) { state = 1350; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1318, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1350, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -3371,7 +3410,7 @@ namespace AspectGenerator.FilterV2
 					S87:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1316, p, call, atomic, repeat, lookahead, 0, 108));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1348, p, call, atomic, repeat, lookahead, 0, 109));
 						call = callIndex;
 					}
 
@@ -3380,14 +3419,14 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(RecognizeIn_DotGram(RecognizeSet8_DotGram, c))) { state = 1124; goto Leave; }
+							if (!(RecognizeIn_DotGram(RecognizeSet8_DotGram, c))) { state = 1156; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1120, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1152, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1118, p, call, atomic, repeat, lookahead, 0, 101));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1150, p, call, atomic, repeat, lookahead, 0, 102));
 						call = callIndex;
 					}
 
@@ -3408,8 +3447,8 @@ namespace AspectGenerator.FilterV2
 
 					S92:
 					{
-						opened48 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 48, p, call, atomic, repeat, lookahead, 0));
+						opened50 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 50, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -3474,9 +3513,9 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						var openedAt = opened48;
+						var openedAt = opened50;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 48 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 50 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -3484,7 +3523,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 48) continue;
+								if (opened.State != 50) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -3501,11 +3540,11 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened48 = openedAt;
+							opened50 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 48, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 50, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 						{ state = 0; goto Leave; }
 					}
 
@@ -3514,7 +3553,7 @@ namespace AspectGenerator.FilterV2
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
 						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 17 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 153, capturedCall, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 156, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -3546,7 +3585,7 @@ namespace AspectGenerator.FilterV2
 					S101:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 609, p, call, atomic, repeat, lookahead, 0, 29));
+						entries.Add(new ParserEntry(ParserEntry.Call, 609, p, call, atomic, repeat, lookahead, 0, 30));
 						call = callIndex;
 					}
 
@@ -3562,7 +3601,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 134, p, call, atomic, repeat, lookahead, 0, 34));
+						entries.Add(new ParserEntry(ParserEntry.Call, 134, p, call, atomic, repeat, lookahead, 0, 35));
 						call = callIndex;
 					}
 
@@ -3661,14 +3700,14 @@ namespace AspectGenerator.FilterV2
 					S110:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 132, p, call, atomic, repeat, lookahead, 0, 35));
+						entries.Add(new ParserEntry(ParserEntry.Call, 132, p, call, atomic, repeat, lookahead, 0, 36));
 						call = callIndex;
 					}
 
 					S111:
 					{
-						opened72 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 72, p, call, atomic, repeat, lookahead, 0));
+						opened75 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 75, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -3737,9 +3776,9 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						var openedAt = opened72;
+						var openedAt = opened75;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 72 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 75 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -3747,7 +3786,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 72) continue;
+								if (opened.State != 75) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -3764,11 +3803,11 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened72 = openedAt;
+							opened75 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 72, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 75, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -3782,12 +3821,12 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 129, p, call, atomic, repeat, lookahead, 0, 64));
+						entries.Add(new ParserEntry(ParserEntry.Call, 129, p, call, atomic, repeat, lookahead, 0, 65));
 						call = callIndex;
 					}
 
 					{
-						capture85 = p;
+						capture88 = p;
 					}
 
 					{
@@ -3798,7 +3837,7 @@ namespace AspectGenerator.FilterV2
 						}
 						c = text[p];
 						if (RecognizeIn_DotGram(RecognizeSet6_DotGram, c)) goto S128;
-						if (c <= 255 && RecognizeClass17_DotGram[c] != 0) goto S121;
+						if (c <= 255 && RecognizeClass16_DotGram[c] != 0) goto S121;
 						expected = ExpectedSet_DotGram(108);
 						{ state = 2; goto Leave; }
 					}
@@ -3811,7 +3850,7 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (!(c <= 255 && RecognizeClass17_DotGram[c] != 0))
+						if (!(c <= 255 && RecognizeClass16_DotGram[c] != 0))
 						{
 							expected = ExpectedSet_DotGram(107);
 							{ state = 2; goto Leave; }
@@ -3832,7 +3871,7 @@ namespace AspectGenerator.FilterV2
 						}
 						c = text[p];
 						if (RecognizeIn_DotGram(RecognizeSet6_DotGram, c)) goto S127;
-						if (c <= 255 && RecognizeClass17_DotGram[c] != 0) goto S126;
+						if (c <= 255 && RecognizeClass16_DotGram[c] != 0) goto S126;
 						expected = ExpectedSet_DotGram(108);
 					}
 
@@ -3855,7 +3894,7 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 85, capture85, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 88, capture88, call, atomic, repeat, lookahead, p));
 						{ state = 0; goto Leave; }
 					}
 
@@ -3867,7 +3906,7 @@ namespace AspectGenerator.FilterV2
 							goto S124;
 						}
 						c = text[p];
-						if (!(c <= 255 && RecognizeClass17_DotGram[c] != 0))
+						if (!(c <= 255 && RecognizeClass16_DotGram[c] != 0))
 						{
 							expected = ExpectedSet_DotGram(107);
 							goto S124;
@@ -3906,8 +3945,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 64 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 73, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 65 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 76, capturedCall, call, atomic, repeat, lookahead, p));
 						{ state = 0; goto Leave; }
 					}
 
@@ -3928,7 +3967,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 8)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "assembly", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(68);
+							expected = ExpectedSet_DotGram(65);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 8), global::System.MemoryExtensions.AsSpan("assembly")))
@@ -3953,7 +3992,7 @@ namespace AspectGenerator.FilterV2
 										p += 7;
 								}
 							}
-							expected = ExpectedSet_DotGram(68);
+							expected = ExpectedSet_DotGram(65);
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
@@ -3964,8 +4003,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 35 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 71, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 36 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 74, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -3997,8 +4036,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 34 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 59, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 35 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 62, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -4012,7 +4051,7 @@ namespace AspectGenerator.FilterV2
 						{
 							c = text[p];
 							if (!(RecognizeIn_DotGram(RecognizeSet4_DotGram, c))) { state = 603; goto Leave; }
-							if (!(c <= 255 && RecognizeClass11_DotGram[c] != 0)) goto S137;
+							if (!(c <= 255 && RecognizeClass10_DotGram[c] != 0)) goto S137;
 						}
 						entries.Add(new ParserEntry(ParserEntry.Choice, 603, p, call, atomic, repeat, lookahead, 0));
 					}
@@ -4020,14 +4059,14 @@ namespace AspectGenerator.FilterV2
 					S137:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 601, p, call, atomic, repeat, lookahead, 0, 65));
+						entries.Add(new ParserEntry(ParserEntry.Call, 601, p, call, atomic, repeat, lookahead, 0, 66));
 						call = callIndex;
 					}
 
 					S138:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 592, p, call, atomic, repeat, lookahead, 0, 67));
+						entries.Add(new ParserEntry(ParserEntry.Call, 592, p, call, atomic, repeat, lookahead, 0, 68));
 						call = callIndex;
 					}
 
@@ -4043,7 +4082,7 @@ namespace AspectGenerator.FilterV2
 					S140:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 577, p, call, atomic, repeat, lookahead, 0, 71));
+						entries.Add(new ParserEntry(ParserEntry.Call, 577, p, call, atomic, repeat, lookahead, 0, 72));
 						call = callIndex;
 					}
 
@@ -4167,7 +4206,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 6)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "within", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(67);
+							expected = ExpectedSet_DotGram(64);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("within")))
@@ -4188,7 +4227,7 @@ namespace AspectGenerator.FilterV2
 										p += 5;
 								}
 							}
-							expected = ExpectedSet_DotGram(67);
+							expected = ExpectedSet_DotGram(64);
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
@@ -4241,7 +4280,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 10)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "virtuality", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(56);
+							expected = ExpectedSet_DotGram(53);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 10), global::System.MemoryExtensions.AsSpan("virtuality")))
@@ -4270,7 +4309,7 @@ namespace AspectGenerator.FilterV2
 										p += 9;
 								}
 							}
-							expected = ExpectedSet_DotGram(56);
+							expected = ExpectedSet_DotGram(53);
 							{ state = 2; goto Leave; }
 						}
 						p += 10;
@@ -4495,7 +4534,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 6)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "static", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(55);
+							expected = ExpectedSet_DotGram(52);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("static")))
@@ -4516,7 +4555,7 @@ namespace AspectGenerator.FilterV2
 										p += 5;
 								}
 							}
-							expected = ExpectedSet_DotGram(55);
+							expected = ExpectedSet_DotGram(52);
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
@@ -4589,7 +4628,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 9)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "signature", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(65);
+							expected = ExpectedSet_DotGram(62);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("signature")))
@@ -4616,7 +4655,7 @@ namespace AspectGenerator.FilterV2
 										p += 8;
 								}
 							}
-							expected = ExpectedSet_DotGram(65);
+							expected = ExpectedSet_DotGram(62);
 							{ state = 2; goto Leave; }
 						}
 						p += 9;
@@ -4644,7 +4683,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 7)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "returns", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(45);
+							expected = ExpectedSet_DotGram(42);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 7), global::System.MemoryExtensions.AsSpan("returns")))
@@ -4667,7 +4706,7 @@ namespace AspectGenerator.FilterV2
 										p += 6;
 								}
 							}
-							expected = ExpectedSet_DotGram(45);
+							expected = ExpectedSet_DotGram(42);
 							{ state = 2; goto Leave; }
 						}
 						p += 7;
@@ -4688,7 +4727,6 @@ namespace AspectGenerator.FilterV2
 						case 184: goto S184;
 						case 187: goto S187;
 						case 190: goto S190;
-						case 193: goto S193;
 					}
 					goto Leave;
 
@@ -4805,7 +4843,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 6)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "params", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(46);
+							expected = ExpectedSet_DotGram(43);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("params")))
@@ -4826,7 +4864,7 @@ namespace AspectGenerator.FilterV2
 										p += 5;
 								}
 							}
-							expected = ExpectedSet_DotGram(46);
+							expected = ExpectedSet_DotGram(43);
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
@@ -4854,7 +4892,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 5)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "param", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(47);
+							expected = ExpectedSet_DotGram(44);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 5), global::System.MemoryExtensions.AsSpan("param")))
@@ -4873,7 +4911,7 @@ namespace AspectGenerator.FilterV2
 										p += 4;
 								}
 							}
-							expected = ExpectedSet_DotGram(47);
+							expected = ExpectedSet_DotGram(44);
 							{ state = 2; goto Leave; }
 						}
 						p += 5;
@@ -4984,6 +5022,25 @@ namespace AspectGenerator.FilterV2
 						{ state = 151; goto Leave; }
 					}
 
+					Leave:
+					return state;
+				}
+
+				int RecognizePart7_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 193: goto S193;
+						case 196: goto S196;
+						case 199: goto S199;
+						case 201: goto S201;
+						case 204: goto S204;
+						case 207: goto S207;
+						case 210: goto S210;
+						case 213: goto S213;
+					}
+					goto Leave;
+
 					S193:
 					{
 						entries.Add(new ParserEntry(ParserEntry.Choice, 196, p, call, atomic, repeat, lookahead, 0));
@@ -5034,24 +5091,6 @@ namespace AspectGenerator.FilterV2
 						p += 7;
 						{ state = 151; goto Leave; }
 					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart7_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 196: goto S196;
-						case 199: goto S199;
-						case 201: goto S201;
-						case 204: goto S204;
-						case 207: goto S207;
-						case 210: goto S210;
-						case 213: goto S213;
-					}
-					goto Leave;
 
 					S196:
 					{
@@ -5210,7 +5249,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 9)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "overrides", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(43);
+							expected = ExpectedSet_DotGram(68);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("overrides")))
@@ -5237,7 +5276,7 @@ namespace AspectGenerator.FilterV2
 										p += 8;
 								}
 							}
-							expected = ExpectedSet_DotGram(43);
+							expected = ExpectedSet_DotGram(68);
 							{ state = 2; goto Leave; }
 						}
 						p += 9;
@@ -5265,7 +5304,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 6)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "origin", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(54);
+							expected = ExpectedSet_DotGram(51);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("origin")))
@@ -5286,7 +5325,7 @@ namespace AspectGenerator.FilterV2
 										p += 5;
 								}
 							}
-							expected = ExpectedSet_DotGram(54);
+							expected = ExpectedSet_DotGram(51);
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
@@ -5558,7 +5597,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 8)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "location", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(53);
+							expected = ExpectedSet_DotGram(50);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 8), global::System.MemoryExtensions.AsSpan("location")))
@@ -5583,7 +5622,7 @@ namespace AspectGenerator.FilterV2
 										p += 7;
 								}
 							}
-							expected = ExpectedSet_DotGram(53);
+							expected = ExpectedSet_DotGram(50);
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
@@ -5664,7 +5703,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 10)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "implements", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(42);
+							expected = ExpectedSet_DotGram(67);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 10), global::System.MemoryExtensions.AsSpan("implements")))
@@ -5693,7 +5732,7 @@ namespace AspectGenerator.FilterV2
 										p += 9;
 								}
 							}
-							expected = ExpectedSet_DotGram(42);
+							expected = ExpectedSet_DotGram(67);
 							{ state = 2; goto Leave; }
 						}
 						p += 10;
@@ -5928,7 +5967,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 9)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "generated", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(52);
+							expected = ExpectedSet_DotGram(49);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("generated")))
@@ -5955,7 +5994,7 @@ namespace AspectGenerator.FilterV2
 										p += 8;
 								}
 							}
-							expected = ExpectedSet_DotGram(52);
+							expected = ExpectedSet_DotGram(49);
 							{ state = 2; goto Leave; }
 						}
 						p += 9;
@@ -5983,7 +6022,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 6)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "extern", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(51);
+							expected = ExpectedSet_DotGram(48);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("extern")))
@@ -6004,7 +6043,7 @@ namespace AspectGenerator.FilterV2
 										p += 5;
 								}
 							}
-							expected = ExpectedSet_DotGram(51);
+							expected = ExpectedSet_DotGram(48);
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
@@ -6032,7 +6071,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 9)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "extension", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(50);
+							expected = ExpectedSet_DotGram(47);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("extension")))
@@ -6059,7 +6098,7 @@ namespace AspectGenerator.FilterV2
 										p += 8;
 								}
 							}
-							expected = ExpectedSet_DotGram(50);
+							expected = ExpectedSet_DotGram(47);
 							{ state = 2; goto Leave; }
 						}
 						p += 9;
@@ -6287,7 +6326,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 8)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "assembly", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(68);
+							expected = ExpectedSet_DotGram(65);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 8), global::System.MemoryExtensions.AsSpan("assembly")))
@@ -6312,7 +6351,7 @@ namespace AspectGenerator.FilterV2
 										p += 7;
 								}
 							}
-							expected = ExpectedSet_DotGram(68);
+							expected = ExpectedSet_DotGram(65);
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
@@ -6395,7 +6434,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 13)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "accessibility", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(49);
+							expected = ExpectedSet_DotGram(46);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 13), global::System.MemoryExtensions.AsSpan("accessibility")))
@@ -6430,7 +6469,7 @@ namespace AspectGenerator.FilterV2
 										p += 12;
 								}
 							}
-							expected = ExpectedSet_DotGram(49);
+							expected = ExpectedSet_DotGram(46);
 							{ state = 2; goto Leave; }
 						}
 						p += 13;
@@ -6452,7 +6491,6 @@ namespace AspectGenerator.FilterV2
 						case 276: goto S276;
 						case 278: goto S278;
 						case 286: goto S286;
-						case 295: goto S295;
 					}
 					goto Leave;
 
@@ -6477,7 +6515,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 5)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "async", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(48);
+							expected = ExpectedSet_DotGram(45);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 5), global::System.MemoryExtensions.AsSpan("async")))
@@ -6496,7 +6534,7 @@ namespace AspectGenerator.FilterV2
 										p += 4;
 								}
 							}
-							expected = ExpectedSet_DotGram(48);
+							expected = ExpectedSet_DotGram(45);
 							{ state = 2; goto Leave; }
 						}
 						p += 5;
@@ -6586,7 +6624,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 348, p, call, atomic, repeat, lookahead, 0, 72));
+						entries.Add(new ParserEntry(ParserEntry.Call, 348, p, call, atomic, repeat, lookahead, 0, 73));
 						call = callIndex;
 					}
 
@@ -6603,8 +6641,8 @@ namespace AspectGenerator.FilterV2
 
 					S279:
 					{
-						opened96 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 96, p, call, atomic, repeat, lookahead, 0));
+						opened99 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 99, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -6654,9 +6692,9 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						var openedAt = opened96;
+						var openedAt = opened99;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 96 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 99 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -6664,7 +6702,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 96) continue;
+								if (opened.State != 99) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -6681,11 +6719,11 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened96 = openedAt;
+							opened99 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 96, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 99, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -6698,7 +6736,7 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '@')) goto S295;
+							if (!(c == '@')) { state = 295; goto Leave; }
 							goto S287;
 						}
 						entries.Add(new ParserEntry(ParserEntry.Choice, 295, p, call, atomic, repeat, lookahead, 0));
@@ -6715,8 +6753,8 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						opened97 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 97, p, call, atomic, repeat, lookahead, 0));
+						opened100 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 100, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -6766,9 +6804,9 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						var openedAt = opened97;
+						var openedAt = opened100;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 97 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 100 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -6776,7 +6814,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 97) continue;
+								if (opened.State != 100) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -6793,11 +6831,11 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened97 = openedAt;
+							opened100 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 97, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 100, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -6805,12 +6843,32 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
+					Leave:
+					return state;
+				}
+
+				int RecognizePart12_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 295: goto S295;
+						case 299: goto S299;
+						case 302: goto S302;
+						case 308: goto S308;
+						case 319: goto S319;
+						case 320: goto S320;
+						case 321: goto S321;
+						case 325: goto S325;
+						case 327: goto S327;
+					}
+					goto Leave;
+
 					S295:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '*')) { state = 302; goto Leave; }
+							if (!(c == '*')) goto S302;
 						}
 						entries.Add(new ParserEntry(ParserEntry.Choice, 299, p, call, atomic, repeat, lookahead, 0));
 					}
@@ -6840,25 +6898,6 @@ namespace AspectGenerator.FilterV2
 						entries.Add(new ParserEntry(ParserEntry.Construct, 2, p, call, atomic, repeat, lookahead, 0));
 						{ state = 0; goto Leave; }
 					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart12_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 299: goto S299;
-						case 302: goto S302;
-						case 308: goto S308;
-						case 319: goto S319;
-						case 320: goto S320;
-						case 321: goto S321;
-						case 325: goto S325;
-						case 327: goto S327;
-					}
-					goto Leave;
 
 					S299:
 					{
@@ -6911,7 +6950,7 @@ namespace AspectGenerator.FilterV2
 					S303:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 325, p, call, atomic, repeat, lookahead, 0, 73));
+						entries.Add(new ParserEntry(ParserEntry.Call, 325, p, call, atomic, repeat, lookahead, 0, 74));
 						call = callIndex;
 					}
 
@@ -6939,7 +6978,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 308, p, call, atomic, repeat, lookahead, 0, 67));
+						entries.Add(new ParserEntry(ParserEntry.Call, 308, p, call, atomic, repeat, lookahead, 0, 68));
 						call = callIndex;
 						{ state = 139; goto Leave; }
 					}
@@ -6948,15 +6987,15 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 67 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 100, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 68 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 103, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass18_DotGram[c] != 0) goto S313;
+							if (c <= 255 && RecognizeClass17_DotGram[c] != 0) goto S313;
 						}
 					}
 
@@ -7010,7 +7049,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 319, p, call, atomic, repeat, lookahead, 0, 67));
+						entries.Add(new ParserEntry(ParserEntry.Call, 319, p, call, atomic, repeat, lookahead, 0, 68));
 						call = callIndex;
 						{ state = 139; goto Leave; }
 					}
@@ -7019,8 +7058,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 67 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 101, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 68 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 104, capturedCall, call, atomic, repeat, lookahead, p));
 						goto S314;
 					}
 
@@ -7068,8 +7107,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 73 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 98, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 74 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 101, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -7091,7 +7130,7 @@ namespace AspectGenerator.FilterV2
 					S328:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 339, p, call, atomic, repeat, lookahead, 0, 74));
+						entries.Add(new ParserEntry(ParserEntry.Call, 339, p, call, atomic, repeat, lookahead, 0, 75));
 						call = callIndex;
 					}
 
@@ -7105,7 +7144,7 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						capture102 = p;
+						capture105 = p;
 					}
 
 					S331:
@@ -7144,7 +7183,7 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 102, capture102, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 105, capture105, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -7225,8 +7264,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 74 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 99, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 75 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 102, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -7304,8 +7343,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 72 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 94, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 73 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 97, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -7344,7 +7383,7 @@ namespace AspectGenerator.FilterV2
 					S353:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 576, p, call, atomic, repeat, lookahead, 0, 75));
+						entries.Add(new ParserEntry(ParserEntry.Call, 576, p, call, atomic, repeat, lookahead, 0, 76));
 						call = callIndex;
 					}
 
@@ -7373,14 +7412,14 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 556, p, call, atomic, repeat, lookahead, 0, 76));
+						entries.Add(new ParserEntry(ParserEntry.Call, 556, p, call, atomic, repeat, lookahead, 0, 77));
 						call = callIndex;
 					}
 
 					S358:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 536, p, call, atomic, repeat, lookahead, 0, 78));
+						entries.Add(new ParserEntry(ParserEntry.Call, 536, p, call, atomic, repeat, lookahead, 0, 79));
 						call = callIndex;
 					}
 
@@ -7395,7 +7434,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 456, p, call, atomic, repeat, lookahead, 0, 83));
+						entries.Add(new ParserEntry(ParserEntry.Call, 456, p, call, atomic, repeat, lookahead, 0, 84));
 						call = callIndex;
 					}
 
@@ -7499,7 +7538,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 404, p, call, atomic, repeat, lookahead, 0, 86));
+						entries.Add(new ParserEntry(ParserEntry.Call, 404, p, call, atomic, repeat, lookahead, 0, 87));
 						call = callIndex;
 					}
 
@@ -7508,14 +7547,14 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c <= 255 && RecognizeClass19_DotGram[c] != 0)) { state = 401; goto Leave; }
+							if (!(c <= 255 && RecognizeClass18_DotGram[c] != 0)) { state = 401; goto Leave; }
 						}
 						entries.Add(new ParserEntry(ParserEntry.Choice, 401, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 396, p, call, atomic, repeat, lookahead, 0, 87));
+						entries.Add(new ParserEntry(ParserEntry.Call, 396, p, call, atomic, repeat, lookahead, 0, 88));
 						call = callIndex;
 					}
 
@@ -7858,8 +7897,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 87 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 131, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 88 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 134, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -7875,7 +7914,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 399, p, call, atomic, repeat, lookahead, 0, 76));
+						entries.Add(new ParserEntry(ParserEntry.Call, 399, p, call, atomic, repeat, lookahead, 0, 77));
 						call = callIndex;
 						{ state = 358; goto Leave; }
 					}
@@ -7884,8 +7923,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 132, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 135, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -7896,7 +7935,7 @@ namespace AspectGenerator.FilterV2
 					S401:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 402, p, call, atomic, repeat, lookahead, 0, 76));
+						entries.Add(new ParserEntry(ParserEntry.Call, 402, p, call, atomic, repeat, lookahead, 0, 77));
 						call = callIndex;
 						{ state = 358; goto Leave; }
 					}
@@ -7917,7 +7956,6 @@ namespace AspectGenerator.FilterV2
 						case 433: goto S433;
 						case 444: goto S444;
 						case 445: goto S445;
-						case 446: goto S446;
 					}
 					goto Leave;
 
@@ -7925,8 +7963,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 133, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 136, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -7938,15 +7976,15 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 86 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 124, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 87 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 127, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass18_DotGram[c] != 0) goto S408;
+							if (c <= 255 && RecognizeClass17_DotGram[c] != 0) goto S408;
 						}
 					}
 
@@ -7996,7 +8034,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 414, p, call, atomic, repeat, lookahead, 0, 86));
+						entries.Add(new ParserEntry(ParserEntry.Call, 414, p, call, atomic, repeat, lookahead, 0, 87));
 						call = callIndex;
 						{ state = 371; goto Leave; }
 					}
@@ -8005,8 +8043,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 86 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 125, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 87 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 128, capturedCall, call, atomic, repeat, lookahead, p));
 						goto S409;
 					}
 
@@ -8025,7 +8063,7 @@ namespace AspectGenerator.FilterV2
 					S416:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 455, p, call, atomic, repeat, lookahead, 0, 84));
+						entries.Add(new ParserEntry(ParserEntry.Call, 455, p, call, atomic, repeat, lookahead, 0, 85));
 						call = callIndex;
 					}
 
@@ -8033,14 +8071,14 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'u')) goto S446;
+							if (!(c == 'u')) { state = 446; goto Leave; }
 						}
 						entries.Add(new ParserEntry(ParserEntry.Choice, 446, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
-						opened126 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 126, p, call, atomic, repeat, lookahead, 0));
+						opened129 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 129, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -8105,9 +8143,9 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						var openedAt = opened126;
+						var openedAt = opened129;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 126 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 129 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -8115,7 +8153,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 126) continue;
+								if (opened.State != 129) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -8132,11 +8170,11 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened126 = openedAt;
+							opened129 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 126, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 129, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -8158,13 +8196,13 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 433, p, call, atomic, repeat, lookahead, 0, 85));
+						entries.Add(new ParserEntry(ParserEntry.Call, 433, p, call, atomic, repeat, lookahead, 0, 86));
 						call = callIndex;
 					}
 
 					S427:
 					{
-						capture130 = p;
+						capture133 = p;
 					}
 
 					{
@@ -8214,7 +8252,7 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 130, capture130, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 133, capture133, call, atomic, repeat, lookahead, p));
 						{ state = 0; goto Leave; }
 					}
 
@@ -8222,15 +8260,15 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 85 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 127, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 86 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 130, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass18_DotGram[c] != 0) goto S438;
+							if (c <= 255 && RecognizeClass17_DotGram[c] != 0) goto S438;
 						}
 					}
 
@@ -8284,7 +8322,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 444, p, call, atomic, repeat, lookahead, 0, 85));
+						entries.Add(new ParserEntry(ParserEntry.Call, 444, p, call, atomic, repeat, lookahead, 0, 86));
 						call = callIndex;
 						goto S427;
 					}
@@ -8293,8 +8331,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 85 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 128, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 86 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 131, capturedCall, call, atomic, repeat, lookahead, p));
 						goto S439;
 					}
 
@@ -8310,13 +8348,6 @@ namespace AspectGenerator.FilterV2
 						goto S435;
 					}
 
-					S446:
-					{
-						opened129 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 129, p, call, atomic, repeat, lookahead, 0));
-						{ state = 447; goto Leave; }
-					}
-
 					Leave:
 					return state;
 				}
@@ -8325,7 +8356,7 @@ namespace AspectGenerator.FilterV2
 				{
 					switch (state)
 					{
-						case 447: goto S447;
+						case 446: goto S446;
 						case 455: goto S455;
 						case 456: goto S456;
 						case 458: goto S458;
@@ -8337,7 +8368,12 @@ namespace AspectGenerator.FilterV2
 					}
 					goto Leave;
 
-					S447:
+					S446:
+					{
+						opened132 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 132, p, call, atomic, repeat, lookahead, 0));
+					}
+
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -8415,9 +8451,9 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						var openedAt = opened129;
+						var openedAt = opened132;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 129 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 132 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -8425,7 +8461,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 129) continue;
+								if (opened.State != 132) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -8442,11 +8478,11 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened129 = openedAt;
+							opened132 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 129, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 132, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -8505,8 +8541,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 84 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 123, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 85 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 126, capturedCall, call, atomic, repeat, lookahead, p));
 						{ state = 367; goto Leave; }
 					}
 
@@ -8514,8 +8550,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 83 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 108, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 84 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 111, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -8537,7 +8573,7 @@ namespace AspectGenerator.FilterV2
 					S459:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 474, p, call, atomic, repeat, lookahead, 0, 82));
+						entries.Add(new ParserEntry(ParserEntry.Call, 474, p, call, atomic, repeat, lookahead, 0, 83));
 						call = callIndex;
 					}
 
@@ -8556,7 +8592,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 463, p, call, atomic, repeat, lookahead, 0, 76));
+						entries.Add(new ParserEntry(ParserEntry.Call, 463, p, call, atomic, repeat, lookahead, 0, 77));
 						call = callIndex;
 						{ state = 358; goto Leave; }
 					}
@@ -8565,8 +8601,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 121, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 124, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -8603,7 +8639,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 470, p, call, atomic, repeat, lookahead, 0, 76));
+						entries.Add(new ParserEntry(ParserEntry.Call, 470, p, call, atomic, repeat, lookahead, 0, 77));
 						call = callIndex;
 						{ state = 358; goto Leave; }
 					}
@@ -8612,8 +8648,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 122, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 125, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -8644,8 +8680,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 82 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 109, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 83 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 112, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -8667,7 +8703,7 @@ namespace AspectGenerator.FilterV2
 					S477:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 530, p, call, atomic, repeat, lookahead, 0, 79));
+						entries.Add(new ParserEntry(ParserEntry.Call, 530, p, call, atomic, repeat, lookahead, 0, 80));
 						call = callIndex;
 					}
 
@@ -8695,7 +8731,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 482, p, call, atomic, repeat, lookahead, 0, 76));
+						entries.Add(new ParserEntry(ParserEntry.Call, 482, p, call, atomic, repeat, lookahead, 0, 77));
 						call = callIndex;
 						{ state = 358; goto Leave; }
 					}
@@ -8734,15 +8770,15 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 112, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 115, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass18_DotGram[c] != 0) goto S515;
+							if (c <= 255 && RecognizeClass17_DotGram[c] != 0) goto S515;
 						}
 					}
 
@@ -8753,7 +8789,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 487, p, call, atomic, repeat, lookahead, 0, 80));
+						entries.Add(new ParserEntry(ParserEntry.Call, 487, p, call, atomic, repeat, lookahead, 0, 81));
 						call = callIndex;
 					}
 
@@ -8772,13 +8808,13 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 80 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 114, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 81 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 117, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 513, p, call, atomic, repeat, lookahead, 0, 81));
+						entries.Add(new ParserEntry(ParserEntry.Call, 513, p, call, atomic, repeat, lookahead, 0, 82));
 						call = callIndex;
 					}
 
@@ -8839,7 +8875,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 504, p, call, atomic, repeat, lookahead, 0, 68));
+						entries.Add(new ParserEntry(ParserEntry.Call, 504, p, call, atomic, repeat, lookahead, 0, 69));
 						call = callIndex;
 					}
 
@@ -8849,7 +8885,7 @@ namespace AspectGenerator.FilterV2
 						{
 							c = text[p];
 							if (!(RecognizeIn_DotGram(RecognizeSet4_DotGram, c))) goto S500;
-							if (!(c <= 255 && RecognizeClass11_DotGram[c] != 0)) goto S497;
+							if (!(c <= 255 && RecognizeClass10_DotGram[c] != 0)) goto S497;
 						}
 						entries.Add(new ParserEntry(ParserEntry.Choice, 500, p, call, atomic, repeat, lookahead, 0));
 					}
@@ -8857,7 +8893,7 @@ namespace AspectGenerator.FilterV2
 					S497:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 498, p, call, atomic, repeat, lookahead, 0, 71));
+						entries.Add(new ParserEntry(ParserEntry.Call, 498, p, call, atomic, repeat, lookahead, 0, 72));
 						call = callIndex;
 						{ state = 141; goto Leave; }
 					}
@@ -8866,8 +8902,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 71 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 91, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 72 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 94, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -8877,8 +8913,8 @@ namespace AspectGenerator.FilterV2
 
 					S500:
 					{
-						opened92 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 92, p, call, atomic, repeat, lookahead, 0));
+						opened95 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 95, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -8890,9 +8926,9 @@ namespace AspectGenerator.FilterV2
 
 					S502:
 					{
-						var openedAt = opened92;
+						var openedAt = opened95;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 92 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 95 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -8900,7 +8936,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 92) continue;
+								if (opened.State != 95) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -8917,11 +8953,11 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened92 = openedAt;
+							opened95 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 92, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 95, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -8933,8 +8969,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 68 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 120, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 69 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 123, capturedCall, call, atomic, repeat, lookahead, p));
 						goto S493;
 					}
 
@@ -8953,7 +8989,7 @@ namespace AspectGenerator.FilterV2
 					S506:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 507, p, call, atomic, repeat, lookahead, 0, 75));
+						entries.Add(new ParserEntry(ParserEntry.Call, 507, p, call, atomic, repeat, lookahead, 0, 76));
 						call = callIndex;
 						{ state = 354; goto Leave; }
 					}
@@ -8962,8 +8998,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 75 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 119, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 122, capturedCall, call, atomic, repeat, lookahead, p));
 						goto S491;
 					}
 
@@ -8981,7 +9017,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 511, p, call, atomic, repeat, lookahead, 0, 72));
+						entries.Add(new ParserEntry(ParserEntry.Call, 511, p, call, atomic, repeat, lookahead, 0, 73));
 						call = callIndex;
 						{ state = 278; goto Leave; }
 					}
@@ -8990,8 +9026,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 72 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 118, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 73 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 121, capturedCall, call, atomic, repeat, lookahead, p));
 						goto S509;
 					}
 
@@ -9011,8 +9047,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 81 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 115, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 82 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 118, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -9051,7 +9087,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 521, p, call, atomic, repeat, lookahead, 0, 76));
+						entries.Add(new ParserEntry(ParserEntry.Call, 521, p, call, atomic, repeat, lookahead, 0, 77));
 						call = callIndex;
 						{ state = 358; goto Leave; }
 					}
@@ -9060,8 +9096,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 113, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 116, capturedCall, call, atomic, repeat, lookahead, p));
 						goto S516;
 					}
 
@@ -9093,7 +9129,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 526, p, call, atomic, repeat, lookahead, 0, 80));
+						entries.Add(new ParserEntry(ParserEntry.Call, 526, p, call, atomic, repeat, lookahead, 0, 81));
 						call = callIndex;
 						goto S486;
 					}
@@ -9102,13 +9138,13 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 80 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 116, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 81 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 119, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 528, p, call, atomic, repeat, lookahead, 0, 81));
+						entries.Add(new ParserEntry(ParserEntry.Call, 528, p, call, atomic, repeat, lookahead, 0, 82));
 						call = callIndex;
 						goto S489;
 					}
@@ -9117,8 +9153,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 81 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 117, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 82 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 120, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -9130,8 +9166,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 79 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 110, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 80 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 113, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -9154,7 +9190,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 534, p, call, atomic, repeat, lookahead, 0, 67));
+						entries.Add(new ParserEntry(ParserEntry.Call, 534, p, call, atomic, repeat, lookahead, 0, 68));
 						call = callIndex;
 						{ state = 139; goto Leave; }
 					}
@@ -9185,8 +9221,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 67 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 111, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 68 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 114, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -9198,8 +9234,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 78 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 105, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 79 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 108, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -9225,7 +9261,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 554, p, call, atomic, repeat, lookahead, 0, 77));
+						entries.Add(new ParserEntry(ParserEntry.Call, 554, p, call, atomic, repeat, lookahead, 0, 78));
 						call = callIndex;
 					}
 
@@ -9272,7 +9308,7 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						capture107 = p;
+						capture110 = p;
 					}
 
 					S547:
@@ -9313,7 +9349,7 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 107, capture107, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 110, capture110, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -9334,8 +9370,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 106, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 78 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 109, capturedCall, call, atomic, repeat, lookahead, p));
 						goto S539;
 					}
 
@@ -9355,15 +9391,15 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 103, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 106, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass18_DotGram[c] != 0) goto S561;
+							if (c <= 255 && RecognizeClass17_DotGram[c] != 0) goto S561;
 						}
 					}
 
@@ -9417,7 +9453,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 567, p, call, atomic, repeat, lookahead, 0, 76));
+						entries.Add(new ParserEntry(ParserEntry.Call, 567, p, call, atomic, repeat, lookahead, 0, 77));
 						call = callIndex;
 						{ state = 358; goto Leave; }
 					}
@@ -9426,8 +9462,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 104, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 107, capturedCall, call, atomic, repeat, lookahead, p));
 						goto S562;
 					}
 
@@ -9508,8 +9544,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 75 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 95, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 98, capturedCall, call, atomic, repeat, lookahead, p));
 						{ state = 352; goto Leave; }
 					}
 
@@ -9517,8 +9553,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 71 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 89, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 72 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 92, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -9559,7 +9595,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 583, p, call, atomic, repeat, lookahead, 0, 68));
+						entries.Add(new ParserEntry(ParserEntry.Call, 583, p, call, atomic, repeat, lookahead, 0, 69));
 						call = callIndex;
 						{ state = 496; goto Leave; }
 					}
@@ -9568,8 +9604,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 68 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 90, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 69 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 93, capturedCall, call, atomic, repeat, lookahead, p));
 						goto S580;
 					}
 
@@ -9629,7 +9665,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 589, p, call, atomic, repeat, lookahead, 0, 70));
+						entries.Add(new ParserEntry(ParserEntry.Call, 589, p, call, atomic, repeat, lookahead, 0, 71));
 						call = callIndex;
 					}
 
@@ -9673,8 +9709,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 70 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 88, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 71 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 91, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -9701,8 +9737,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 67 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 86, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 68 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 89, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -9732,7 +9768,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 598, p, call, atomic, repeat, lookahead, 0, 66));
+						entries.Add(new ParserEntry(ParserEntry.Call, 598, p, call, atomic, repeat, lookahead, 0, 67));
 						call = callIndex;
 					}
 
@@ -9750,8 +9786,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 66 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 87, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 67 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 90, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -9778,8 +9814,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 65 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 60, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 66 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 63, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -9790,14 +9826,14 @@ namespace AspectGenerator.FilterV2
 					S603:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 607, p, call, atomic, repeat, lookahead, 0, 69));
+						entries.Add(new ParserEntry(ParserEntry.Call, 607, p, call, atomic, repeat, lookahead, 0, 70));
 						call = callIndex;
 					}
 
 					S604:
 					{
-						opened93 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 93, p, call, atomic, repeat, lookahead, 0));
+						opened96 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 96, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -9809,9 +9845,9 @@ namespace AspectGenerator.FilterV2
 
 					S606:
 					{
-						var openedAt = opened93;
+						var openedAt = opened96;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 93 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 96 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -9819,7 +9855,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 93) continue;
+								if (opened.State != 96) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -9836,11 +9872,11 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened93 = openedAt;
+							opened96 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 93, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 96, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 						{ state = 0; goto Leave; }
 					}
 
@@ -9848,8 +9884,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 69 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 61, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 70 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 64, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -9861,8 +9897,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 29 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 154, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 30 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 157, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -9875,7 +9911,7 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c <= 255 && RecognizeClass10_DotGram[c] != 0)) { state = 641; goto Leave; }
+							if (!(c <= 255 && RecognizeClass9_DotGram[c] != 0)) { state = 641; goto Leave; }
 						}
 						entries.Add(new ParserEntry(ParserEntry.Choice, 641, p, call, atomic, repeat, lookahead, 0));
 					}
@@ -9888,8 +9924,8 @@ namespace AspectGenerator.FilterV2
 
 					S613:
 					{
-						opened49 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 49, p, call, atomic, repeat, lookahead, 0));
+						opened51 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 51, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -9978,6 +10014,9 @@ namespace AspectGenerator.FilterV2
 						case 639: goto S639;
 						case 641: goto S641;
 						case 643: goto S643;
+						case 648: goto S648;
+						case 650: goto S650;
+						case 652: goto S652;
 					}
 					goto Leave;
 
@@ -9995,9 +10034,9 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						var openedAt = opened49;
+						var openedAt = opened51;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 49 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 51 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -10005,7 +10044,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 49) continue;
+								if (opened.State != 51) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -10022,11 +10061,11 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened49 = openedAt;
+							opened51 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 49, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 51, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 						{ state = 0; goto Leave; }
 					}
 
@@ -10127,7 +10166,7 @@ namespace AspectGenerator.FilterV2
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
 						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 18 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 155, capturedCall, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 158, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -10159,7 +10198,7 @@ namespace AspectGenerator.FilterV2
 					S627:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 639, p, call, atomic, repeat, lookahead, 0, 30));
+						entries.Add(new ParserEntry(ParserEntry.Call, 639, p, call, atomic, repeat, lookahead, 0, 31));
 						call = callIndex;
 					}
 
@@ -10175,7 +10214,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 630, p, call, atomic, repeat, lookahead, 0, 34));
+						entries.Add(new ParserEntry(ParserEntry.Call, 630, p, call, atomic, repeat, lookahead, 0, 35));
 						call = callIndex;
 						{ state = 104; goto Leave; }
 					}
@@ -10184,8 +10223,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 34 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 62, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 35 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 65, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -10199,7 +10238,7 @@ namespace AspectGenerator.FilterV2
 						{
 							c = text[p];
 							if (!(RecognizeIn_DotGram(RecognizeSet5_DotGram, c))) goto S636;
-							if (!(c <= 255 && RecognizeClass11_DotGram[c] != 0)) goto S633;
+							if (!(c <= 255 && RecognizeClass10_DotGram[c] != 0)) goto S633;
 						}
 						entries.Add(new ParserEntry(ParserEntry.Choice, 636, p, call, atomic, repeat, lookahead, 0));
 					}
@@ -10207,7 +10246,7 @@ namespace AspectGenerator.FilterV2
 					S633:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 634, p, call, atomic, repeat, lookahead, 0, 76));
+						entries.Add(new ParserEntry(ParserEntry.Call, 634, p, call, atomic, repeat, lookahead, 0, 77));
 						call = callIndex;
 						{ state = 358; goto Leave; }
 					}
@@ -10216,8 +10255,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 63, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 66, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -10228,7 +10267,7 @@ namespace AspectGenerator.FilterV2
 					S636:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 637, p, call, atomic, repeat, lookahead, 0, 69));
+						entries.Add(new ParserEntry(ParserEntry.Call, 637, p, call, atomic, repeat, lookahead, 0, 70));
 						call = callIndex;
 						{ state = 604; goto Leave; }
 					}
@@ -10237,8 +10276,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 69 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 64, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 70 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 67, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -10250,8 +10289,8 @@ namespace AspectGenerator.FilterV2
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 30 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 156, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 31 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 159, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -10264,213 +10303,23 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c <= 255 && RecognizeClass9_DotGram[c] != 0)) { state = 660; goto Leave; }
+							if (!(c == 'm')) { state = 655; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 660, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 655, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 653, p, call, atomic, repeat, lookahead, 0, 19));
+						entries.Add(new ParserEntry(ParserEntry.Call, 648, p, call, atomic, repeat, lookahead, 0, 19));
 						call = callIndex;
 					}
 
 					S643:
 					{
-						opened50 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 50, p, call, atomic, repeat, lookahead, 0));
+						opened52 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 52, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(44);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (c == 'm') { state = 651; goto Leave; }
-						if (c == 'i') { state = 649; goto Leave; }
-						if (c == 'o') goto S645;
-						expected = ExpectedSet_DotGram(44);
-						{ state = 2; goto Leave; }
-					}
-
-					S645:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 9)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "overrides", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(43);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("overrides")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'o')
-								{
-									if (text[p + 1] != 'v')
-										p += 1;
-									else if (text[p + 2] != 'e')
-										p += 2;
-									else if (text[p + 3] != 'r')
-										p += 3;
-									else if (text[p + 4] != 'r')
-										p += 4;
-									else if (text[p + 5] != 'i')
-										p += 5;
-									else if (text[p + 6] != 'd')
-										p += 6;
-									else if (text[p + 7] != 'e')
-										p += 7;
-									else
-										p += 8;
-								}
-							}
-							expected = ExpectedSet_DotGram(43);
-							{ state = 2; goto Leave; }
-						}
-						p += 9;
-						{ state = 647; goto Leave; }
-					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart21_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 647: goto S647;
-						case 649: goto S649;
-						case 651: goto S651;
-						case 653: goto S653;
-						case 655: goto S655;
-						case 657: goto S657;
-						case 658: goto S658;
-						case 660: goto S660;
-						case 662: goto S662;
-						case 667: goto S667;
-						case 669: goto S669;
-					}
-					goto Leave;
-
-					S647:
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(14);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						var openedAt = opened50;
-
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 50 || entries[openedAt].CallIndex != call)
-						{
-							var closed = 0;
-
-							for (openedAt = entries.Count - 1; openedAt >= 0; openedAt--)
-							{
-								var opened = entries[openedAt];
-
-								if (opened.State != 50) continue;
-
-								if (opened.Kind == ParserEntry.Capture)
-								{
-									closed++;
-									continue;
-								}
-
-								if (opened.Kind != ParserEntry.CaptureOpen)
-									continue;
-
-								if (closed == 0)
-									break;
-
-								closed--;
-							}
-
-							opened50 = openedAt;
-						}
-
-						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 50, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
-						{ state = 0; goto Leave; }
-					}
-
-					S649:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 10)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "implements", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(42);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 10), global::System.MemoryExtensions.AsSpan("implements")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'i')
-								{
-									if (text[p + 1] != 'm')
-										p += 1;
-									else if (text[p + 2] != 'p')
-										p += 2;
-									else if (text[p + 3] != 'l')
-										p += 3;
-									else if (text[p + 4] != 'e')
-										p += 4;
-									else if (text[p + 5] != 'm')
-										p += 5;
-									else if (text[p + 6] != 'e')
-										p += 6;
-									else if (text[p + 7] != 'n')
-										p += 7;
-									else if (text[p + 8] != 't')
-										p += 8;
-									else
-										p += 9;
-								}
-							}
-							expected = ExpectedSet_DotGram(42);
-							{ state = 2; goto Leave; }
-						}
-						p += 10;
-						goto S647;
-					}
-
-					S651:
 					{
 						if (p > 0)
 						{
@@ -10512,26 +10361,73 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
-						goto S647;
 					}
 
-					S653:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(14);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						var openedAt = opened52;
+
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 52 || entries[openedAt].CallIndex != call)
+						{
+							var closed = 0;
+
+							for (openedAt = entries.Count - 1; openedAt >= 0; openedAt--)
+							{
+								var opened = entries[openedAt];
+
+								if (opened.State != 52) continue;
+
+								if (opened.Kind == ParserEntry.Capture)
+								{
+									closed++;
+									continue;
+								}
+
+								if (opened.Kind != ParserEntry.CaptureOpen)
+									continue;
+
+								if (closed == 0)
+									break;
+
+								closed--;
+							}
+
+							opened52 = openedAt;
+						}
+
+						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
+						entries.Add(new ParserEntry(ParserEntry.Capture, 52, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						{ state = 0; goto Leave; }
+					}
+
+					S648:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
 						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 19 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 157, capturedCall, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 160, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 655, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 650, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S655:
+					S650:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != ':')
 						{
@@ -10544,25 +10440,45 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 657, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 652, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S657:
+					S652:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 658, p, call, atomic, repeat, lookahead, 0, 29));
+						entries.Add(new ParserEntry(ParserEntry.Call, 653, p, call, atomic, repeat, lookahead, 0, 30));
 						call = callIndex;
 						{ state = 102; goto Leave; }
 					}
 
-					S658:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart21_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 653: goto S653;
+						case 655: goto S655;
+						case 657: goto S657;
+						case 662: goto S662;
+						case 664: goto S664;
+						case 666: goto S666;
+						case 667: goto S667;
+						case 669: goto S669;
+						case 671: goto S671;
+					}
+					goto Leave;
+
+					S653:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 29 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 158, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 30 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 161, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -10570,26 +10486,26 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S660:
+					S655:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'r')) { state = 704; goto Leave; }
+							if (!(c == 'r')) { state = 699; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 704, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 699, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 667, p, call, atomic, repeat, lookahead, 0, 20));
+						entries.Add(new ParserEntry(ParserEntry.Call, 662, p, call, atomic, repeat, lookahead, 0, 20));
 						call = callIndex;
 					}
 
-					S662:
+					S657:
 					{
-						opened51 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 51, p, call, atomic, repeat, lookahead, 0));
+						opened53 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 53, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -10608,7 +10524,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 7)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "returns", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(45);
+							expected = ExpectedSet_DotGram(42);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 7), global::System.MemoryExtensions.AsSpan("returns")))
@@ -10631,7 +10547,7 @@ namespace AspectGenerator.FilterV2
 										p += 6;
 								}
 							}
-							expected = ExpectedSet_DotGram(45);
+							expected = ExpectedSet_DotGram(42);
 							{ state = 2; goto Leave; }
 						}
 						p += 7;
@@ -10650,9 +10566,9 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						var openedAt = opened51;
+						var openedAt = opened53;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 51 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 53 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -10660,7 +10576,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 51) continue;
+								if (opened.State != 53) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -10677,31 +10593,31 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened51 = openedAt;
+							opened53 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 51, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 53, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 						{ state = 0; goto Leave; }
 					}
 
-					S667:
+					S662:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
 						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 20 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 159, capturedCall, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 162, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 669, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 664, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S669:
+					S664:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != ':')
 						{
@@ -10714,63 +10630,41 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 671, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 666, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart22_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 671: goto S671;
-						case 672: goto S672;
-						case 674: goto S674;
-						case 676: goto S676;
-						case 687: goto S687;
-						case 689: goto S689;
-						case 695: goto S695;
-						case 697: goto S697;
-						case 698: goto S698;
-						case 700: goto S700;
-						case 702: goto S702;
-					}
-					goto Leave;
-
-					S671:
+					S666:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 702, p, call, atomic, repeat, lookahead, 0, 31));
+						entries.Add(new ParserEntry(ParserEntry.Call, 697, p, call, atomic, repeat, lookahead, 0, 32));
 						call = callIndex;
 					}
 
-					S672:
+					S667:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'a')) goto S676;
+							if (!(c == 'a')) goto S671;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 676, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 671, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 674, p, call, atomic, repeat, lookahead, 0, 34));
+						entries.Add(new ParserEntry(ParserEntry.Call, 669, p, call, atomic, repeat, lookahead, 0, 35));
 						call = callIndex;
 						{ state = 104; goto Leave; }
 					}
 
-					S674:
+					S669:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 34 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 65, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 35 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 68, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -10778,10 +10672,10 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S676:
+					S671:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 700, p, call, atomic, repeat, lookahead, 0, 88));
+						entries.Add(new ParserEntry(ParserEntry.Call, 695, p, call, atomic, repeat, lookahead, 0, 89));
 						call = callIndex;
 					}
 
@@ -10789,9 +10683,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'r')) goto S697;
+							if (!(c == 'r')) { state = 692; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 689, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 684, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -10926,17 +10820,39 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 687, p, call, atomic, repeat, lookahead, 0, 76));
+						entries.Add(new ParserEntry(ParserEntry.Call, 682, p, call, atomic, repeat, lookahead, 0, 77));
 						call = callIndex;
 						{ state = 358; goto Leave; }
 					}
 
-					S687:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart22_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 682: goto S682;
+						case 684: goto S684;
+						case 690: goto S690;
+						case 692: goto S692;
+						case 693: goto S693;
+						case 695: goto S695;
+						case 697: goto S697;
+						case 699: goto S699;
+						case 701: goto S701;
+						case 706: goto S706;
+						case 708: goto S708;
+					}
+					goto Leave;
+
+					S682:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 134, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 137, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -10944,14 +10860,14 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S689:
+					S684:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'r')) goto S697;
+							if (!(c == 'r')) goto S692;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 697, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 692, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -11016,17 +10932,51 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 695, p, call, atomic, repeat, lookahead, 0, 76));
+						entries.Add(new ParserEntry(ParserEntry.Call, 690, p, call, atomic, repeat, lookahead, 0, 77));
 						call = callIndex;
 						{ state = 358; goto Leave; }
+					}
+
+					S690:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 138, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 1, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S692:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 693, p, call, atomic, repeat, lookahead, 0, 77));
+						call = callIndex;
+						{ state = 358; goto Leave; }
+					}
+
+					S693:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 139, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 2, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
 					}
 
 					S695:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 135, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 89 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 69, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -11036,44 +10986,10 @@ namespace AspectGenerator.FilterV2
 
 					S697:
 					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 698, p, call, atomic, repeat, lookahead, 0, 76));
-						call = callIndex;
-						{ state = 358; goto Leave; }
-					}
-
-					S698:
-					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 136, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 2, p, call, atomic, repeat, lookahead, 0));
-						{ state = 0; goto Leave; }
-					}
-
-					S700:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 88 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 66, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 1, p, call, atomic, repeat, lookahead, 0));
-						{ state = 0; goto Leave; }
-					}
-
-					S702:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 31 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 160, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 32 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 163, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -11081,49 +10997,26 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart23_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 704: goto S704;
-						case 706: goto S706;
-						case 711: goto S711;
-						case 713: goto S713;
-						case 715: goto S715;
-						case 716: goto S716;
-						case 718: goto S718;
-						case 722: goto S722;
-						case 726: goto S726;
-						case 730: goto S730;
-						case 736: goto S736;
-						case 737: goto S737;
-					}
-					goto Leave;
-
-					S704:
+					S699:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'p')) { state = 826; goto Leave; }
+							if (!(c == 'p')) { state = 821; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 805, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 800, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 711, p, call, atomic, repeat, lookahead, 0, 21));
+						entries.Add(new ParserEntry(ParserEntry.Call, 706, p, call, atomic, repeat, lookahead, 0, 21));
 						call = callIndex;
 					}
 
-					S706:
+					S701:
 					{
-						opened52 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 52, p, call, atomic, repeat, lookahead, 0));
+						opened54 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 54, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -11142,7 +11035,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 6)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "params", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(46);
+							expected = ExpectedSet_DotGram(43);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("params")))
@@ -11163,7 +11056,7 @@ namespace AspectGenerator.FilterV2
 										p += 5;
 								}
 							}
-							expected = ExpectedSet_DotGram(46);
+							expected = ExpectedSet_DotGram(43);
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
@@ -11182,9 +11075,9 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						var openedAt = opened52;
+						var openedAt = opened54;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 52 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 54 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -11192,7 +11085,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 52) continue;
+								if (opened.State != 54) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -11209,31 +11102,31 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened52 = openedAt;
+							opened54 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 52, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 54, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 						{ state = 0; goto Leave; }
 					}
 
-					S711:
+					S706:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
 						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 21 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 161, capturedCall, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 164, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 713, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 708, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S713:
+					S708:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != ':')
 						{
@@ -11246,19 +11139,40 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 715, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 710, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S715:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart23_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 710: goto S710;
+						case 711: goto S711;
+						case 713: goto S713;
+						case 717: goto S717;
+						case 721: goto S721;
+						case 725: goto S725;
+						case 731: goto S731;
+						case 732: goto S732;
+						case 733: goto S733;
+						case 736: goto S736;
+					}
+					goto Leave;
+
+					S710:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 803, p, call, atomic, repeat, lookahead, 0, 32));
+						entries.Add(new ParserEntry(ParserEntry.Call, 798, p, call, atomic, repeat, lookahead, 0, 33));
 						call = callIndex;
 					}
 
-					S716:
+					S711:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -11266,27 +11180,27 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == 'a') { state = 800; goto Leave; }
-						if (c == '(') goto S717;
+						if (c == 'a') { state = 795; goto Leave; }
+						if (c == '(') goto S712;
 						expected = ExpectedSet_DotGram(73);
 						{ state = 2; goto Leave; }
 					}
 
-					S717:
+					S712:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 798, p, call, atomic, repeat, lookahead, 0, 89));
+						entries.Add(new ParserEntry(ParserEntry.Call, 793, p, call, atomic, repeat, lookahead, 0, 90));
 						call = callIndex;
 					}
 
-					S718:
+					S713:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '(')) { state = 794; goto Leave; }
+							if (!(c == '(')) { state = 789; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 794, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 789, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -11304,18 +11218,18 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 781, p, call, atomic, repeat, lookahead, 0, 90));
+						entries.Add(new ParserEntry(ParserEntry.Call, 776, p, call, atomic, repeat, lookahead, 0, 91));
 						call = callIndex;
 					}
 
-					S722:
+					S717:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '.')) goto S730;
+							if (!(c == '.')) goto S725;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 726, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 721, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -11360,18 +11274,18 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S726:
+					S721:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '.')) goto S730;
-							goto S727;
+							if (!(c == '.')) goto S725;
+							goto S722;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 730, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 725, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					S727:
+					S722:
 					{
 						if (text.Length - p < 2)
 						{
@@ -11409,14 +11323,14 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S730:
+					S725:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '_')) goto S736;
+							if (!(c == '_')) goto S731;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 736, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 731, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -11469,44 +11383,29 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S736:
+					S731:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass20_DotGram[c] != 0) { state = 740; goto Leave; }
+							if (c <= 255 && RecognizeClass19_DotGram[c] != 0) goto S735;
 						}
 					}
 
-					S737:
+					S732:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 738, p, call, atomic, repeat, lookahead, 0, 76));
+						entries.Add(new ParserEntry(ParserEntry.Call, 733, p, call, atomic, repeat, lookahead, 0, 77));
 						call = callIndex;
 						{ state = 358; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart24_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 738: goto S738;
-						case 740: goto S740;
-						case 741: goto S741;
-						case 759: goto S759;
-					}
-					goto Leave;
-
-					S738:
+					S733:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 140, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 143, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -11514,21 +11413,21 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S740:
+					S735:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S741:
+					S736:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 780, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 775, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 779, p, call, atomic, repeat, lookahead, 0, 91));
+						entries.Add(new ParserEntry(ParserEntry.Call, 774, p, call, atomic, repeat, lookahead, 0, 92));
 						call = callIndex;
 					}
 
@@ -11541,17 +11440,17 @@ namespace AspectGenerator.FilterV2
 						c = text[p];
 						switch (c)
 						{
-							case 'i': { state = 774; goto Leave; }
-							case 'o': { state = 769; goto Leave; }
-							case 'p': goto S764;
-							case 'r': goto S749;
-							case 't': goto S744;
+							case 'i': { state = 769; goto Leave; }
+							case 'o': { state = 764; goto Leave; }
+							case 'p': { state = 759; goto Leave; }
+							case 'r': { state = 744; goto Leave; }
+							case 't': goto S739;
 						}
 						expected = ExpectedSet_DotGram(138);
 						{ state = 2; goto Leave; }
 					}
 
-					S744:
+					S739:
 					{
 						if (p > 0)
 						{
@@ -11619,9 +11518,24 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S749:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart24_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 759, p, call, atomic, repeat, lookahead, 0));
+						case 744: goto S744;
+						case 754: goto S754;
+						case 759: goto S759;
+						case 764: goto S764;
+					}
+					goto Leave;
+
+					S744:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 754, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -11759,7 +11673,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S759:
+					S754:
 					{
 						if (p > 0)
 						{
@@ -11825,7 +11739,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S764:
+					S759:
 					{
 						if (p > 0)
 						{
@@ -11836,37 +11750,13 @@ namespace AspectGenerator.FilterV2
 								{ state = 2; goto Leave; }
 							}
 						}
-						{ state = 765; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart25_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 765: goto S765;
-						case 769: goto S769;
-						case 774: goto S774;
-						case 779: goto S779;
-						case 780: goto S780;
-						case 781: goto S781;
-						case 792: goto S792;
-						case 793: goto S793;
-						case 794: goto S794;
-						case 798: goto S798;
-						case 800: goto S800;
-					}
-					goto Leave;
-
-					S765:
 					{
 						if (text.Length - p < 6)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "params", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(46);
+							expected = ExpectedSet_DotGram(43);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("params")))
@@ -11887,7 +11777,7 @@ namespace AspectGenerator.FilterV2
 										p += 5;
 								}
 							}
-							expected = ExpectedSet_DotGram(46);
+							expected = ExpectedSet_DotGram(43);
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
@@ -11921,7 +11811,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S769:
+					S764:
 					{
 						if (p > 0)
 						{
@@ -11987,7 +11877,33 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S774:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart25_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 769: goto S769;
+						case 774: goto S774;
+						case 775: goto S775;
+						case 776: goto S776;
+						case 787: goto S787;
+						case 788: goto S788;
+						case 789: goto S789;
+						case 793: goto S793;
+						case 795: goto S795;
+						case 796: goto S796;
+						case 798: goto S798;
+						case 800: goto S800;
+						case 802: goto S802;
+						case 807: goto S807;
+						case 809: goto S809;
+					}
+					goto Leave;
+
+					S769:
 					{
 						if (p > 0)
 						{
@@ -12048,16 +11964,16 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S779:
+					S774:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 91 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 139, capturedCall, call, atomic, repeat, lookahead, p));
-						{ state = 741; goto Leave; }
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 92 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 142, capturedCall, call, atomic, repeat, lookahead, p));
+						{ state = 736; goto Leave; }
 					}
 
-					S780:
+					S775:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -12066,26 +11982,26 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 737; goto Leave; }
+						{ state = 732; goto Leave; }
 					}
 
-					S781:
+					S776:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 90 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 137, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 91 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 140, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass18_DotGram[c] != 0) goto S786;
+							if (c <= 255 && RecognizeClass17_DotGram[c] != 0) goto S781;
 						}
 					}
 
-					S783:
+					S778:
 					{
 						p = Scan_DotGram_Lex_Sp(text, p);
 					}
@@ -12104,16 +12020,16 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S786:
+					S781:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S787:
+					S782:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 793, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 788, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -12135,21 +12051,21 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 792, p, call, atomic, repeat, lookahead, 0, 90));
+						entries.Add(new ParserEntry(ParserEntry.Call, 787, p, call, atomic, repeat, lookahead, 0, 91));
 						call = callIndex;
-						{ state = 722; goto Leave; }
+						{ state = 717; goto Leave; }
 					}
 
-					S792:
+					S787:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 90 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 138, capturedCall, call, atomic, repeat, lookahead, p));
-						goto S787;
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 91 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 141, capturedCall, call, atomic, repeat, lookahead, p));
+						goto S782;
 					}
 
-					S793:
+					S788:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -12158,10 +12074,10 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						goto S783;
+						goto S778;
 					}
 
-					S794:
+					S789:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '(')
 						{
@@ -12189,12 +12105,12 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S798:
+					S793:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 89 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 68, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 90 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 71, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -12202,45 +12118,20 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S800:
+					S795:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 801, p, call, atomic, repeat, lookahead, 0, 34));
+						entries.Add(new ParserEntry(ParserEntry.Call, 796, p, call, atomic, repeat, lookahead, 0, 35));
 						call = callIndex;
 						{ state = 104; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart26_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 801: goto S801;
-						case 803: goto S803;
-						case 805: goto S805;
-						case 807: goto S807;
-						case 812: goto S812;
-						case 814: goto S814;
-						case 816: goto S816;
-						case 817: goto S817;
-						case 819: goto S819;
-						case 821: goto S821;
-						case 822: goto S822;
-						case 824: goto S824;
-						case 826: goto S826;
-						case 828: goto S828;
-					}
-					goto Leave;
-
-					S801:
+					S796:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 34 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 67, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 35 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 70, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -12248,12 +12139,12 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S803:
+					S798:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 32 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 162, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 33 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 165, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -12261,26 +12152,26 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S805:
+					S800:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'p')) goto S826;
+							if (!(c == 'p')) { state = 821; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 826, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 821, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 812, p, call, atomic, repeat, lookahead, 0, 22));
+						entries.Add(new ParserEntry(ParserEntry.Call, 807, p, call, atomic, repeat, lookahead, 0, 22));
 						call = callIndex;
 					}
 
-					S807:
+					S802:
 					{
-						opened53 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 53, p, call, atomic, repeat, lookahead, 0));
+						opened55 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 55, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -12299,7 +12190,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 5)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "param", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(47);
+							expected = ExpectedSet_DotGram(44);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 5), global::System.MemoryExtensions.AsSpan("param")))
@@ -12318,1772 +12209,12 @@ namespace AspectGenerator.FilterV2
 										p += 4;
 								}
 							}
-							expected = ExpectedSet_DotGram(47);
+							expected = ExpectedSet_DotGram(44);
 							{ state = 2; goto Leave; }
 						}
 						p += 5;
 					}
 
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(14);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						var openedAt = opened53;
-
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 53 || entries[openedAt].CallIndex != call)
-						{
-							var closed = 0;
-
-							for (openedAt = entries.Count - 1; openedAt >= 0; openedAt--)
-							{
-								var opened = entries[openedAt];
-
-								if (opened.State != 53) continue;
-
-								if (opened.Kind == ParserEntry.Capture)
-								{
-									closed++;
-									continue;
-								}
-
-								if (opened.Kind != ParserEntry.CaptureOpen)
-									continue;
-
-								if (closed == 0)
-									break;
-
-								closed--;
-							}
-
-							opened53 = openedAt;
-						}
-
-						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 53, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
-						{ state = 0; goto Leave; }
-					}
-
-					S812:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 22 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 163, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						seaming++;
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 814, p, call, atomic, repeat, lookahead, 0, -2));
-						call = callIndex;
-						{ state = 33; goto Leave; }
-					}
-
-					S814:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != ':')
-						{
-							expected = ExpectedSet_DotGram(32);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					{
-						seaming++;
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 816, p, call, atomic, repeat, lookahead, 0, -2));
-						call = callIndex;
-						{ state = 33; goto Leave; }
-					}
-
-					S816:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 824, p, call, atomic, repeat, lookahead, 0, 33));
-						call = callIndex;
-					}
-
-					S817:
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c == 'a')) goto S821;
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 821, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 819, p, call, atomic, repeat, lookahead, 0, 34));
-						call = callIndex;
-						{ state = 104; goto Leave; }
-					}
-
-					S819:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 34 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 69, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 0, p, call, atomic, repeat, lookahead, 0));
-						{ state = 0; goto Leave; }
-					}
-
-					S821:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 822, p, call, atomic, repeat, lookahead, 0, 90));
-						call = callIndex;
-						{ state = 722; goto Leave; }
-					}
-
-					S822:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 90 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 70, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 1, p, call, atomic, repeat, lookahead, 0));
-						{ state = 0; goto Leave; }
-					}
-
-					S824:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 33 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 164, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 5, p, call, atomic, repeat, lookahead, 0));
-						{ state = 0; goto Leave; }
-					}
-
-					S826:
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c <= 255 && RecognizeClass8_DotGram[c] != 0)) { state = 909; goto Leave; }
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 859, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 852, p, call, atomic, repeat, lookahead, 0, 23));
-						call = callIndex;
-					}
-
-					S828:
-					{
-						opened54 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 54, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(57);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						switch (c)
-						{
-							case 'a': { state = 847; goto Leave; }
-							case 'e': { state = 842; goto Leave; }
-							case 'g': { state = 840; goto Leave; }
-							case 'l': { state = 838; goto Leave; }
-							case 'o': { state = 836; goto Leave; }
-							case 's': { state = 834; goto Leave; }
-							case 'v': goto S830;
-						}
-						expected = ExpectedSet_DotGram(57);
-						{ state = 2; goto Leave; }
-					}
-
-					S830:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 10)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "virtuality", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(56);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 10), global::System.MemoryExtensions.AsSpan("virtuality")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'v')
-								{
-									if (text[p + 1] != 'i')
-										p += 1;
-									else if (text[p + 2] != 'r')
-										p += 2;
-									else if (text[p + 3] != 't')
-										p += 3;
-									else if (text[p + 4] != 'u')
-										p += 4;
-									else if (text[p + 5] != 'a')
-										p += 5;
-									else if (text[p + 6] != 'l')
-										p += 6;
-									else if (text[p + 7] != 'i')
-										p += 7;
-									else if (text[p + 8] != 't')
-										p += 8;
-									else
-										p += 9;
-								}
-							}
-							expected = ExpectedSet_DotGram(56);
-							{ state = 2; goto Leave; }
-						}
-						p += 10;
-						{ state = 832; goto Leave; }
-					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart27_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 832: goto S832;
-						case 834: goto S834;
-						case 836: goto S836;
-						case 838: goto S838;
-						case 840: goto S840;
-						case 842: goto S842;
-						case 845: goto S845;
-						case 847: goto S847;
-					}
-					goto Leave;
-
-					S832:
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(14);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						var openedAt = opened54;
-
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 54 || entries[openedAt].CallIndex != call)
-						{
-							var closed = 0;
-
-							for (openedAt = entries.Count - 1; openedAt >= 0; openedAt--)
-							{
-								var opened = entries[openedAt];
-
-								if (opened.State != 54) continue;
-
-								if (opened.Kind == ParserEntry.Capture)
-								{
-									closed++;
-									continue;
-								}
-
-								if (opened.Kind != ParserEntry.CaptureOpen)
-									continue;
-
-								if (closed == 0)
-									break;
-
-								closed--;
-							}
-
-							opened54 = openedAt;
-						}
-
-						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 54, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
-						{ state = 0; goto Leave; }
-					}
-
-					S834:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 6)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "static", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(55);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("static")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 's')
-								{
-									if (text[p + 1] != 't')
-										p += 1;
-									else if (text[p + 2] != 'a')
-										p += 2;
-									else if (text[p + 3] != 't')
-										p += 3;
-									else if (text[p + 4] != 'i')
-										p += 4;
-									else
-										p += 5;
-								}
-							}
-							expected = ExpectedSet_DotGram(55);
-							{ state = 2; goto Leave; }
-						}
-						p += 6;
-						goto S832;
-					}
-
-					S836:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 6)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "origin", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(54);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("origin")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'o')
-								{
-									if (text[p + 1] != 'r')
-										p += 1;
-									else if (text[p + 2] != 'i')
-										p += 2;
-									else if (text[p + 3] != 'g')
-										p += 3;
-									else if (text[p + 4] != 'i')
-										p += 4;
-									else
-										p += 5;
-								}
-							}
-							expected = ExpectedSet_DotGram(54);
-							{ state = 2; goto Leave; }
-						}
-						p += 6;
-						goto S832;
-					}
-
-					S838:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 8)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "location", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(53);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 8), global::System.MemoryExtensions.AsSpan("location")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'l')
-								{
-									if (text[p + 1] != 'o')
-										p += 1;
-									else if (text[p + 2] != 'c')
-										p += 2;
-									else if (text[p + 3] != 'a')
-										p += 3;
-									else if (text[p + 4] != 't')
-										p += 4;
-									else if (text[p + 5] != 'i')
-										p += 5;
-									else if (text[p + 6] != 'o')
-										p += 6;
-									else
-										p += 7;
-								}
-							}
-							expected = ExpectedSet_DotGram(53);
-							{ state = 2; goto Leave; }
-						}
-						p += 8;
-						goto S832;
-					}
-
-					S840:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 9)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "generated", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(52);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("generated")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'g')
-								{
-									if (text[p + 1] != 'e')
-										p += 1;
-									else if (text[p + 2] != 'n')
-										p += 2;
-									else if (text[p + 3] != 'e')
-										p += 3;
-									else if (text[p + 4] != 'r')
-										p += 4;
-									else if (text[p + 5] != 'a')
-										p += 5;
-									else if (text[p + 6] != 't')
-										p += 6;
-									else if (text[p + 7] != 'e')
-										p += 7;
-									else
-										p += 8;
-								}
-							}
-							expected = ExpectedSet_DotGram(52);
-							{ state = 2; goto Leave; }
-						}
-						p += 9;
-						goto S832;
-					}
-
-					S842:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 845, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 6)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "extern", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(51);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("extern")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'e')
-								{
-									if (text[p + 1] != 'x')
-										p += 1;
-									else if (text[p + 2] != 't')
-										p += 2;
-									else if (text[p + 3] != 'e')
-										p += 3;
-									else if (text[p + 4] != 'r')
-										p += 4;
-									else
-										p += 5;
-								}
-							}
-							expected = ExpectedSet_DotGram(51);
-							{ state = 2; goto Leave; }
-						}
-						p += 6;
-						goto S832;
-					}
-
-					S845:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 9)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "extension", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(50);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("extension")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'e')
-								{
-									if (text[p + 1] != 'x')
-										p += 1;
-									else if (text[p + 2] != 't')
-										p += 2;
-									else if (text[p + 3] != 'e')
-										p += 3;
-									else if (text[p + 4] != 'n')
-										p += 4;
-									else if (text[p + 5] != 's')
-										p += 5;
-									else if (text[p + 6] != 'i')
-										p += 6;
-									else if (text[p + 7] != 'o')
-										p += 7;
-									else
-										p += 8;
-								}
-							}
-							expected = ExpectedSet_DotGram(50);
-							{ state = 2; goto Leave; }
-						}
-						p += 9;
-						goto S832;
-					}
-
-					S847:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 850, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-						{ state = 849; goto Leave; }
-					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart28_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 849: goto S849;
-						case 850: goto S850;
-						case 852: goto S852;
-						case 854: goto S854;
-						case 856: goto S856;
-						case 857: goto S857;
-						case 859: goto S859;
-						case 861: goto S861;
-						case 863: goto S863;
-						case 865: goto S865;
-						case 867: goto S867;
-						case 870: goto S870;
-					}
-					goto Leave;
-
-					S849:
-					{
-						if (text.Length - p < 13)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "accessibility", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(49);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 13), global::System.MemoryExtensions.AsSpan("accessibility")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'a')
-								{
-									if (text[p + 1] != 'c')
-										p += 1;
-									else if (text[p + 2] != 'c')
-										p += 2;
-									else if (text[p + 3] != 'e')
-										p += 3;
-									else if (text[p + 4] != 's')
-										p += 4;
-									else if (text[p + 5] != 's')
-										p += 5;
-									else if (text[p + 6] != 'i')
-										p += 6;
-									else if (text[p + 7] != 'b')
-										p += 7;
-									else if (text[p + 8] != 'i')
-										p += 8;
-									else if (text[p + 9] != 'l')
-										p += 9;
-									else if (text[p + 10] != 'i')
-										p += 10;
-									else if (text[p + 11] != 't')
-										p += 11;
-									else
-										p += 12;
-								}
-							}
-							expected = ExpectedSet_DotGram(49);
-							{ state = 2; goto Leave; }
-						}
-						p += 13;
-						{ state = 832; goto Leave; }
-					}
-
-					S850:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 5)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "async", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(48);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 5), global::System.MemoryExtensions.AsSpan("async")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'a')
-								{
-									if (text[p + 1] != 's')
-										p += 1;
-									else if (text[p + 2] != 'y')
-										p += 2;
-									else if (text[p + 3] != 'n')
-										p += 3;
-									else
-										p += 4;
-								}
-							}
-							expected = ExpectedSet_DotGram(48);
-							{ state = 2; goto Leave; }
-						}
-						p += 5;
-						{ state = 832; goto Leave; }
-					}
-
-					S852:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 23 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 165, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						seaming++;
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 854, p, call, atomic, repeat, lookahead, 0, -2));
-						call = callIndex;
-						{ state = 33; goto Leave; }
-					}
-
-					S854:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != ':')
-						{
-							expected = ExpectedSet_DotGram(32);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					{
-						seaming++;
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 856, p, call, atomic, repeat, lookahead, 0, -2));
-						call = callIndex;
-						{ state = 33; goto Leave; }
-					}
-
-					S856:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 857, p, call, atomic, repeat, lookahead, 0, 34));
-						call = callIndex;
-						{ state = 104; goto Leave; }
-					}
-
-					S857:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 34 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 166, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 6, p, call, atomic, repeat, lookahead, 0));
-						{ state = 0; goto Leave; }
-					}
-
-					S859:
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c <= 255 && RecognizeClass8_DotGram[c] != 0)) { state = 909; goto Leave; }
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 909, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 861, p, call, atomic, repeat, lookahead, 0, 23));
-						call = callIndex;
-						{ state = 828; goto Leave; }
-					}
-
-					S861:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 23 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 167, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						seaming++;
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 863, p, call, atomic, repeat, lookahead, 0, -2));
-						call = callIndex;
-						{ state = 33; goto Leave; }
-					}
-
-					S863:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != ':')
-						{
-							expected = ExpectedSet_DotGram(32);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					{
-						seaming++;
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 865, p, call, atomic, repeat, lookahead, 0, -2));
-						call = callIndex;
-						{ state = 33; goto Leave; }
-					}
-
-					S865:
-					{
-						var atomicIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
-						atomic = atomicIndex;
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S869;
-						}
-					}
-
-					S867:
-					{
-						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
-						var boundary = entries[atomic];
-						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
-						entries.RemoveRange(atomic, entries.Count - atomic);
-						atomic = boundary.AtomicIndex;
-						repeat = boundary.RepeatIndex;
-						lookahead = boundary.LookaheadIndex;
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 7, p, call, atomic, repeat, lookahead, 0));
-						{ state = 0; goto Leave; }
-					}
-
-					S869:
-					{
-						var repeatIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
-						repeat = repeatIndex;
-					}
-
-					S870:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var repeating = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 908, p, call, atomic, repeat, lookahead, 0));
-							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
-						}
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(31);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (c == '"') { state = 898; goto Leave; }
-						if (c == '(') goto S873;
-						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S872;
-						expected = ExpectedSet_DotGram(31);
-						{ state = 2; goto Leave; }
-					}
-
-					S872:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(30);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (!(!((c >= '\t' && c <= '\n') || c == '\r' || c == ' ' || (c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
-						{
-							expected = ExpectedSet_DotGram(30);
-							{ state = 2; goto Leave; }
-						}
-						p++;
-						goto S870;
-					}
-
-					S873:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 870, p, call, atomic, repeat, lookahead, 0, -1));
-						call = callIndex;
-						{ state = 874; goto Leave; }
-					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart29_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 874: goto S874;
-						case 879: goto S879;
-						case 881: goto S881;
-						case 893: goto S893;
-						case 897: goto S897;
-						case 898: goto S898;
-						case 904: goto S904;
-					}
-					goto Leave;
-
-					S874:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '(')
-						{
-							expected = ExpectedSet_DotGram(27);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					{
-						var atomicIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
-						atomic = atomicIndex;
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if ((c >= '\0' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S880;
-						}
-					}
-
-					S877:
-					{
-						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
-						var boundary = entries[atomic];
-						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
-						entries.RemoveRange(atomic, entries.Count - atomic);
-						atomic = boundary.AtomicIndex;
-						repeat = boundary.RepeatIndex;
-						lookahead = boundary.LookaheadIndex;
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c == ')')) goto S879;
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 879, p, call, atomic, repeat, lookahead, 0));
-						{ state = 64; goto Leave; }
-					}
-
-					S879:
-					{
-						var scanned = Scan_DotGram_eof(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(2);
-							{ state = 2; goto Leave; }
-						}
-						p = scanned;
-						{ state = 0; goto Leave; }
-					}
-
-					S880:
-					{
-						var repeatIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
-						repeat = repeatIndex;
-					}
-
-					S881:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var repeating = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 897, p, call, atomic, repeat, lookahead, 0));
-							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
-						}
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(96);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (c == '"') goto S887;
-						if (c == '(') goto S886;
-						if (c == '#') goto S884;
-						if ((c >= '\0' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S883;
-						expected = ExpectedSet_DotGram(96);
-						{ state = 2; goto Leave; }
-					}
-
-					S883:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(95);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (!(!((c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
-						{
-							expected = ExpectedSet_DotGram(95);
-							{ state = 2; goto Leave; }
-						}
-						p++;
-						goto S881;
-					}
-
-					S884:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '#')
-						{
-							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(3) : RecognizeUnrecorded_DotGram;
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					{
-						var runStart = p;
-						var stopFound = global::System.MemoryExtensions.IndexOfAny(text.Slice(p), '\n', '\r');
-						var stop = stopFound < 0 ? -1 : p + stopFound;
-						p = stop < 0 ? text.Length : stop;
-						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 881, runStart, call, atomic, repeat, lookahead, p));
-						goto S881;
-					}
-
-					S886:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 881, p, call, atomic, repeat, lookahead, 0, -1));
-						call = callIndex;
-						goto S874;
-					}
-
-					S887:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '"')
-						{
-							expected = ExpectedSet_DotGram(7);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					S888:
-					{
-						turn0 = p;
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(11);
-							goto S890;
-						}
-						c = text[p];
-						if (c == '\\') goto S895;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S894;
-						expected = ExpectedSet_DotGram(11);
-					}
-
-					S890:
-					{
-						if (p > turn0 && lookahead < 0)
-						{
-							if (p > failure.Position)
-							{
-								failure.Position = p;
-								failure.Expected = expected;
-								failure.ExpectedMore?.Clear();
-							}
-							if (p > reach)
-								reach = p;
-							if (p > reach0)
-								reach0 = p;
-						}
-						p = turn0;
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c == '"')) goto S893;
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 893, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '"')
-						{
-							expected = ExpectedSet_DotGram(7);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-						goto S881;
-					}
-
-					S893:
-					{
-						var scanned = Scan_DotGram_eof(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(2);
-							{ state = 2; goto Leave; }
-						}
-						p = scanned;
-						goto S881;
-					}
-
-					S894:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(10);
-							goto S890;
-						}
-						c = text[p];
-						if (!(!(c == '"' || c == '\\')))
-						{
-							expected = ExpectedSet_DotGram(10);
-							goto S890;
-						}
-						p++;
-						goto S888;
-					}
-
-					S895:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '\\')
-						{
-							expected = ExpectedSet_DotGram(9);
-							goto S890;
-						}
-						p += 1;
-					}
-
-					{
-						var scanned = Scan_DotGram_any(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(8);
-							goto S890;
-						}
-						p = scanned;
-						goto S888;
-					}
-
-					S897:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var finished = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
-						var previousRepeat = finished.RepeatIndex;
-						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
-						repeat = previousRepeat;
-						lookahead = finished.LookaheadIndex;
-						goto S877;
-					}
-
-					S898:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '"')
-						{
-							expected = ExpectedSet_DotGram(7);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					S899:
-					{
-						turn0 = p;
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(11);
-							goto S901;
-						}
-						c = text[p];
-						if (c == '\\') goto S906;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S905;
-						expected = ExpectedSet_DotGram(11);
-					}
-
-					S901:
-					{
-						if (p > turn0 && lookahead < 0)
-						{
-							if (p > failure.Position)
-							{
-								failure.Position = p;
-								failure.Expected = expected;
-								failure.ExpectedMore?.Clear();
-							}
-							if (p > reach)
-								reach = p;
-							if (p > reach0)
-								reach0 = p;
-						}
-						p = turn0;
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c == '"')) goto S904;
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 904, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '"')
-						{
-							expected = ExpectedSet_DotGram(7);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-						{ state = 870; goto Leave; }
-					}
-
-					S904:
-					{
-						var scanned = Scan_DotGram_eof(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(2);
-							{ state = 2; goto Leave; }
-						}
-						p = scanned;
-						{ state = 870; goto Leave; }
-					}
-
-					S905:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(10);
-							goto S901;
-						}
-						c = text[p];
-						if (!(!(c == '"' || c == '\\')))
-						{
-							expected = ExpectedSet_DotGram(10);
-							goto S901;
-						}
-						p++;
-						goto S899;
-					}
-
-					S906:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '\\')
-						{
-							expected = ExpectedSet_DotGram(9);
-							goto S901;
-						}
-						p += 1;
-					}
-
-					{
-						var scanned = Scan_DotGram_any(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(8);
-							goto S901;
-						}
-						p = scanned;
-						goto S899;
-					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart30_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 908: goto S908;
-						case 909: goto S909;
-						case 911: goto S911;
-						case 913: goto S913;
-						case 915: goto S915;
-						case 917: goto S917;
-						case 922: goto S922;
-						case 932: goto S932;
-						case 936: goto S936;
-					}
-					goto Leave;
-
-					S908:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var finished = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
-						var previousRepeat = finished.RepeatIndex;
-						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
-						repeat = previousRepeat;
-						lookahead = finished.LookaheadIndex;
-						{ state = 867; goto Leave; }
-					}
-
-					S909:
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c == 'p')) { state = 937; goto Leave; }
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 937, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 911, p, call, atomic, repeat, lookahead, 0, 21));
-						call = callIndex;
-						{ state = 706; goto Leave; }
-					}
-
-					S911:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 21 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 168, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						seaming++;
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 913, p, call, atomic, repeat, lookahead, 0, -2));
-						call = callIndex;
-						{ state = 33; goto Leave; }
-					}
-
-					S913:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != ':')
-						{
-							expected = ExpectedSet_DotGram(32);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					{
-						seaming++;
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 915, p, call, atomic, repeat, lookahead, 0, -2));
-						call = callIndex;
-						{ state = 33; goto Leave; }
-					}
-
-					S915:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(35);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (!(!((c >= '\t' && c <= '\n') || c == '\r' || c == ' ' || c == '#' || (c >= '(' && c <= ')'))))
-						{
-							expected = ExpectedSet_DotGram(35);
-							{ state = 2; goto Leave; }
-						}
-					}
-
-					{
-						seaming++;
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 917, p, call, atomic, repeat, lookahead, 0, -2));
-						call = callIndex;
-						{ state = 33; goto Leave; }
-					}
-
-					S917:
-					{
-						var atomicIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
-						atomic = atomicIndex;
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S921;
-						}
-					}
-
-					S919:
-					{
-						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
-						var boundary = entries[atomic];
-						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
-						entries.RemoveRange(atomic, entries.Count - atomic);
-						atomic = boundary.AtomicIndex;
-						repeat = boundary.RepeatIndex;
-						lookahead = boundary.LookaheadIndex;
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 8, p, call, atomic, repeat, lookahead, 0));
-						{ state = 0; goto Leave; }
-					}
-
-					S921:
-					{
-						var repeatIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
-						repeat = repeatIndex;
-					}
-
-					S922:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var repeating = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 936, p, call, atomic, repeat, lookahead, 0));
-							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
-						}
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(31);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (c == '"') goto S926;
-						if (c == '(') goto S925;
-						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S924;
-						expected = ExpectedSet_DotGram(31);
-						{ state = 2; goto Leave; }
-					}
-
-					S924:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(30);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (!(!((c >= '\t' && c <= '\n') || c == '\r' || c == ' ' || (c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
-						{
-							expected = ExpectedSet_DotGram(30);
-							{ state = 2; goto Leave; }
-						}
-						p++;
-						goto S922;
-					}
-
-					S925:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 922, p, call, atomic, repeat, lookahead, 0, -1));
-						call = callIndex;
-						{ state = 874; goto Leave; }
-					}
-
-					S926:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '"')
-						{
-							expected = ExpectedSet_DotGram(7);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					S927:
-					{
-						turn0 = p;
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(11);
-							goto S929;
-						}
-						c = text[p];
-						if (c == '\\') goto S934;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S933;
-						expected = ExpectedSet_DotGram(11);
-					}
-
-					S929:
-					{
-						if (p > turn0 && lookahead < 0)
-						{
-							if (p > failure.Position)
-							{
-								failure.Position = p;
-								failure.Expected = expected;
-								failure.ExpectedMore?.Clear();
-							}
-							if (p > reach)
-								reach = p;
-							if (p > reach0)
-								reach0 = p;
-						}
-						p = turn0;
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c == '"')) goto S932;
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 932, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '"')
-						{
-							expected = ExpectedSet_DotGram(7);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-						goto S922;
-					}
-
-					S932:
-					{
-						var scanned = Scan_DotGram_eof(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(2);
-							{ state = 2; goto Leave; }
-						}
-						p = scanned;
-						goto S922;
-					}
-
-					S933:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(10);
-							goto S929;
-						}
-						c = text[p];
-						if (!(!(c == '"' || c == '\\')))
-						{
-							expected = ExpectedSet_DotGram(10);
-							goto S929;
-						}
-						p++;
-						goto S927;
-					}
-
-					S934:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '\\')
-						{
-							expected = ExpectedSet_DotGram(9);
-							goto S929;
-						}
-						p += 1;
-					}
-
-					{
-						var scanned = Scan_DotGram_any(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(8);
-							goto S929;
-						}
-						p = scanned;
-						goto S927;
-					}
-
-					S936:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var finished = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
-						var previousRepeat = finished.RepeatIndex;
-						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
-						repeat = previousRepeat;
-						lookahead = finished.LookaheadIndex;
-						goto S919;
-					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart31_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 937: goto S937;
-						case 939: goto S939;
-						case 943: goto S943;
-						case 950: goto S950;
-					}
-					goto Leave;
-
-					S937:
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c <= 255 && RecognizeClass7_DotGram[c] != 0)) { state = 987; goto Leave; }
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 987, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 961, p, call, atomic, repeat, lookahead, 0, 24));
-						call = callIndex;
-					}
-
-					S939:
-					{
-						opened55 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 55, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(66);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						switch (c)
-						{
-							case 'a': { state = 959; goto Leave; }
-							case 'c': { state = 957; goto Leave; }
-							case 'f': goto S952;
-							case 'p': goto S947;
-							case 'r': goto S945;
-							case 's': goto S941;
-						}
-						expected = ExpectedSet_DotGram(66);
-						{ state = 2; goto Leave; }
-					}
-
-					S941:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 9)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "signature", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(65);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("signature")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 's')
-								{
-									if (text[p + 1] != 'i')
-										p += 1;
-									else if (text[p + 2] != 'g')
-										p += 2;
-									else if (text[p + 3] != 'n')
-										p += 3;
-									else if (text[p + 4] != 'a')
-										p += 4;
-									else if (text[p + 5] != 't')
-										p += 5;
-									else if (text[p + 6] != 'u')
-										p += 6;
-									else if (text[p + 7] != 'r')
-										p += 7;
-									else
-										p += 8;
-								}
-							}
-							expected = ExpectedSet_DotGram(65);
-							{ state = 2; goto Leave; }
-						}
-						p += 9;
-					}
-
-					S943:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -14132,388 +12263,23 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S945:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 5)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "regex", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(64);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 5), global::System.MemoryExtensions.AsSpan("regex")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'r')
-								{
-									if (text[p + 1] != 'e')
-										p += 1;
-									else if (text[p + 2] != 'g')
-										p += 2;
-									else if (text[p + 3] != 'e')
-										p += 3;
-									else
-										p += 4;
-								}
-							}
-							expected = ExpectedSet_DotGram(64);
-							{ state = 2; goto Leave; }
-						}
-						p += 5;
-						goto S943;
-					}
-
-					S947:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 950, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 7)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "pattern", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(63);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 7), global::System.MemoryExtensions.AsSpan("pattern")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'p')
-								{
-									if (text[p + 1] != 'a')
-										p += 1;
-									else if (text[p + 2] != 't')
-										p += 2;
-									else if (text[p + 3] != 't')
-										p += 3;
-									else if (text[p + 4] != 'e')
-										p += 4;
-									else if (text[p + 5] != 'r')
-										p += 5;
-									else
-										p += 6;
-								}
-							}
-							expected = ExpectedSet_DotGram(63);
-							{ state = 2; goto Leave; }
-						}
-						p += 7;
-						goto S943;
-					}
-
-					S950:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 4)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "path", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(62);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 4), global::System.MemoryExtensions.AsSpan("path")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'p')
-								{
-									if (text[p + 1] != 'a')
-										p += 1;
-									else if (text[p + 2] != 't')
-										p += 2;
-									else
-										p += 3;
-								}
-							}
-							expected = ExpectedSet_DotGram(62);
-							{ state = 2; goto Leave; }
-						}
-						p += 4;
-						goto S943;
-					}
-
-					S952:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 955, p, call, atomic, repeat, lookahead, 0));
-						{ state = 953; goto Leave; }
-					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart32_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 953: goto S953;
-						case 955: goto S955;
-						case 957: goto S957;
-						case 959: goto S959;
-						case 961: goto S961;
-						case 963: goto S963;
-						case 965: goto S965;
-						case 968: goto S968;
-						case 972: goto S972;
-					}
-					goto Leave;
-
-					S953:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 8)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "fulltype", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(61);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 8), global::System.MemoryExtensions.AsSpan("fulltype")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'f')
-								{
-									if (text[p + 1] != 'u')
-										p += 1;
-									else if (text[p + 2] != 'l')
-										p += 2;
-									else if (text[p + 3] != 'l')
-										p += 3;
-									else if (text[p + 4] != 't')
-										p += 4;
-									else if (text[p + 5] != 'y')
-										p += 5;
-									else if (text[p + 6] != 'p')
-										p += 6;
-									else
-										p += 7;
-								}
-							}
-							expected = ExpectedSet_DotGram(61);
-							{ state = 2; goto Leave; }
-						}
-						p += 8;
-						{ state = 943; goto Leave; }
-					}
-
-					S955:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 10)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "fullmethod", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(60);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 10), global::System.MemoryExtensions.AsSpan("fullmethod")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'f')
-								{
-									if (text[p + 1] != 'u')
-										p += 1;
-									else if (text[p + 2] != 'l')
-										p += 2;
-									else if (text[p + 3] != 'l')
-										p += 3;
-									else if (text[p + 4] != 'm')
-										p += 4;
-									else if (text[p + 5] != 'e')
-										p += 5;
-									else if (text[p + 6] != 't')
-										p += 6;
-									else if (text[p + 7] != 'h')
-										p += 7;
-									else if (text[p + 8] != 'o')
-										p += 8;
-									else
-										p += 9;
-								}
-							}
-							expected = ExpectedSet_DotGram(60);
-							{ state = 2; goto Leave; }
-						}
-						p += 10;
-						{ state = 943; goto Leave; }
-					}
-
-					S957:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 8)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "contains", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(59);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 8), global::System.MemoryExtensions.AsSpan("contains")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'c')
-								{
-									if (text[p + 1] != 'o')
-										p += 1;
-									else if (text[p + 2] != 'n')
-										p += 2;
-									else if (text[p + 3] != 't')
-										p += 3;
-									else if (text[p + 4] != 'a')
-										p += 4;
-									else if (text[p + 5] != 'i')
-										p += 5;
-									else if (text[p + 6] != 'n')
-										p += 6;
-									else
-										p += 7;
-								}
-							}
-							expected = ExpectedSet_DotGram(59);
-							{ state = 2; goto Leave; }
-						}
-						p += 8;
-						{ state = 943; goto Leave; }
-					}
-
-					S959:
-					{
-						if (p > 0)
-						{
-							c = text[p - 1];
-							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
-							{
-								expected = ExpectedSet_DotGram(16);
-								{ state = 2; goto Leave; }
-							}
-						}
-					}
-
-					{
-						if (text.Length - p < 10)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "attributes", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(58);
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 10), global::System.MemoryExtensions.AsSpan("attributes")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == 'a')
-								{
-									if (text[p + 1] != 't')
-										p += 1;
-									else if (text[p + 2] != 't')
-										p += 2;
-									else if (text[p + 3] != 'r')
-										p += 3;
-									else if (text[p + 4] != 'i')
-										p += 4;
-									else if (text[p + 5] != 'b')
-										p += 5;
-									else if (text[p + 6] != 'u')
-										p += 6;
-									else if (text[p + 7] != 't')
-										p += 7;
-									else if (text[p + 8] != 'e')
-										p += 8;
-									else
-										p += 9;
-								}
-							}
-							expected = ExpectedSet_DotGram(58);
-							{ state = 2; goto Leave; }
-						}
-						p += 10;
-						{ state = 943; goto Leave; }
-					}
-
-					S961:
+					S807:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 24 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 169, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 22 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 166, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 963, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 809, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S963:
+					S809:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != ':')
 						{
@@ -14526,270 +12292,119 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 965, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 811, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
-					}
-
-					S965:
-					{
-						capture170 = p;
-					}
-
-					{
-						var atomicIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
-						atomic = atomicIndex;
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S971;
-						}
-					}
-
-					S968:
-					{
-						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
-						var boundary = entries[atomic];
-						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
-						entries.RemoveRange(atomic, entries.Count - atomic);
-						atomic = boundary.AtomicIndex;
-						repeat = boundary.RepeatIndex;
-						lookahead = boundary.LookaheadIndex;
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 170, capture170, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 9, p, call, atomic, repeat, lookahead, 0));
-						{ state = 0; goto Leave; }
-					}
-
-					S971:
-					{
-						var repeatIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
-						repeat = repeatIndex;
-					}
-
-					S972:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var repeating = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 986, p, call, atomic, repeat, lookahead, 0));
-							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
-						}
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(34);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (c == '"') { state = 976; goto Leave; }
-						if (c == '(') goto S975;
-						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S974;
-						expected = ExpectedSet_DotGram(34);
-						{ state = 2; goto Leave; }
-					}
-
-					S974:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(33);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (!(!(c == '\n' || c == '\r' || (c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
-						{
-							expected = ExpectedSet_DotGram(33);
-							{ state = 2; goto Leave; }
-						}
-						p++;
-						goto S972;
-					}
-
-					S975:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 972, p, call, atomic, repeat, lookahead, 0, -1));
-						call = callIndex;
-						{ state = 874; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart33_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart26_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 976: goto S976;
-						case 982: goto S982;
-						case 986: goto S986;
-						case 987: goto S987;
-						case 989: goto S989;
-						case 997: goto S997;
-						case 999: goto S999;
+						case 811: goto S811;
+						case 812: goto S812;
+						case 814: goto S814;
+						case 816: goto S816;
+						case 817: goto S817;
+						case 819: goto S819;
+						case 821: goto S821;
+						case 823: goto S823;
+						case 827: goto S827;
 					}
 					goto Leave;
 
-					S976:
+					S811:
 					{
-						if ((uint)p >= (uint)text.Length || text[p] != '"')
-						{
-							expected = ExpectedSet_DotGram(7);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 819, p, call, atomic, repeat, lookahead, 0, 34));
+						call = callIndex;
 					}
 
-					S977:
-					{
-						turn0 = p;
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(11);
-							goto S979;
-						}
-						c = text[p];
-						if (c == '\\') goto S984;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S983;
-						expected = ExpectedSet_DotGram(11);
-					}
-
-					S979:
-					{
-						if (p > turn0 && lookahead < 0)
-						{
-							if (p > failure.Position)
-							{
-								failure.Position = p;
-								failure.Expected = expected;
-								failure.ExpectedMore?.Clear();
-							}
-							if (p > reach)
-								reach = p;
-							if (p > reach0)
-								reach0 = p;
-						}
-						p = turn0;
-					}
-
+					S812:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '"')) goto S982;
+							if (!(c == 'a')) goto S816;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 982, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '"')
-						{
-							expected = ExpectedSet_DotGram(7);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-						{ state = 972; goto Leave; }
-					}
-
-					S982:
-					{
-						var scanned = Scan_DotGram_eof(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(2);
-							{ state = 2; goto Leave; }
-						}
-						p = scanned;
-						{ state = 972; goto Leave; }
-					}
-
-					S983:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(10);
-							goto S979;
-						}
-						c = text[p];
-						if (!(!(c == '"' || c == '\\')))
-						{
-							expected = ExpectedSet_DotGram(10);
-							goto S979;
-						}
-						p++;
-						goto S977;
-					}
-
-					S984:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '\\')
-						{
-							expected = ExpectedSet_DotGram(9);
-							goto S979;
-						}
-						p += 1;
-					}
-
-					{
-						var scanned = Scan_DotGram_any(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(8);
-							goto S979;
-						}
-						p = scanned;
-						goto S977;
-					}
-
-					S986:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var finished = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
-						var previousRepeat = finished.RepeatIndex;
-						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
-						repeat = previousRepeat;
-						lookahead = finished.LookaheadIndex;
-						{ state = 968; goto Leave; }
-					}
-
-					S987:
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c == 'a' || c == 'w')) { state = 1023; goto Leave; }
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1023, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 816, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 997, p, call, atomic, repeat, lookahead, 0, 25));
+						entries.Add(new ParserEntry(ParserEntry.Call, 814, p, call, atomic, repeat, lookahead, 0, 35));
+						call = callIndex;
+						{ state = 104; goto Leave; }
+					}
+
+					S814:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 35 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 72, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 0, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S816:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 817, p, call, atomic, repeat, lookahead, 0, 91));
+						call = callIndex;
+						{ state = 717; goto Leave; }
+					}
+
+					S817:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 91 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 73, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 1, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S819:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 34 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 167, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 5, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S821:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c <= 255 && RecognizeClass8_DotGram[c] != 0)) { state = 904; goto Leave; }
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 854, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 847, p, call, atomic, repeat, lookahead, 0, 23));
 						call = callIndex;
 					}
 
-					S989:
+					S823:
 					{
 						opened56 = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 56, p, call, atomic, repeat, lookahead, 0));
@@ -14798,17 +12413,25 @@ namespace AspectGenerator.FilterV2
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
-							expected = ExpectedSet_DotGram(69);
+							expected = ExpectedSet_DotGram(54);
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == 'w') goto S995;
-						if (c == 'a') goto S991;
-						expected = ExpectedSet_DotGram(69);
+						switch (c)
+						{
+							case 'a': { state = 842; goto Leave; }
+							case 'e': { state = 837; goto Leave; }
+							case 'g': { state = 835; goto Leave; }
+							case 'l': { state = 833; goto Leave; }
+							case 'o': goto S831;
+							case 's': goto S829;
+							case 'v': goto S825;
+						}
+						expected = ExpectedSet_DotGram(54);
 						{ state = 2; goto Leave; }
 					}
 
-					S991:
+					S825:
 					{
 						if (p > 0)
 						{
@@ -14822,41 +12445,45 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						if (text.Length - p < 8)
+						if (text.Length - p < 10)
 						{
-							p = RecognizeRanOut_DotGram(text, p, "assembly", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(68);
+							p = RecognizeRanOut_DotGram(text, p, "virtuality", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(53);
 							{ state = 2; goto Leave; }
 						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 8), global::System.MemoryExtensions.AsSpan("assembly")))
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 10), global::System.MemoryExtensions.AsSpan("virtuality")))
 						{
 							if (lookahead < 0)
 							{
-								if (text[p] == 'a')
+								if (text[p] == 'v')
 								{
-									if (text[p + 1] != 's')
+									if (text[p + 1] != 'i')
 										p += 1;
-									else if (text[p + 2] != 's')
+									else if (text[p + 2] != 'r')
 										p += 2;
-									else if (text[p + 3] != 'e')
+									else if (text[p + 3] != 't')
 										p += 3;
-									else if (text[p + 4] != 'm')
+									else if (text[p + 4] != 'u')
 										p += 4;
-									else if (text[p + 5] != 'b')
+									else if (text[p + 5] != 'a')
 										p += 5;
 									else if (text[p + 6] != 'l')
 										p += 6;
-									else
+									else if (text[p + 7] != 'i')
 										p += 7;
+									else if (text[p + 8] != 't')
+										p += 8;
+									else
+										p += 9;
 								}
 							}
-							expected = ExpectedSet_DotGram(68);
+							expected = ExpectedSet_DotGram(53);
 							{ state = 2; goto Leave; }
 						}
-						p += 8;
+						p += 10;
 					}
 
-					S993:
+					S827:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -14905,7 +12532,2287 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S995:
+					S829:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 6)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "static", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(52);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("static")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 's')
+								{
+									if (text[p + 1] != 't')
+										p += 1;
+									else if (text[p + 2] != 'a')
+										p += 2;
+									else if (text[p + 3] != 't')
+										p += 3;
+									else if (text[p + 4] != 'i')
+										p += 4;
+									else
+										p += 5;
+								}
+							}
+							expected = ExpectedSet_DotGram(52);
+							{ state = 2; goto Leave; }
+						}
+						p += 6;
+						goto S827;
+					}
+
+					S831:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 6)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "origin", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(51);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("origin")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'o')
+								{
+									if (text[p + 1] != 'r')
+										p += 1;
+									else if (text[p + 2] != 'i')
+										p += 2;
+									else if (text[p + 3] != 'g')
+										p += 3;
+									else if (text[p + 4] != 'i')
+										p += 4;
+									else
+										p += 5;
+								}
+							}
+							expected = ExpectedSet_DotGram(51);
+							{ state = 2; goto Leave; }
+						}
+						p += 6;
+						goto S827;
+					}
+
+					Leave:
+					return state;
+				}
+
+				int RecognizePart27_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 833: goto S833;
+						case 835: goto S835;
+						case 837: goto S837;
+						case 840: goto S840;
+						case 842: goto S842;
+						case 845: goto S845;
+						case 847: goto S847;
+						case 849: goto S849;
+						case 851: goto S851;
+					}
+					goto Leave;
+
+					S833:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 8)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "location", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(50);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 8), global::System.MemoryExtensions.AsSpan("location")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'l')
+								{
+									if (text[p + 1] != 'o')
+										p += 1;
+									else if (text[p + 2] != 'c')
+										p += 2;
+									else if (text[p + 3] != 'a')
+										p += 3;
+									else if (text[p + 4] != 't')
+										p += 4;
+									else if (text[p + 5] != 'i')
+										p += 5;
+									else if (text[p + 6] != 'o')
+										p += 6;
+									else
+										p += 7;
+								}
+							}
+							expected = ExpectedSet_DotGram(50);
+							{ state = 2; goto Leave; }
+						}
+						p += 8;
+						{ state = 827; goto Leave; }
+					}
+
+					S835:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 9)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "generated", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(49);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("generated")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'g')
+								{
+									if (text[p + 1] != 'e')
+										p += 1;
+									else if (text[p + 2] != 'n')
+										p += 2;
+									else if (text[p + 3] != 'e')
+										p += 3;
+									else if (text[p + 4] != 'r')
+										p += 4;
+									else if (text[p + 5] != 'a')
+										p += 5;
+									else if (text[p + 6] != 't')
+										p += 6;
+									else if (text[p + 7] != 'e')
+										p += 7;
+									else
+										p += 8;
+								}
+							}
+							expected = ExpectedSet_DotGram(49);
+							{ state = 2; goto Leave; }
+						}
+						p += 9;
+						{ state = 827; goto Leave; }
+					}
+
+					S837:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 840, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 6)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "extern", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(48);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("extern")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'e')
+								{
+									if (text[p + 1] != 'x')
+										p += 1;
+									else if (text[p + 2] != 't')
+										p += 2;
+									else if (text[p + 3] != 'e')
+										p += 3;
+									else if (text[p + 4] != 'r')
+										p += 4;
+									else
+										p += 5;
+								}
+							}
+							expected = ExpectedSet_DotGram(48);
+							{ state = 2; goto Leave; }
+						}
+						p += 6;
+						{ state = 827; goto Leave; }
+					}
+
+					S840:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 9)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "extension", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(47);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("extension")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'e')
+								{
+									if (text[p + 1] != 'x')
+										p += 1;
+									else if (text[p + 2] != 't')
+										p += 2;
+									else if (text[p + 3] != 'e')
+										p += 3;
+									else if (text[p + 4] != 'n')
+										p += 4;
+									else if (text[p + 5] != 's')
+										p += 5;
+									else if (text[p + 6] != 'i')
+										p += 6;
+									else if (text[p + 7] != 'o')
+										p += 7;
+									else
+										p += 8;
+								}
+							}
+							expected = ExpectedSet_DotGram(47);
+							{ state = 2; goto Leave; }
+						}
+						p += 9;
+						{ state = 827; goto Leave; }
+					}
+
+					S842:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 845, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 13)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "accessibility", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(46);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 13), global::System.MemoryExtensions.AsSpan("accessibility")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'a')
+								{
+									if (text[p + 1] != 'c')
+										p += 1;
+									else if (text[p + 2] != 'c')
+										p += 2;
+									else if (text[p + 3] != 'e')
+										p += 3;
+									else if (text[p + 4] != 's')
+										p += 4;
+									else if (text[p + 5] != 's')
+										p += 5;
+									else if (text[p + 6] != 'i')
+										p += 6;
+									else if (text[p + 7] != 'b')
+										p += 7;
+									else if (text[p + 8] != 'i')
+										p += 8;
+									else if (text[p + 9] != 'l')
+										p += 9;
+									else if (text[p + 10] != 'i')
+										p += 10;
+									else if (text[p + 11] != 't')
+										p += 11;
+									else
+										p += 12;
+								}
+							}
+							expected = ExpectedSet_DotGram(46);
+							{ state = 2; goto Leave; }
+						}
+						p += 13;
+						{ state = 827; goto Leave; }
+					}
+
+					S845:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 5)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "async", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(45);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 5), global::System.MemoryExtensions.AsSpan("async")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'a')
+								{
+									if (text[p + 1] != 's')
+										p += 1;
+									else if (text[p + 2] != 'y')
+										p += 2;
+									else if (text[p + 3] != 'n')
+										p += 3;
+									else
+										p += 4;
+								}
+							}
+							expected = ExpectedSet_DotGram(45);
+							{ state = 2; goto Leave; }
+						}
+						p += 5;
+						{ state = 827; goto Leave; }
+					}
+
+					S847:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 23 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 168, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						seaming++;
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 849, p, call, atomic, repeat, lookahead, 0, -2));
+						call = callIndex;
+						{ state = 33; goto Leave; }
+					}
+
+					S849:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != ':')
+						{
+							expected = ExpectedSet_DotGram(32);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					{
+						seaming++;
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 851, p, call, atomic, repeat, lookahead, 0, -2));
+						call = callIndex;
+						{ state = 33; goto Leave; }
+					}
+
+					S851:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 852, p, call, atomic, repeat, lookahead, 0, 35));
+						call = callIndex;
+						{ state = 104; goto Leave; }
+					}
+
+					Leave:
+					return state;
+				}
+
+				int RecognizePart28_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 852: goto S852;
+						case 854: goto S854;
+						case 856: goto S856;
+						case 858: goto S858;
+						case 860: goto S860;
+						case 862: goto S862;
+						case 865: goto S865;
+						case 869: goto S869;
+						case 872: goto S872;
+						case 874: goto S874;
+						case 876: goto S876;
+					}
+					goto Leave;
+
+					S852:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 35 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 169, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 6, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S854:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c <= 255 && RecognizeClass8_DotGram[c] != 0)) { state = 904; goto Leave; }
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 904, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 856, p, call, atomic, repeat, lookahead, 0, 23));
+						call = callIndex;
+						{ state = 823; goto Leave; }
+					}
+
+					S856:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 23 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 170, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						seaming++;
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 858, p, call, atomic, repeat, lookahead, 0, -2));
+						call = callIndex;
+						{ state = 33; goto Leave; }
+					}
+
+					S858:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != ':')
+						{
+							expected = ExpectedSet_DotGram(32);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					{
+						seaming++;
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 860, p, call, atomic, repeat, lookahead, 0, -2));
+						call = callIndex;
+						{ state = 33; goto Leave; }
+					}
+
+					S860:
+					{
+						var atomicIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
+						atomic = atomicIndex;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S864;
+						}
+					}
+
+					S862:
+					{
+						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
+						var boundary = entries[atomic];
+						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
+						entries.RemoveRange(atomic, entries.Count - atomic);
+						atomic = boundary.AtomicIndex;
+						repeat = boundary.RepeatIndex;
+						lookahead = boundary.LookaheadIndex;
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 7, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S864:
+					{
+						var repeatIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
+						repeat = repeatIndex;
+					}
+
+					S865:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeating = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
+						{
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 903, p, call, atomic, repeat, lookahead, 0));
+							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
+						}
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(31);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (c == '"') { state = 893; goto Leave; }
+						if (c == '(') goto S868;
+						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S867;
+						expected = ExpectedSet_DotGram(31);
+						{ state = 2; goto Leave; }
+					}
+
+					S867:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(30);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (!(!((c >= '\t' && c <= '\n') || c == '\r' || c == ' ' || (c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
+						{
+							expected = ExpectedSet_DotGram(30);
+							{ state = 2; goto Leave; }
+						}
+						p++;
+						goto S865;
+					}
+
+					S868:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 865, p, call, atomic, repeat, lookahead, 0, -1));
+						call = callIndex;
+					}
+
+					S869:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '(')
+						{
+							expected = ExpectedSet_DotGram(27);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					{
+						var atomicIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
+						atomic = atomicIndex;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if ((c >= '\0' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S875;
+						}
+					}
+
+					S872:
+					{
+						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
+						var boundary = entries[atomic];
+						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
+						entries.RemoveRange(atomic, entries.Count - atomic);
+						atomic = boundary.AtomicIndex;
+						repeat = boundary.RepeatIndex;
+						lookahead = boundary.LookaheadIndex;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c == ')')) goto S874;
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 874, p, call, atomic, repeat, lookahead, 0));
+						{ state = 64; goto Leave; }
+					}
+
+					S874:
+					{
+						var scanned = Scan_DotGram_eof(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(2);
+							{ state = 2; goto Leave; }
+						}
+						p = scanned;
+						{ state = 0; goto Leave; }
+					}
+
+					S875:
+					{
+						var repeatIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
+						repeat = repeatIndex;
+					}
+
+					S876:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeating = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
+						{
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 892, p, call, atomic, repeat, lookahead, 0));
+							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
+						}
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(96);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (c == '"') { state = 882; goto Leave; }
+						if (c == '(') goto S881;
+						if (c == '#') goto S879;
+						if ((c >= '\0' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S878;
+						expected = ExpectedSet_DotGram(96);
+						{ state = 2; goto Leave; }
+					}
+
+					S878:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(95);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (!(!((c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
+						{
+							expected = ExpectedSet_DotGram(95);
+							{ state = 2; goto Leave; }
+						}
+						p++;
+						goto S876;
+					}
+
+					S879:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '#')
+						{
+							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(3) : RecognizeUnrecorded_DotGram;
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					{
+						var runStart = p;
+						var stopFound = global::System.MemoryExtensions.IndexOfAny(text.Slice(p), '\n', '\r');
+						var stop = stopFound < 0 ? -1 : p + stopFound;
+						p = stop < 0 ? text.Length : stop;
+						if (p > runStart)
+							entries.Add(new ParserEntry(ParserEntry.Run, 876, runStart, call, atomic, repeat, lookahead, p));
+						goto S876;
+					}
+
+					S881:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 876, p, call, atomic, repeat, lookahead, 0, -1));
+						call = callIndex;
+						goto S869;
+					}
+
+					Leave:
+					return state;
+				}
+
+				int RecognizePart29_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 882: goto S882;
+						case 888: goto S888;
+						case 892: goto S892;
+						case 893: goto S893;
+						case 899: goto S899;
+						case 903: goto S903;
+						case 904: goto S904;
+						case 906: goto S906;
+						case 908: goto S908;
+						case 910: goto S910;
+					}
+					goto Leave;
+
+					S882:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					S883:
+					{
+						turn0 = p;
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(11);
+							goto S885;
+						}
+						c = text[p];
+						if (c == '\\') goto S890;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S889;
+						expected = ExpectedSet_DotGram(11);
+					}
+
+					S885:
+					{
+						if (p > turn0 && lookahead < 0)
+						{
+							if (p > failure.Position)
+							{
+								failure.Position = p;
+								failure.Expected = expected;
+								failure.ExpectedMore?.Clear();
+							}
+							if (p > reach)
+								reach = p;
+							if (p > reach0)
+								reach0 = p;
+						}
+						p = turn0;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c == '"')) goto S888;
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 888, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+						{ state = 876; goto Leave; }
+					}
+
+					S888:
+					{
+						var scanned = Scan_DotGram_eof(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(2);
+							{ state = 2; goto Leave; }
+						}
+						p = scanned;
+						{ state = 876; goto Leave; }
+					}
+
+					S889:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S885;
+						}
+						c = text[p];
+						if (!(!(c == '"' || c == '\\')))
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S885;
+						}
+						p++;
+						goto S883;
+					}
+
+					S890:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '\\')
+						{
+							expected = ExpectedSet_DotGram(9);
+							goto S885;
+						}
+						p += 1;
+					}
+
+					{
+						var scanned = Scan_DotGram_any(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(8);
+							goto S885;
+						}
+						p = scanned;
+						goto S883;
+					}
+
+					S892:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var finished = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
+						var previousRepeat = finished.RepeatIndex;
+						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
+						repeat = previousRepeat;
+						lookahead = finished.LookaheadIndex;
+						{ state = 872; goto Leave; }
+					}
+
+					S893:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					S894:
+					{
+						turn0 = p;
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(11);
+							goto S896;
+						}
+						c = text[p];
+						if (c == '\\') goto S901;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S900;
+						expected = ExpectedSet_DotGram(11);
+					}
+
+					S896:
+					{
+						if (p > turn0 && lookahead < 0)
+						{
+							if (p > failure.Position)
+							{
+								failure.Position = p;
+								failure.Expected = expected;
+								failure.ExpectedMore?.Clear();
+							}
+							if (p > reach)
+								reach = p;
+							if (p > reach0)
+								reach0 = p;
+						}
+						p = turn0;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c == '"')) goto S899;
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 899, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+						{ state = 865; goto Leave; }
+					}
+
+					S899:
+					{
+						var scanned = Scan_DotGram_eof(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(2);
+							{ state = 2; goto Leave; }
+						}
+						p = scanned;
+						{ state = 865; goto Leave; }
+					}
+
+					S900:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S896;
+						}
+						c = text[p];
+						if (!(!(c == '"' || c == '\\')))
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S896;
+						}
+						p++;
+						goto S894;
+					}
+
+					S901:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '\\')
+						{
+							expected = ExpectedSet_DotGram(9);
+							goto S896;
+						}
+						p += 1;
+					}
+
+					{
+						var scanned = Scan_DotGram_any(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(8);
+							goto S896;
+						}
+						p = scanned;
+						goto S894;
+					}
+
+					S903:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var finished = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
+						var previousRepeat = finished.RepeatIndex;
+						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
+						repeat = previousRepeat;
+						lookahead = finished.LookaheadIndex;
+						{ state = 862; goto Leave; }
+					}
+
+					S904:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c == 'p')) { state = 932; goto Leave; }
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 932, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 906, p, call, atomic, repeat, lookahead, 0, 21));
+						call = callIndex;
+						{ state = 701; goto Leave; }
+					}
+
+					S906:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 21 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 171, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						seaming++;
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 908, p, call, atomic, repeat, lookahead, 0, -2));
+						call = callIndex;
+						{ state = 33; goto Leave; }
+					}
+
+					S908:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != ':')
+						{
+							expected = ExpectedSet_DotGram(32);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					{
+						seaming++;
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 910, p, call, atomic, repeat, lookahead, 0, -2));
+						call = callIndex;
+						{ state = 33; goto Leave; }
+					}
+
+					S910:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(35);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (!(!((c >= '\t' && c <= '\n') || c == '\r' || c == ' ' || c == '#' || (c >= '(' && c <= ')'))))
+						{
+							expected = ExpectedSet_DotGram(35);
+							{ state = 2; goto Leave; }
+						}
+					}
+
+					{
+						seaming++;
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 912, p, call, atomic, repeat, lookahead, 0, -2));
+						call = callIndex;
+						{ state = 33; goto Leave; }
+					}
+
+					Leave:
+					return state;
+				}
+
+				int RecognizePart30_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 912: goto S912;
+						case 917: goto S917;
+						case 927: goto S927;
+						case 931: goto S931;
+						case 932: goto S932;
+						case 934: goto S934;
+					}
+					goto Leave;
+
+					S912:
+					{
+						var atomicIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
+						atomic = atomicIndex;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S916;
+						}
+					}
+
+					S914:
+					{
+						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
+						var boundary = entries[atomic];
+						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
+						entries.RemoveRange(atomic, entries.Count - atomic);
+						atomic = boundary.AtomicIndex;
+						repeat = boundary.RepeatIndex;
+						lookahead = boundary.LookaheadIndex;
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 8, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S916:
+					{
+						var repeatIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
+						repeat = repeatIndex;
+					}
+
+					S917:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeating = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
+						{
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 931, p, call, atomic, repeat, lookahead, 0));
+							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
+						}
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(31);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (c == '"') goto S921;
+						if (c == '(') goto S920;
+						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S919;
+						expected = ExpectedSet_DotGram(31);
+						{ state = 2; goto Leave; }
+					}
+
+					S919:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(30);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (!(!((c >= '\t' && c <= '\n') || c == '\r' || c == ' ' || (c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
+						{
+							expected = ExpectedSet_DotGram(30);
+							{ state = 2; goto Leave; }
+						}
+						p++;
+						goto S917;
+					}
+
+					S920:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 917, p, call, atomic, repeat, lookahead, 0, -1));
+						call = callIndex;
+						{ state = 869; goto Leave; }
+					}
+
+					S921:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					S922:
+					{
+						turn0 = p;
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(11);
+							goto S924;
+						}
+						c = text[p];
+						if (c == '\\') goto S929;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S928;
+						expected = ExpectedSet_DotGram(11);
+					}
+
+					S924:
+					{
+						if (p > turn0 && lookahead < 0)
+						{
+							if (p > failure.Position)
+							{
+								failure.Position = p;
+								failure.Expected = expected;
+								failure.ExpectedMore?.Clear();
+							}
+							if (p > reach)
+								reach = p;
+							if (p > reach0)
+								reach0 = p;
+						}
+						p = turn0;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c == '"')) goto S927;
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 927, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+						goto S917;
+					}
+
+					S927:
+					{
+						var scanned = Scan_DotGram_eof(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(2);
+							{ state = 2; goto Leave; }
+						}
+						p = scanned;
+						goto S917;
+					}
+
+					S928:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S924;
+						}
+						c = text[p];
+						if (!(!(c == '"' || c == '\\')))
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S924;
+						}
+						p++;
+						goto S922;
+					}
+
+					S929:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '\\')
+						{
+							expected = ExpectedSet_DotGram(9);
+							goto S924;
+						}
+						p += 1;
+					}
+
+					{
+						var scanned = Scan_DotGram_any(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(8);
+							goto S924;
+						}
+						p = scanned;
+						goto S922;
+					}
+
+					S931:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var finished = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
+						var previousRepeat = finished.RepeatIndex;
+						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
+						repeat = previousRepeat;
+						lookahead = finished.LookaheadIndex;
+						goto S914;
+					}
+
+					S932:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c <= 255 && RecognizeClass7_DotGram[c] != 0)) { state = 982; goto Leave; }
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 982, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 956, p, call, atomic, repeat, lookahead, 0, 24));
+						call = callIndex;
+					}
+
+					S934:
+					{
+						opened57 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 57, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(63);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						switch (c)
+						{
+							case 'a': { state = 954; goto Leave; }
+							case 'c': { state = 952; goto Leave; }
+							case 'f': { state = 947; goto Leave; }
+							case 'p': { state = 942; goto Leave; }
+							case 'r': { state = 940; goto Leave; }
+							case 's': goto S936;
+						}
+						expected = ExpectedSet_DotGram(63);
+						{ state = 2; goto Leave; }
+					}
+
+					S936:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 9)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "signature", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(62);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("signature")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 's')
+								{
+									if (text[p + 1] != 'i')
+										p += 1;
+									else if (text[p + 2] != 'g')
+										p += 2;
+									else if (text[p + 3] != 'n')
+										p += 3;
+									else if (text[p + 4] != 'a')
+										p += 4;
+									else if (text[p + 5] != 't')
+										p += 5;
+									else if (text[p + 6] != 'u')
+										p += 6;
+									else if (text[p + 7] != 'r')
+										p += 7;
+									else
+										p += 8;
+								}
+							}
+							expected = ExpectedSet_DotGram(62);
+							{ state = 2; goto Leave; }
+						}
+						p += 9;
+						{ state = 938; goto Leave; }
+					}
+
+					Leave:
+					return state;
+				}
+
+				int RecognizePart31_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 938: goto S938;
+						case 940: goto S940;
+						case 942: goto S942;
+						case 945: goto S945;
+						case 947: goto S947;
+						case 950: goto S950;
+						case 952: goto S952;
+					}
+					goto Leave;
+
+					S938:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(14);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						var openedAt = opened57;
+
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 57 || entries[openedAt].CallIndex != call)
+						{
+							var closed = 0;
+
+							for (openedAt = entries.Count - 1; openedAt >= 0; openedAt--)
+							{
+								var opened = entries[openedAt];
+
+								if (opened.State != 57) continue;
+
+								if (opened.Kind == ParserEntry.Capture)
+								{
+									closed++;
+									continue;
+								}
+
+								if (opened.Kind != ParserEntry.CaptureOpen)
+									continue;
+
+								if (closed == 0)
+									break;
+
+								closed--;
+							}
+
+							opened57 = openedAt;
+						}
+
+						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
+						entries.Add(new ParserEntry(ParserEntry.Capture, 57, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						{ state = 0; goto Leave; }
+					}
+
+					S940:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 5)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "regex", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(61);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 5), global::System.MemoryExtensions.AsSpan("regex")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'r')
+								{
+									if (text[p + 1] != 'e')
+										p += 1;
+									else if (text[p + 2] != 'g')
+										p += 2;
+									else if (text[p + 3] != 'e')
+										p += 3;
+									else
+										p += 4;
+								}
+							}
+							expected = ExpectedSet_DotGram(61);
+							{ state = 2; goto Leave; }
+						}
+						p += 5;
+						goto S938;
+					}
+
+					S942:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 945, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 7)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "pattern", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(60);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 7), global::System.MemoryExtensions.AsSpan("pattern")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'p')
+								{
+									if (text[p + 1] != 'a')
+										p += 1;
+									else if (text[p + 2] != 't')
+										p += 2;
+									else if (text[p + 3] != 't')
+										p += 3;
+									else if (text[p + 4] != 'e')
+										p += 4;
+									else if (text[p + 5] != 'r')
+										p += 5;
+									else
+										p += 6;
+								}
+							}
+							expected = ExpectedSet_DotGram(60);
+							{ state = 2; goto Leave; }
+						}
+						p += 7;
+						goto S938;
+					}
+
+					S945:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 4)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "path", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(59);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 4), global::System.MemoryExtensions.AsSpan("path")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'p')
+								{
+									if (text[p + 1] != 'a')
+										p += 1;
+									else if (text[p + 2] != 't')
+										p += 2;
+									else
+										p += 3;
+								}
+							}
+							expected = ExpectedSet_DotGram(59);
+							{ state = 2; goto Leave; }
+						}
+						p += 4;
+						goto S938;
+					}
+
+					S947:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 950, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 8)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "fulltype", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(58);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 8), global::System.MemoryExtensions.AsSpan("fulltype")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'f')
+								{
+									if (text[p + 1] != 'u')
+										p += 1;
+									else if (text[p + 2] != 'l')
+										p += 2;
+									else if (text[p + 3] != 'l')
+										p += 3;
+									else if (text[p + 4] != 't')
+										p += 4;
+									else if (text[p + 5] != 'y')
+										p += 5;
+									else if (text[p + 6] != 'p')
+										p += 6;
+									else
+										p += 7;
+								}
+							}
+							expected = ExpectedSet_DotGram(58);
+							{ state = 2; goto Leave; }
+						}
+						p += 8;
+						goto S938;
+					}
+
+					S950:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 10)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "fullmethod", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(57);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 10), global::System.MemoryExtensions.AsSpan("fullmethod")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'f')
+								{
+									if (text[p + 1] != 'u')
+										p += 1;
+									else if (text[p + 2] != 'l')
+										p += 2;
+									else if (text[p + 3] != 'l')
+										p += 3;
+									else if (text[p + 4] != 'm')
+										p += 4;
+									else if (text[p + 5] != 'e')
+										p += 5;
+									else if (text[p + 6] != 't')
+										p += 6;
+									else if (text[p + 7] != 'h')
+										p += 7;
+									else if (text[p + 8] != 'o')
+										p += 8;
+									else
+										p += 9;
+								}
+							}
+							expected = ExpectedSet_DotGram(57);
+							{ state = 2; goto Leave; }
+						}
+						p += 10;
+						goto S938;
+					}
+
+					S952:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 8)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "contains", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(56);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 8), global::System.MemoryExtensions.AsSpan("contains")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'c')
+								{
+									if (text[p + 1] != 'o')
+										p += 1;
+									else if (text[p + 2] != 'n')
+										p += 2;
+									else if (text[p + 3] != 't')
+										p += 3;
+									else if (text[p + 4] != 'a')
+										p += 4;
+									else if (text[p + 5] != 'i')
+										p += 5;
+									else if (text[p + 6] != 'n')
+										p += 6;
+									else
+										p += 7;
+								}
+							}
+							expected = ExpectedSet_DotGram(56);
+							{ state = 2; goto Leave; }
+						}
+						p += 8;
+						goto S938;
+					}
+
+					Leave:
+					return state;
+				}
+
+				int RecognizePart32_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 954: goto S954;
+						case 956: goto S956;
+						case 958: goto S958;
+						case 960: goto S960;
+						case 967: goto S967;
+						case 977: goto S977;
+						case 981: goto S981;
+					}
+					goto Leave;
+
+					S954:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 10)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "attributes", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(55);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 10), global::System.MemoryExtensions.AsSpan("attributes")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'a')
+								{
+									if (text[p + 1] != 't')
+										p += 1;
+									else if (text[p + 2] != 't')
+										p += 2;
+									else if (text[p + 3] != 'r')
+										p += 3;
+									else if (text[p + 4] != 'i')
+										p += 4;
+									else if (text[p + 5] != 'b')
+										p += 5;
+									else if (text[p + 6] != 'u')
+										p += 6;
+									else if (text[p + 7] != 't')
+										p += 7;
+									else if (text[p + 8] != 'e')
+										p += 8;
+									else
+										p += 9;
+								}
+							}
+							expected = ExpectedSet_DotGram(55);
+							{ state = 2; goto Leave; }
+						}
+						p += 10;
+						{ state = 938; goto Leave; }
+					}
+
+					S956:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 24 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 172, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						seaming++;
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 958, p, call, atomic, repeat, lookahead, 0, -2));
+						call = callIndex;
+						{ state = 33; goto Leave; }
+					}
+
+					S958:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != ':')
+						{
+							expected = ExpectedSet_DotGram(32);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					{
+						seaming++;
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 960, p, call, atomic, repeat, lookahead, 0, -2));
+						call = callIndex;
+						{ state = 33; goto Leave; }
+					}
+
+					S960:
+					{
+						capture173 = p;
+					}
+
+					{
+						var atomicIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
+						atomic = atomicIndex;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S966;
+						}
+					}
+
+					S963:
+					{
+						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
+						var boundary = entries[atomic];
+						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
+						entries.RemoveRange(atomic, entries.Count - atomic);
+						atomic = boundary.AtomicIndex;
+						repeat = boundary.RepeatIndex;
+						lookahead = boundary.LookaheadIndex;
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Capture, 173, capture173, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 9, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S966:
+					{
+						var repeatIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
+						repeat = repeatIndex;
+					}
+
+					S967:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeating = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
+						{
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 981, p, call, atomic, repeat, lookahead, 0));
+							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
+						}
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(34);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (c == '"') goto S971;
+						if (c == '(') goto S970;
+						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S969;
+						expected = ExpectedSet_DotGram(34);
+						{ state = 2; goto Leave; }
+					}
+
+					S969:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(33);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (!(!(c == '\n' || c == '\r' || (c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
+						{
+							expected = ExpectedSet_DotGram(33);
+							{ state = 2; goto Leave; }
+						}
+						p++;
+						goto S967;
+					}
+
+					S970:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 967, p, call, atomic, repeat, lookahead, 0, -1));
+						call = callIndex;
+						{ state = 869; goto Leave; }
+					}
+
+					S971:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					S972:
+					{
+						turn0 = p;
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(11);
+							goto S974;
+						}
+						c = text[p];
+						if (c == '\\') goto S979;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S978;
+						expected = ExpectedSet_DotGram(11);
+					}
+
+					S974:
+					{
+						if (p > turn0 && lookahead < 0)
+						{
+							if (p > failure.Position)
+							{
+								failure.Position = p;
+								failure.Expected = expected;
+								failure.ExpectedMore?.Clear();
+							}
+							if (p > reach)
+								reach = p;
+							if (p > reach0)
+								reach0 = p;
+						}
+						p = turn0;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c == '"')) goto S977;
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 977, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+						goto S967;
+					}
+
+					S977:
+					{
+						var scanned = Scan_DotGram_eof(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(2);
+							{ state = 2; goto Leave; }
+						}
+						p = scanned;
+						goto S967;
+					}
+
+					S978:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S974;
+						}
+						c = text[p];
+						if (!(!(c == '"' || c == '\\')))
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S974;
+						}
+						p++;
+						goto S972;
+					}
+
+					S979:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '\\')
+						{
+							expected = ExpectedSet_DotGram(9);
+							goto S974;
+						}
+						p += 1;
+					}
+
+					{
+						var scanned = Scan_DotGram_any(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(8);
+							goto S974;
+						}
+						p = scanned;
+						goto S972;
+					}
+
+					S981:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var finished = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
+						var previousRepeat = finished.RepeatIndex;
+						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
+						repeat = previousRepeat;
+						lookahead = finished.LookaheadIndex;
+						goto S963;
+					}
+
+					Leave:
+					return state;
+				}
+
+				int RecognizePart33_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 982: goto S982;
+						case 984: goto S984;
+						case 992: goto S992;
+						case 994: goto S994;
+						case 996: goto S996;
+						case 999: goto S999;
+						case 1003: goto S1003;
+					}
+					goto Leave;
+
+					S982:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c == 'a' || c == 'w')) { state = 1018; goto Leave; }
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1018, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 992, p, call, atomic, repeat, lookahead, 0, 25));
+						call = callIndex;
+					}
+
+					S984:
+					{
+						opened58 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 58, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(66);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (c == 'w') goto S990;
+						if (c == 'a') goto S986;
+						expected = ExpectedSet_DotGram(66);
+						{ state = 2; goto Leave; }
+					}
+
+					S986:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 8)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "assembly", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(65);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 8), global::System.MemoryExtensions.AsSpan("assembly")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'a')
+								{
+									if (text[p + 1] != 's')
+										p += 1;
+									else if (text[p + 2] != 's')
+										p += 2;
+									else if (text[p + 3] != 'e')
+										p += 3;
+									else if (text[p + 4] != 'm')
+										p += 4;
+									else if (text[p + 5] != 'b')
+										p += 5;
+									else if (text[p + 6] != 'l')
+										p += 6;
+									else
+										p += 7;
+								}
+							}
+							expected = ExpectedSet_DotGram(65);
+							{ state = 2; goto Leave; }
+						}
+						p += 8;
+					}
+
+					S988:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(14);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						var openedAt = opened58;
+
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 58 || entries[openedAt].CallIndex != call)
+						{
+							var closed = 0;
+
+							for (openedAt = entries.Count - 1; openedAt >= 0; openedAt--)
+							{
+								var opened = entries[openedAt];
+
+								if (opened.State != 58) continue;
+
+								if (opened.Kind == ParserEntry.Capture)
+								{
+									closed++;
+									continue;
+								}
+
+								if (opened.Kind != ParserEntry.CaptureOpen)
+									continue;
+
+								if (closed == 0)
+									break;
+
+								closed--;
+							}
+
+							opened58 = openedAt;
+						}
+
+						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
+						entries.Add(new ParserEntry(ParserEntry.Capture, 58, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						{ state = 0; goto Leave; }
+					}
+
+					S990:
 					{
 						if (p > 0)
 						{
@@ -14922,7 +14829,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 6)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "within", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(67);
+							expected = ExpectedSet_DotGram(64);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("within")))
@@ -14943,30 +14850,30 @@ namespace AspectGenerator.FilterV2
 										p += 5;
 								}
 							}
-							expected = ExpectedSet_DotGram(67);
+							expected = ExpectedSet_DotGram(64);
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
-						goto S993;
+						goto S988;
 					}
 
-					S997:
+					S992:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
 						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 25 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 171, capturedCall, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 174, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 999, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 994, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S999:
+					S994:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != ':')
 						{
@@ -14979,33 +14886,14 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1001, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 996, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart34_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
+					S996:
 					{
-						case 1001: goto S1001;
-						case 1008: goto S1008;
-						case 1018: goto S1018;
-						case 1022: goto S1022;
-						case 1023: goto S1023;
-						case 1030: goto S1030;
-						case 1033: goto S1033;
-						case 1035: goto S1035;
-					}
-					goto Leave;
-
-					S1001:
-					{
-						capture172 = p;
+						capture175 = p;
 					}
 
 					{
@@ -15018,11 +14906,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1007;
+							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1002;
 						}
 					}
 
-					S1004:
+					S999:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -15034,7 +14922,7 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 172, capture172, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 175, capture175, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -15042,20 +14930,20 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1007:
+					S1002:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1008:
+					S1003:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1022, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1017, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -15067,14 +14955,14 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '"') goto S1012;
-						if (c == '(') goto S1011;
-						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1010;
+						if (c == '"') { state = 1007; goto Leave; }
+						if (c == '(') goto S1006;
+						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1005;
 						expected = ExpectedSet_DotGram(34);
 						{ state = 2; goto Leave; }
 					}
 
-					S1010:
+					S1005:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -15088,18 +14976,36 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1008;
+						goto S1003;
 					}
 
-					S1011:
+					S1006:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1008, p, call, atomic, repeat, lookahead, 0, -1));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1003, p, call, atomic, repeat, lookahead, 0, -1));
 						call = callIndex;
-						{ state = 874; goto Leave; }
+						{ state = 869; goto Leave; }
 					}
 
-					S1012:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart34_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1007: goto S1007;
+						case 1013: goto S1013;
+						case 1017: goto S1017;
+						case 1018: goto S1018;
+						case 1020: goto S1020;
+						case 1028: goto S1028;
+						case 1030: goto S1030;
+					}
+					goto Leave;
+
+					S1007:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '"')
 						{
@@ -15109,7 +15015,7 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S1013:
+					S1008:
 					{
 						turn0 = p;
 					}
@@ -15118,15 +15024,15 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(11);
-							goto S1015;
+							goto S1010;
 						}
 						c = text[p];
-						if (c == '\\') goto S1020;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1019;
+						if (c == '\\') goto S1015;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1014;
 						expected = ExpectedSet_DotGram(11);
 					}
 
-					S1015:
+					S1010:
 					{
 						if (p > turn0 && lookahead < 0)
 						{
@@ -15148,9 +15054,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '"')) goto S1018;
+							if (!(c == '"')) goto S1013;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1018, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1013, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -15160,10 +15066,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
-						goto S1008;
+						{ state = 1003; goto Leave; }
 					}
 
-					S1018:
+					S1013:
 					{
 						var scanned = Scan_DotGram_eof(text, p);
 						if (scanned < 0)
@@ -15173,32 +15079,32 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p = scanned;
-						goto S1008;
+						{ state = 1003; goto Leave; }
 					}
 
-					S1019:
+					S1014:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1015;
+							goto S1010;
 						}
 						c = text[p];
 						if (!(!(c == '"' || c == '\\')))
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1015;
+							goto S1010;
 						}
 						p++;
-						goto S1013;
+						goto S1008;
 					}
 
-					S1020:
+					S1015:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '\\')
 						{
 							expected = ExpectedSet_DotGram(9);
-							goto S1015;
+							goto S1010;
 						}
 						p += 1;
 					}
@@ -15209,13 +15115,13 @@ namespace AspectGenerator.FilterV2
 						{
 							p = -1 - scanned;
 							expected = ExpectedSet_DotGram(8);
-							goto S1015;
+							goto S1010;
 						}
 						p = scanned;
-						goto S1013;
+						goto S1008;
 					}
 
-					S1022:
+					S1017:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -15224,27 +15130,489 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						goto S1004;
+						{ state = 999; goto Leave; }
 					}
 
-					S1023:
+					S1018:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(RecognizeIn_DotGram(RecognizeSet3_DotGram, c))) { state = 1061; goto Leave; }
+							if (!(c == 'i' || c == 'o')) { state = 1054; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1061, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1054, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1035, p, call, atomic, repeat, lookahead, 0, 103));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1028, p, call, atomic, repeat, lookahead, 0, 26));
+						call = callIndex;
+					}
+
+					S1020:
+					{
+						opened59 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 59, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(69);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (c == 'i') goto S1026;
+						if (c == 'o') goto S1022;
+						expected = ExpectedSet_DotGram(69);
+						{ state = 2; goto Leave; }
+					}
+
+					S1022:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 9)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "overrides", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(68);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("overrides")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'o')
+								{
+									if (text[p + 1] != 'v')
+										p += 1;
+									else if (text[p + 2] != 'e')
+										p += 2;
+									else if (text[p + 3] != 'r')
+										p += 3;
+									else if (text[p + 4] != 'r')
+										p += 4;
+									else if (text[p + 5] != 'i')
+										p += 5;
+									else if (text[p + 6] != 'd')
+										p += 6;
+									else if (text[p + 7] != 'e')
+										p += 7;
+									else
+										p += 8;
+								}
+							}
+							expected = ExpectedSet_DotGram(68);
+							{ state = 2; goto Leave; }
+						}
+						p += 9;
+					}
+
+					S1024:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(14);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						var openedAt = opened59;
+
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 59 || entries[openedAt].CallIndex != call)
+						{
+							var closed = 0;
+
+							for (openedAt = entries.Count - 1; openedAt >= 0; openedAt--)
+							{
+								var opened = entries[openedAt];
+
+								if (opened.State != 59) continue;
+
+								if (opened.Kind == ParserEntry.Capture)
+								{
+									closed++;
+									continue;
+								}
+
+								if (opened.Kind != ParserEntry.CaptureOpen)
+									continue;
+
+								if (closed == 0)
+									break;
+
+								closed--;
+							}
+
+							opened59 = openedAt;
+						}
+
+						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
+						entries.Add(new ParserEntry(ParserEntry.Capture, 59, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						{ state = 0; goto Leave; }
+					}
+
+					S1026:
+					{
+						if (p > 0)
+						{
+							c = text[p - 1];
+							if ((c < 128 ? c <= 255 && RecognizeClass0_DotGram[c] != 0 : (Categories_DotGram_4837F(c))))
+							{
+								expected = ExpectedSet_DotGram(16);
+								{ state = 2; goto Leave; }
+							}
+						}
+					}
+
+					{
+						if (text.Length - p < 10)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "implements", false, lookahead < 0, negating == 0, ref failure);
+							expected = ExpectedSet_DotGram(67);
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 10), global::System.MemoryExtensions.AsSpan("implements")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == 'i')
+								{
+									if (text[p + 1] != 'm')
+										p += 1;
+									else if (text[p + 2] != 'p')
+										p += 2;
+									else if (text[p + 3] != 'l')
+										p += 3;
+									else if (text[p + 4] != 'e')
+										p += 4;
+									else if (text[p + 5] != 'm')
+										p += 5;
+									else if (text[p + 6] != 'e')
+										p += 6;
+									else if (text[p + 7] != 'n')
+										p += 7;
+									else if (text[p + 8] != 't')
+										p += 8;
+									else
+										p += 9;
+								}
+							}
+							expected = ExpectedSet_DotGram(67);
+							{ state = 2; goto Leave; }
+						}
+						p += 10;
+						goto S1024;
+					}
+
+					S1028:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 26 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 176, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						seaming++;
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1030, p, call, atomic, repeat, lookahead, 0, -2));
+						call = callIndex;
+						{ state = 33; goto Leave; }
+					}
+
+					S1030:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != ':')
+						{
+							expected = ExpectedSet_DotGram(32);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					{
+						seaming++;
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1032, p, call, atomic, repeat, lookahead, 0, -2));
+						call = callIndex;
+						{ state = 33; goto Leave; }
+					}
+
+					Leave:
+					return state;
+				}
+
+				int RecognizePart35_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1032: goto S1032;
+						case 1039: goto S1039;
+						case 1049: goto S1049;
+						case 1053: goto S1053;
+						case 1054: goto S1054;
+						case 1061: goto S1061;
+					}
+					goto Leave;
+
+					S1032:
+					{
+						capture177 = p;
+					}
+
+					{
+						var atomicIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
+						atomic = atomicIndex;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1038;
+						}
+					}
+
+					S1035:
+					{
+						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
+						var boundary = entries[atomic];
+						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
+						entries.RemoveRange(atomic, entries.Count - atomic);
+						atomic = boundary.AtomicIndex;
+						repeat = boundary.RepeatIndex;
+						lookahead = boundary.LookaheadIndex;
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Capture, 177, capture177, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 11, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S1038:
+					{
+						var repeatIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
+						repeat = repeatIndex;
+					}
+
+					S1039:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeating = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
+						{
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1053, p, call, atomic, repeat, lookahead, 0));
+							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
+						}
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(34);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (c == '"') goto S1043;
+						if (c == '(') goto S1042;
+						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1041;
+						expected = ExpectedSet_DotGram(34);
+						{ state = 2; goto Leave; }
+					}
+
+					S1041:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(33);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (!(!(c == '\n' || c == '\r' || (c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
+						{
+							expected = ExpectedSet_DotGram(33);
+							{ state = 2; goto Leave; }
+						}
+						p++;
+						goto S1039;
+					}
+
+					S1042:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1039, p, call, atomic, repeat, lookahead, 0, -1));
+						call = callIndex;
+						{ state = 869; goto Leave; }
+					}
+
+					S1043:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					S1044:
+					{
+						turn0 = p;
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(11);
+							goto S1046;
+						}
+						c = text[p];
+						if (c == '\\') goto S1051;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1050;
+						expected = ExpectedSet_DotGram(11);
+					}
+
+					S1046:
+					{
+						if (p > turn0 && lookahead < 0)
+						{
+							if (p > failure.Position)
+							{
+								failure.Position = p;
+								failure.Expected = expected;
+								failure.ExpectedMore?.Clear();
+							}
+							if (p > reach)
+								reach = p;
+							if (p > reach0)
+								reach0 = p;
+						}
+						p = turn0;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c == '"')) goto S1049;
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1049, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+						goto S1039;
+					}
+
+					S1049:
+					{
+						var scanned = Scan_DotGram_eof(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(2);
+							{ state = 2; goto Leave; }
+						}
+						p = scanned;
+						goto S1039;
+					}
+
+					S1050:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S1046;
+						}
+						c = text[p];
+						if (!(!(c == '"' || c == '\\')))
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S1046;
+						}
+						p++;
+						goto S1044;
+					}
+
+					S1051:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '\\')
+						{
+							expected = ExpectedSet_DotGram(9);
+							goto S1046;
+						}
+						p += 1;
+					}
+
+					{
+						var scanned = Scan_DotGram_any(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(8);
+							goto S1046;
+						}
+						p = scanned;
+						goto S1044;
+					}
+
+					S1053:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var finished = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
+						var previousRepeat = finished.RepeatIndex;
+						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
+						repeat = previousRepeat;
+						lookahead = finished.LookaheadIndex;
+						goto S1035;
+					}
+
+					S1054:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(RecognizeIn_DotGram(RecognizeSet3_DotGram, c))) { state = 1092; goto Leave; }
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1092, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1066, p, call, atomic, repeat, lookahead, 0, 104));
 						call = callIndex;
 					}
 
 					{
-						capture177 = p;
+						capture182 = p;
 					}
 
 					{
@@ -15259,7 +15627,7 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 177, capture177, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 182, capture182, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -15269,7 +15637,7 @@ namespace AspectGenerator.FilterV2
 						for (var candidateAt = entries.Count - 1; candidateAt > call; candidateAt--)
 						{
 							var candidate = entries[candidateAt];
-							if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == call && (candidate.State == 177))
+							if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == call && (candidate.State == 182))
 							{
 								guardCaptured0At = candidateAt;
 								break;
@@ -15282,12 +15650,12 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1030, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1061, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1030:
+					S1061:
 					{
 						var lookaheadIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Lookahead, 0, p, call, atomic, repeat, lookahead, 1));
@@ -15306,12 +15674,38 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1033, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1064, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1033:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart36_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1064: goto S1064;
+						case 1066: goto S1066;
+						case 1068: goto S1068;
+						case 1070: goto S1070;
+						case 1077: goto S1077;
+						case 1087: goto S1087;
+						case 1091: goto S1091;
+						case 1092: goto S1092;
+						case 1095: goto S1095;
+						case 1096: goto S1096;
+						case 1097: goto S1097;
+						case 1099: goto S1099;
+						case 1100: goto S1100;
+						case 1105: goto S1105;
+						case 1108: goto S1108;
+					}
+					goto Leave;
+
+					S1064:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -15337,47 +15731,23 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1035:
+					S1066:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 103 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 173, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 104 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 178, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1037, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1068, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart35_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1037: goto S1037;
-						case 1039: goto S1039;
-						case 1046: goto S1046;
-						case 1056: goto S1056;
-						case 1060: goto S1060;
-						case 1061: goto S1061;
-						case 1064: goto S1064;
-						case 1065: goto S1065;
-						case 1066: goto S1066;
-						case 1068: goto S1068;
-						case 1069: goto S1069;
-						case 1074: goto S1074;
-						case 1077: goto S1077;
-					}
-					goto Leave;
-
-					S1037:
+					S1068:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != ':')
 						{
@@ -15390,14 +15760,14 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1039, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1070, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1039:
+					S1070:
 					{
-						capture174 = p;
+						capture179 = p;
 					}
 
 					{
@@ -15410,11 +15780,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1045;
+							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1076;
 						}
 					}
 
-					S1042:
+					S1073:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -15426,28 +15796,28 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 174, capture174, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 179, capture179, call, atomic, repeat, lookahead, p));
 					}
 
 					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 11, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Construct, 12, p, call, atomic, repeat, lookahead, 0));
 						{ state = 0; goto Leave; }
 					}
 
-					S1045:
+					S1076:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1046:
+					S1077:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1060, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1091, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -15459,14 +15829,14 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '"') goto S1050;
-						if (c == '(') goto S1049;
-						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1048;
+						if (c == '"') goto S1081;
+						if (c == '(') goto S1080;
+						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1079;
 						expected = ExpectedSet_DotGram(34);
 						{ state = 2; goto Leave; }
 					}
 
-					S1048:
+					S1079:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -15480,18 +15850,18 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1046;
+						goto S1077;
 					}
 
-					S1049:
+					S1080:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1046, p, call, atomic, repeat, lookahead, 0, -1));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1077, p, call, atomic, repeat, lookahead, 0, -1));
 						call = callIndex;
-						{ state = 874; goto Leave; }
+						{ state = 869; goto Leave; }
 					}
 
-					S1050:
+					S1081:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '"')
 						{
@@ -15501,7 +15871,7 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S1051:
+					S1082:
 					{
 						turn0 = p;
 					}
@@ -15510,15 +15880,15 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(11);
-							goto S1053;
+							goto S1084;
 						}
 						c = text[p];
-						if (c == '\\') goto S1058;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1057;
+						if (c == '\\') goto S1089;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1088;
 						expected = ExpectedSet_DotGram(11);
 					}
 
-					S1053:
+					S1084:
 					{
 						if (p > turn0 && lookahead < 0)
 						{
@@ -15540,9 +15910,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '"')) goto S1056;
+							if (!(c == '"')) goto S1087;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1056, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1087, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -15552,10 +15922,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
-						goto S1046;
+						goto S1077;
 					}
 
-					S1056:
+					S1087:
 					{
 						var scanned = Scan_DotGram_eof(text, p);
 						if (scanned < 0)
@@ -15565,32 +15935,32 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p = scanned;
-						goto S1046;
+						goto S1077;
 					}
 
-					S1057:
+					S1088:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1053;
+							goto S1084;
 						}
 						c = text[p];
 						if (!(!(c == '"' || c == '\\')))
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1053;
+							goto S1084;
 						}
 						p++;
-						goto S1051;
+						goto S1082;
 					}
 
-					S1058:
+					S1089:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '\\')
 						{
 							expected = ExpectedSet_DotGram(9);
-							goto S1053;
+							goto S1084;
 						}
 						p += 1;
 					}
@@ -15601,13 +15971,13 @@ namespace AspectGenerator.FilterV2
 						{
 							p = -1 - scanned;
 							expected = ExpectedSet_DotGram(8);
-							goto S1053;
+							goto S1084;
 						}
 						p = scanned;
-						goto S1051;
+						goto S1082;
 					}
 
-					S1060:
+					S1091:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -15616,19 +15986,19 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						goto S1042;
+						goto S1073;
 					}
 
-					S1061:
+					S1092:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1094, p, call, atomic, repeat, lookahead, 0, 102));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1126, p, call, atomic, repeat, lookahead, 0, 103));
 						call = callIndex;
 					}
 
 					{
 						var lookaheadIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Lookahead, 1083, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Lookahead, 1115, p, call, atomic, repeat, lookahead, 0));
 						lookahead = lookaheadIndex;
 						negating++;
 					}
@@ -15642,32 +16012,32 @@ namespace AspectGenerator.FilterV2
 						c = text[p];
 						switch (c)
 						{
-							case 'a': { state = 1080; goto Leave; }
-							case 'c': case 'f': goto S1069;
-							case 'e': case 'g': case 'l': case 'v': goto S1068;
-							case 'i': { state = 1079; goto Leave; }
-							case 'm': goto S1077;
-							case 'n': { state = 1078; goto Leave; }
-							case 'o': goto S1076;
-							case 'p': goto S1072;
-							case 'r': goto S1070;
-							case 's': goto S1067;
-							case 't': goto S1066;
-							case 'w': goto S1064;
+							case 'a': { state = 1112; goto Leave; }
+							case 'c': case 'f': goto S1100;
+							case 'e': case 'g': case 'l': case 'v': goto S1099;
+							case 'i': { state = 1111; goto Leave; }
+							case 'm': { state = 1110; goto Leave; }
+							case 'n': { state = 1109; goto Leave; }
+							case 'o': goto S1107;
+							case 'p': goto S1103;
+							case 'r': goto S1101;
+							case 's': goto S1098;
+							case 't': goto S1097;
+							case 'w': goto S1095;
 						}
 						expected = ExpectedSet_DotGram(72);
 						{ state = 2; goto Leave; }
 					}
 
-					S1064:
+					S1095:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1065, p, call, atomic, repeat, lookahead, 0, 25));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1096, p, call, atomic, repeat, lookahead, 0, 25));
 						call = callIndex;
-						{ state = 989; goto Leave; }
+						{ state = 984; goto Leave; }
 					}
 
-					S1065:
+					S1096:
 					{
 						global::System.Diagnostics.Debug.Assert(lookahead >= 0 && lookahead < entries.Count);
 						var looked = entries[lookahead];
@@ -15683,153 +16053,163 @@ namespace AspectGenerator.FilterV2
 						{ state = 2; goto Leave; }
 					}
 
-					S1066:
+					S1097:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1065, p, call, atomic, repeat, lookahead, 0, 18));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1096, p, call, atomic, repeat, lookahead, 0, 18));
 						call = callIndex;
 						{ state = 613; goto Leave; }
 					}
 
-					S1067:
+					S1098:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1069, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1100, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					S1068:
+					S1099:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1065, p, call, atomic, repeat, lookahead, 0, 23));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1096, p, call, atomic, repeat, lookahead, 0, 23));
 						call = callIndex;
-						{ state = 828; goto Leave; }
+						{ state = 823; goto Leave; }
 					}
 
-					S1069:
+					S1100:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1065, p, call, atomic, repeat, lookahead, 0, 24));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1096, p, call, atomic, repeat, lookahead, 0, 24));
 						call = callIndex;
-						{ state = 939; goto Leave; }
+						{ state = 934; goto Leave; }
 					}
 
-					S1070:
+					S1101:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1069, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1065, p, call, atomic, repeat, lookahead, 0, 20));
-						call = callIndex;
-						{ state = 662; goto Leave; }
-					}
-
-					S1072:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1074, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1100, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1065, p, call, atomic, repeat, lookahead, 0, 21));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1096, p, call, atomic, repeat, lookahead, 0, 20));
 						call = callIndex;
-						{ state = 706; goto Leave; }
+						{ state = 657; goto Leave; }
 					}
 
-					S1074:
+					S1103:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1069, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1105, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1065, p, call, atomic, repeat, lookahead, 0, 22));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1096, p, call, atomic, repeat, lookahead, 0, 21));
 						call = callIndex;
-						{ state = 807; goto Leave; }
+						{ state = 701; goto Leave; }
 					}
 
-					S1076:
+					S1105:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1068, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1100, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					S1077:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1065, p, call, atomic, repeat, lookahead, 0, 19));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1096, p, call, atomic, repeat, lookahead, 0, 22));
 						call = callIndex;
-						{ state = 643; goto Leave; }
+						{ state = 802; goto Leave; }
+					}
+
+					S1107:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1108, p, call, atomic, repeat, lookahead, 0));
+						goto S1099;
+					}
+
+					S1108:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1096, p, call, atomic, repeat, lookahead, 0, 26));
+						call = callIndex;
+						{ state = 1020; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart36_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart37_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1078: goto S1078;
-						case 1079: goto S1079;
-						case 1080: goto S1080;
-						case 1081: goto S1081;
-						case 1082: goto S1082;
-						case 1083: goto S1083;
-						case 1084: goto S1084;
-						case 1089: goto S1089;
-						case 1092: goto S1092;
-						case 1094: goto S1094;
-						case 1096: goto S1096;
-						case 1098: goto S1098;
-						case 1100: goto S1100;
-						case 1103: goto S1103;
+						case 1109: goto S1109;
+						case 1110: goto S1110;
+						case 1111: goto S1111;
+						case 1112: goto S1112;
+						case 1113: goto S1113;
+						case 1114: goto S1114;
+						case 1115: goto S1115;
+						case 1116: goto S1116;
+						case 1121: goto S1121;
+						case 1124: goto S1124;
+						case 1126: goto S1126;
+						case 1128: goto S1128;
+						case 1130: goto S1130;
+						case 1132: goto S1132;
+						case 1135: goto S1135;
 					}
 					goto Leave;
 
-					S1078:
+					S1109:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1065, p, call, atomic, repeat, lookahead, 0, 17));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1096, p, call, atomic, repeat, lookahead, 0, 17));
 						call = callIndex;
 						{ state = 92; goto Leave; }
 					}
 
-					S1079:
+					S1110:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1077, p, call, atomic, repeat, lookahead, 0));
-						{ state = 1066; goto Leave; }
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1096, p, call, atomic, repeat, lookahead, 0, 19));
+						call = callIndex;
+						{ state = 643; goto Leave; }
 					}
 
-					S1080:
+					S1111:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1081, p, call, atomic, repeat, lookahead, 0));
-						{ state = 1066; goto Leave; }
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1108, p, call, atomic, repeat, lookahead, 0));
+						{ state = 1097; goto Leave; }
 					}
 
-					S1081:
+					S1112:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1082, p, call, atomic, repeat, lookahead, 0));
-						{ state = 1068; goto Leave; }
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1113, p, call, atomic, repeat, lookahead, 0));
+						{ state = 1097; goto Leave; }
 					}
 
-					S1082:
+					S1113:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1064, p, call, atomic, repeat, lookahead, 0));
-						{ state = 1069; goto Leave; }
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1114, p, call, atomic, repeat, lookahead, 0));
+						{ state = 1099; goto Leave; }
 					}
 
-					S1083:
+					S1114:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1095, p, call, atomic, repeat, lookahead, 0));
+						{ state = 1100; goto Leave; }
+					}
+
+					S1115:
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1084, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1116, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1084:
+					S1116:
 					{
-						capture176 = p;
+						capture181 = p;
 					}
 
 					{
@@ -15844,7 +16224,7 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 176, capture176, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 181, capture181, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -15854,7 +16234,7 @@ namespace AspectGenerator.FilterV2
 						for (var candidateAt = entries.Count - 1; candidateAt > call; candidateAt--)
 						{
 							var candidate = entries[candidateAt];
-							if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == call && (candidate.State == 176))
+							if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == call && (candidate.State == 181))
 							{
 								guardCaptured0At = candidateAt;
 								break;
@@ -15867,12 +16247,12 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1089, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1121, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1089:
+					S1121:
 					{
 						var lookaheadIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Lookahead, 0, p, call, atomic, repeat, lookahead, 1));
@@ -15891,12 +16271,12 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1092, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1124, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1092:
+					S1124:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -15922,23 +16302,23 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1094:
+					S1126:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 102 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 175, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 103 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 180, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1096, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1128, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1096:
+					S1128:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != ':')
 						{
@@ -15951,12 +16331,12 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1098, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1130, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1098:
+					S1130:
 					{
 						var atomicIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
@@ -15967,11 +16347,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1102;
+							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1134;
 						}
 					}
 
-					S1100:
+					S1132:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -15983,24 +16363,24 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 12, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Construct, 13, p, call, atomic, repeat, lookahead, 0));
 						{ state = 0; goto Leave; }
 					}
 
-					S1102:
+					S1134:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1103:
+					S1135:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1117, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1149, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -16012,14 +16392,14 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '"') { state = 1107; goto Leave; }
-						if (c == '(') goto S1106;
-						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1105;
+						if (c == '"') { state = 1139; goto Leave; }
+						if (c == '(') goto S1138;
+						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1137;
 						expected = ExpectedSet_DotGram(31);
 						{ state = 2; goto Leave; }
 					}
 
-					S1105:
+					S1137:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -16033,38 +16413,38 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1103;
+						goto S1135;
 					}
 
-					S1106:
+					S1138:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1103, p, call, atomic, repeat, lookahead, 0, -1));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1135, p, call, atomic, repeat, lookahead, 0, -1));
 						call = callIndex;
-						{ state = 874; goto Leave; }
+						{ state = 869; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart37_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart38_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1107: goto S1107;
-						case 1113: goto S1113;
-						case 1117: goto S1117;
-						case 1118: goto S1118;
-						case 1120: goto S1120;
-						case 1122: goto S1122;
-						case 1124: goto S1124;
-						case 1128: goto S1128;
-						case 1129: goto S1129;
+						case 1139: goto S1139;
+						case 1145: goto S1145;
+						case 1149: goto S1149;
+						case 1150: goto S1150;
+						case 1152: goto S1152;
+						case 1154: goto S1154;
+						case 1156: goto S1156;
+						case 1160: goto S1160;
+						case 1161: goto S1161;
 					}
 					goto Leave;
 
-					S1107:
+					S1139:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '"')
 						{
@@ -16074,7 +16454,7 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S1108:
+					S1140:
 					{
 						turn0 = p;
 					}
@@ -16083,15 +16463,15 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(11);
-							goto S1110;
+							goto S1142;
 						}
 						c = text[p];
-						if (c == '\\') goto S1115;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1114;
+						if (c == '\\') goto S1147;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1146;
 						expected = ExpectedSet_DotGram(11);
 					}
 
-					S1110:
+					S1142:
 					{
 						if (p > turn0 && lookahead < 0)
 						{
@@ -16113,9 +16493,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '"')) goto S1113;
+							if (!(c == '"')) goto S1145;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1113, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1145, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -16125,10 +16505,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
-						{ state = 1103; goto Leave; }
+						{ state = 1135; goto Leave; }
 					}
 
-					S1113:
+					S1145:
 					{
 						var scanned = Scan_DotGram_eof(text, p);
 						if (scanned < 0)
@@ -16138,32 +16518,32 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p = scanned;
-						{ state = 1103; goto Leave; }
+						{ state = 1135; goto Leave; }
 					}
 
-					S1114:
+					S1146:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1110;
+							goto S1142;
 						}
 						c = text[p];
 						if (!(!(c == '"' || c == '\\')))
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1110;
+							goto S1142;
 						}
 						p++;
-						goto S1108;
+						goto S1140;
 					}
 
-					S1115:
+					S1147:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '\\')
 						{
 							expected = ExpectedSet_DotGram(9);
-							goto S1110;
+							goto S1142;
 						}
 						p += 1;
 					}
@@ -16174,13 +16554,13 @@ namespace AspectGenerator.FilterV2
 						{
 							p = -1 - scanned;
 							expected = ExpectedSet_DotGram(8);
-							goto S1110;
+							goto S1142;
 						}
 						p = scanned;
-						goto S1108;
+						goto S1140;
 					}
 
-					S1117:
+					S1149:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -16189,15 +16569,15 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 1100; goto Leave; }
+						{ state = 1132; goto Leave; }
 					}
 
-					S1118:
+					S1150:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 101 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 187, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 102 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 192, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -16205,29 +16585,29 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1120:
+					S1152:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'a')) goto S1124;
+							if (!(c == 'a')) goto S1156;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1124, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1156, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1122, p, call, atomic, repeat, lookahead, 0, 35));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1154, p, call, atomic, repeat, lookahead, 0, 36));
 						call = callIndex;
 						{ state = 111; goto Leave; }
 					}
 
-					S1122:
+					S1154:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 35 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 188, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 36 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 193, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -16235,21 +16615,21 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1124:
+					S1156:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(RecognizeIn_DotGram(RecognizeSet7_DotGram, c))) { state = 1286; goto Leave; }
-							if (!(c == '/' || c == 'a')) goto S1125;
+							if (!(RecognizeIn_DotGram(RecognizeSet7_DotGram, c))) { state = 1318; goto Leave; }
+							if (!(c == '/' || c == 'a')) goto S1157;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1286, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1318, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					S1125:
+					S1157:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1284, p, call, atomic, repeat, lookahead, 0, 104));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1316, p, call, atomic, repeat, lookahead, 0, 105));
 						call = callIndex;
 					}
 
@@ -16257,18 +16637,18 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c <= 255 && RecognizeClass13_DotGram[c] != 0)) { state = 1281; goto Leave; }
+							if (!(c <= 255 && RecognizeClass12_DotGram[c] != 0)) { state = 1313; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1281, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1313, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1229, p, call, atomic, repeat, lookahead, 0, 105));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1261, p, call, atomic, repeat, lookahead, 0, 106));
 						call = callIndex;
 					}
 
-					S1128:
+					S1160:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -16278,20 +16658,20 @@ namespace AspectGenerator.FilterV2
 						c = text[p];
 						switch (c)
 						{
-							case 'a': case 'g': case 'o': case 's': case 'v': { state = 1176; goto Leave; }
-							case 'e': { state = 1175; goto Leave; }
-							case 'i': { state = 1219; goto Leave; }
-							case 'p': { state = 1145; goto Leave; }
-							case 'r': case 'u': goto S1129;
+							case 'a': case 'g': case 'o': case 's': case 'v': { state = 1208; goto Leave; }
+							case 'e': { state = 1207; goto Leave; }
+							case 'i': { state = 1251; goto Leave; }
+							case 'p': { state = 1177; goto Leave; }
+							case 'r': case 'u': goto S1161;
 						}
 						expected = ExpectedSet_DotGram(93);
 						{ state = 2; goto Leave; }
 					}
 
-					S1129:
+					S1161:
 					{
-						opened183 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 183, p, call, atomic, repeat, lookahead, 0));
+						opened188 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 188, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -16301,16 +16681,16 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == 'i') { state = 1143; goto Leave; }
-						if (c == 'u') { state = 1141; goto Leave; }
-						if (c == 'p') { state = 1139; goto Leave; }
-						if (c == 'r') { state = 1137; goto Leave; }
-						if (c == 'e') goto S1131;
+						if (c == 'i') { state = 1175; goto Leave; }
+						if (c == 'u') { state = 1173; goto Leave; }
+						if (c == 'p') { state = 1171; goto Leave; }
+						if (c == 'r') { state = 1169; goto Leave; }
+						if (c == 'e') goto S1163;
 						expected = ExpectedSet_DotGram(92);
 						{ state = 2; goto Leave; }
 					}
 
-					S1131:
+					S1163:
 					{
 						if (p > 0)
 						{
@@ -16354,27 +16734,27 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 7;
-						{ state = 1133; goto Leave; }
+						{ state = 1165; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart38_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart39_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1133: goto S1133;
-						case 1137: goto S1137;
-						case 1139: goto S1139;
-						case 1141: goto S1141;
-						case 1143: goto S1143;
-						case 1145: goto S1145;
+						case 1165: goto S1165;
+						case 1169: goto S1169;
+						case 1171: goto S1171;
+						case 1173: goto S1173;
+						case 1175: goto S1175;
+						case 1177: goto S1177;
 					}
 					goto Leave;
 
-					S1133:
+					S1165:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -16388,9 +16768,9 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						var openedAt = opened183;
+						var openedAt = opened188;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 183 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 188 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -16398,7 +16778,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 183) continue;
+								if (opened.State != 188) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -16415,11 +16795,11 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened183 = openedAt;
+							opened188 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 183, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 188, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -16439,7 +16819,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1137:
+					S1169:
 					{
 						if (p > 0)
 						{
@@ -16485,10 +16865,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						goto S1133;
+						goto S1165;
 					}
 
-					S1139:
+					S1171:
 					{
 						if (p > 0)
 						{
@@ -16532,10 +16912,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 7;
-						goto S1133;
+						goto S1165;
 					}
 
-					S1141:
+					S1173:
 					{
 						if (p > 0)
 						{
@@ -16577,10 +16957,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
-						goto S1133;
+						goto S1165;
 					}
 
-					S1143:
+					S1175:
 					{
 						if (p > 0)
 						{
@@ -16626,12 +17006,12 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						goto S1133;
+						goto S1165;
 					}
 
-					S1145:
+					S1177:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1155, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1187, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -16698,7 +17078,7 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1150, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1182, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
@@ -16707,18 +17087,18 @@ namespace AspectGenerator.FilterV2
 					return state;
 				}
 
-				int RecognizePart39_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart40_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1150: goto S1150;
-						case 1155: goto S1155;
-						case 1160: goto S1160;
-						case 1165: goto S1165;
+						case 1182: goto S1182;
+						case 1187: goto S1187;
+						case 1192: goto S1192;
+						case 1197: goto S1197;
 					}
 					goto Leave;
 
-					S1150:
+					S1182:
 					{
 						if (p > 0)
 						{
@@ -16795,9 +17175,9 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1155:
+					S1187:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1165, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1197, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -16860,12 +17240,12 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1160, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1192, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1160:
+					S1192:
 					{
 						if (p > 0)
 						{
@@ -16944,9 +17324,9 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1165:
+					S1197:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1175, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1207, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -17013,7 +17393,7 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1170, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1202, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
@@ -17022,19 +17402,18 @@ namespace AspectGenerator.FilterV2
 					return state;
 				}
 
-				int RecognizePart40_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart41_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1170: goto S1170;
-						case 1175: goto S1175;
-						case 1176: goto S1176;
-						case 1180: goto S1180;
-						case 1187: goto S1187;
+						case 1202: goto S1202;
+						case 1207: goto S1207;
+						case 1208: goto S1208;
+						case 1212: goto S1212;
 					}
 					goto Leave;
 
-					S1170:
+					S1202:
 					{
 						if (p > 0)
 						{
@@ -17109,15 +17488,15 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1175:
+					S1207:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1129, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1161, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					S1176:
+					S1208:
 					{
-						opened182 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 182, p, call, atomic, repeat, lookahead, 0));
+						opened187 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 187, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -17129,20 +17508,20 @@ namespace AspectGenerator.FilterV2
 						c = text[p];
 						switch (c)
 						{
-							case 'a': { state = 1214; goto Leave; }
-							case 'e': { state = 1209; goto Leave; }
-							case 'g': { state = 1207; goto Leave; }
-							case 'i': { state = 1202; goto Leave; }
-							case 'o': { state = 1200; goto Leave; }
-							case 'p': { state = 1189; goto Leave; }
-							case 's': goto S1184;
-							case 'v': goto S1178;
+							case 'a': { state = 1246; goto Leave; }
+							case 'e': { state = 1241; goto Leave; }
+							case 'g': { state = 1239; goto Leave; }
+							case 'i': { state = 1234; goto Leave; }
+							case 'o': { state = 1232; goto Leave; }
+							case 'p': { state = 1221; goto Leave; }
+							case 's': goto S1216;
+							case 'v': goto S1210;
 						}
 						expected = ExpectedSet_DotGram(86);
 						{ state = 2; goto Leave; }
 					}
 
-					S1178:
+					S1210:
 					{
 						if (p > 0)
 						{
@@ -17188,7 +17567,7 @@ namespace AspectGenerator.FilterV2
 						p += 7;
 					}
 
-					S1180:
+					S1212:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -17202,9 +17581,9 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						var openedAt = opened182;
+						var openedAt = opened187;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 182 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 187 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -17212,7 +17591,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 182) continue;
+								if (opened.State != 187) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -17229,11 +17608,11 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened182 = openedAt;
+							opened187 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 182, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 187, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -17253,9 +17632,9 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1184:
+					S1216:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1187, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1219, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -17274,7 +17653,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 6)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "static", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(55);
+							expected = ExpectedSet_DotGram(52);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("static")))
@@ -17295,14 +17674,32 @@ namespace AspectGenerator.FilterV2
 										p += 5;
 								}
 							}
-							expected = ExpectedSet_DotGram(55);
+							expected = ExpectedSet_DotGram(52);
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
-						goto S1180;
+						goto S1212;
 					}
 
-					S1187:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart42_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1219: goto S1219;
+						case 1221: goto S1221;
+						case 1224: goto S1224;
+						case 1227: goto S1227;
+						case 1230: goto S1230;
+						case 1232: goto S1232;
+						case 1234: goto S1234;
+					}
+					goto Leave;
+
+					S1219:
 					{
 						if (p > 0)
 						{
@@ -17344,30 +17741,12 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
-						goto S1180;
+						{ state = 1212; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart41_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
+					S1221:
 					{
-						case 1189: goto S1189;
-						case 1192: goto S1192;
-						case 1195: goto S1195;
-						case 1198: goto S1198;
-						case 1200: goto S1200;
-						case 1202: goto S1202;
-						case 1205: goto S1205;
-					}
-					goto Leave;
-
-					S1189:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1192, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1224, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -17411,12 +17790,12 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
-						{ state = 1180; goto Leave; }
+						{ state = 1212; goto Leave; }
 					}
 
-					S1192:
+					S1224:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1195, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1227, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -17466,12 +17845,12 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 9;
-						{ state = 1180; goto Leave; }
+						{ state = 1212; goto Leave; }
 					}
 
-					S1195:
+					S1227:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1198, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1230, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -17517,10 +17896,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 7;
-						{ state = 1180; goto Leave; }
+						{ state = 1212; goto Leave; }
 					}
 
-					S1198:
+					S1230:
 					{
 						if (p > 0)
 						{
@@ -17564,10 +17943,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 7;
-						{ state = 1180; goto Leave; }
+						{ state = 1212; goto Leave; }
 					}
 
-					S1200:
+					S1232:
 					{
 						if (p > 0)
 						{
@@ -17613,12 +17992,12 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						{ state = 1180; goto Leave; }
+						{ state = 1212; goto Leave; }
 					}
 
-					S1202:
+					S1234:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1205, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1237, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -17666,10 +18045,28 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						{ state = 1180; goto Leave; }
+						{ state = 1212; goto Leave; }
 					}
 
-					S1205:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart43_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1237: goto S1237;
+						case 1239: goto S1239;
+						case 1241: goto S1241;
+						case 1244: goto S1244;
+						case 1246: goto S1246;
+						case 1249: goto S1249;
+						case 1251: goto S1251;
+					}
+					goto Leave;
+
+					S1237:
 					{
 						if (p > 0)
 						{
@@ -17715,27 +18112,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						{ state = 1180; goto Leave; }
+						{ state = 1212; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart42_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1207: goto S1207;
-						case 1209: goto S1209;
-						case 1212: goto S1212;
-						case 1214: goto S1214;
-						case 1217: goto S1217;
-						case 1219: goto S1219;
-					}
-					goto Leave;
-
-					S1207:
+					S1239:
 					{
 						if (p > 0)
 						{
@@ -17752,7 +18132,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 9)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "generated", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(52);
+							expected = ExpectedSet_DotGram(49);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("generated")))
@@ -17779,16 +18159,16 @@ namespace AspectGenerator.FilterV2
 										p += 8;
 								}
 							}
-							expected = ExpectedSet_DotGram(52);
+							expected = ExpectedSet_DotGram(49);
 							{ state = 2; goto Leave; }
 						}
 						p += 9;
-						{ state = 1180; goto Leave; }
+						{ state = 1212; goto Leave; }
 					}
 
-					S1209:
+					S1241:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1212, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1244, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -17807,7 +18187,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 6)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "extern", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(51);
+							expected = ExpectedSet_DotGram(48);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("extern")))
@@ -17828,14 +18208,14 @@ namespace AspectGenerator.FilterV2
 										p += 5;
 								}
 							}
-							expected = ExpectedSet_DotGram(51);
+							expected = ExpectedSet_DotGram(48);
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
-						{ state = 1180; goto Leave; }
+						{ state = 1212; goto Leave; }
 					}
 
-					S1212:
+					S1244:
 					{
 						if (p > 0)
 						{
@@ -17852,7 +18232,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 9)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "extension", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(50);
+							expected = ExpectedSet_DotGram(47);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("extension")))
@@ -17879,16 +18259,16 @@ namespace AspectGenerator.FilterV2
 										p += 8;
 								}
 							}
-							expected = ExpectedSet_DotGram(50);
+							expected = ExpectedSet_DotGram(47);
 							{ state = 2; goto Leave; }
 						}
 						p += 9;
-						{ state = 1180; goto Leave; }
+						{ state = 1212; goto Leave; }
 					}
 
-					S1214:
+					S1246:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1217, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1249, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -17907,7 +18287,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 5)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "async", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(48);
+							expected = ExpectedSet_DotGram(45);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 5), global::System.MemoryExtensions.AsSpan("async")))
@@ -17926,14 +18306,14 @@ namespace AspectGenerator.FilterV2
 										p += 4;
 								}
 							}
-							expected = ExpectedSet_DotGram(48);
+							expected = ExpectedSet_DotGram(45);
 							{ state = 2; goto Leave; }
 						}
 						p += 5;
-						{ state = 1180; goto Leave; }
+						{ state = 1212; goto Leave; }
 					}
 
-					S1217:
+					S1249:
 					{
 						if (p > 0)
 						{
@@ -17979,12 +18359,12 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						{ state = 1180; goto Leave; }
+						{ state = 1212; goto Leave; }
 					}
 
-					S1219:
+					S1251:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1175, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1207, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -17997,8 +18377,33 @@ namespace AspectGenerator.FilterV2
 								{ state = 2; goto Leave; }
 							}
 						}
+						{ state = 1253; goto Leave; }
 					}
 
+					Leave:
+					return state;
+				}
+
+				int RecognizePart44_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1253: goto S1253;
+						case 1256: goto S1256;
+						case 1261: goto S1261;
+						case 1263: goto S1263;
+						case 1264: goto S1264;
+						case 1265: goto S1265;
+						case 1266: goto S1266;
+						case 1268: goto S1268;
+						case 1270: goto S1270;
+						case 1277: goto S1277;
+						case 1279: goto S1279;
+						case 1280: goto S1280;
+					}
+					goto Leave;
+
+					S1253:
 					{
 						if (text.Length - p < 8)
 						{
@@ -18049,34 +18454,12 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1224, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1256, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart43_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1224: goto S1224;
-						case 1229: goto S1229;
-						case 1231: goto S1231;
-						case 1232: goto S1232;
-						case 1233: goto S1233;
-						case 1234: goto S1234;
-						case 1236: goto S1236;
-						case 1238: goto S1238;
-						case 1245: goto S1245;
-						case 1247: goto S1247;
-						case 1248: goto S1248;
-					}
-					goto Leave;
-
-					S1224:
+					S1256:
 					{
 						if (p > 0)
 						{
@@ -18155,81 +18538,81 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1229:
+					S1261:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 105 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 178, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 106 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 183, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1231, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1263, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1231:
+					S1263:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass21_DotGram[c] != 0) { state = 1275; goto Leave; }
+							if (c <= 255 && RecognizeClass20_DotGram[c] != 0) { state = 1307; goto Leave; }
 						}
 					}
 
-					S1232:
+					S1264:
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1233, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1265, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1233:
+					S1265:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (RecognizeIn_DotGram(RecognizeSet7_DotGram, c)) goto S1235;
+							if (RecognizeIn_DotGram(RecognizeSet7_DotGram, c)) goto S1267;
 						}
 					}
 
-					S1234:
+					S1266:
 					{
 						entries.Add(new ParserEntry(ParserEntry.Construct, 0, p, call, atomic, repeat, lookahead, 0));
 						{ state = 0; goto Leave; }
 					}
 
-					S1235:
+					S1267:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1236:
+					S1268:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) { state = 1274; goto Leave; }
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1274, p, call, atomic, repeat, lookahead, 0));
+						if (repeating.Value >= 1) { state = 1306; goto Leave; }
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1306, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1272, p, call, atomic, repeat, lookahead, 0, 106));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1304, p, call, atomic, repeat, lookahead, 0, 107));
 						call = callIndex;
 					}
 
-					S1238:
+					S1270:
 					{
 						var lookaheadIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Lookahead, 1247, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Lookahead, 1279, p, call, atomic, repeat, lookahead, 0));
 						lookahead = lookaheadIndex;
 						negating++;
 					}
@@ -18238,9 +18621,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'a')) goto S1245;
+							if (!(c == 'a')) goto S1277;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1245, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1277, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -18286,7 +18669,7 @@ namespace AspectGenerator.FilterV2
 						p += 6;
 					}
 
-					S1242:
+					S1274:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -18323,7 +18706,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 2; goto Leave; }
 					}
 
-					S1245:
+					S1277:
 					{
 						if (p > 0)
 						{
@@ -18340,7 +18723,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 8)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "assembly", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(68);
+							expected = ExpectedSet_DotGram(65);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 8), global::System.MemoryExtensions.AsSpan("assembly")))
@@ -18365,26 +18748,26 @@ namespace AspectGenerator.FilterV2
 										p += 7;
 								}
 							}
-							expected = ExpectedSet_DotGram(68);
+							expected = ExpectedSet_DotGram(65);
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						goto S1242;
+						goto S1274;
 					}
 
-					S1247:
+					S1279:
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1248, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1280, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1248:
+					S1280:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1249, p, call, atomic, repeat, lookahead, 0, 65));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1281, p, call, atomic, repeat, lookahead, 0, 66));
 						call = callIndex;
 						{ state = 138; goto Leave; }
 					}
@@ -18393,84 +18776,84 @@ namespace AspectGenerator.FilterV2
 					return state;
 				}
 
-				int RecognizePart44_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart45_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1249: goto S1249;
-						case 1255: goto S1255;
-						case 1259: goto S1259;
-						case 1260: goto S1260;
-						case 1262: goto S1262;
-						case 1266: goto S1266;
-						case 1268: goto S1268;
-						case 1269: goto S1269;
-						case 1271: goto S1271;
-						case 1272: goto S1272;
-						case 1274: goto S1274;
-						case 1275: goto S1275;
-						case 1278: goto S1278;
-						case 1279: goto S1279;
-						case 1280: goto S1280;
 						case 1281: goto S1281;
-						case 1282: goto S1282;
-						case 1284: goto S1284;
-						case 1286: goto S1286;
-						case 1290: goto S1290;
+						case 1287: goto S1287;
+						case 1291: goto S1291;
 						case 1292: goto S1292;
 						case 1294: goto S1294;
+						case 1298: goto S1298;
+						case 1300: goto S1300;
+						case 1301: goto S1301;
+						case 1303: goto S1303;
+						case 1304: goto S1304;
+						case 1306: goto S1306;
+						case 1307: goto S1307;
+						case 1310: goto S1310;
+						case 1311: goto S1311;
+						case 1312: goto S1312;
+						case 1313: goto S1313;
+						case 1314: goto S1314;
+						case 1316: goto S1316;
+						case 1318: goto S1318;
+						case 1322: goto S1322;
+						case 1324: goto S1324;
+						case 1326: goto S1326;
 					}
 					goto Leave;
 
-					S1249:
+					S1281:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 65 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 184, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 66 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 189, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass15_DotGram[c] != 0) goto S1263;
+							if (c <= 255 && RecognizeClass14_DotGram[c] != 0) goto S1295;
 						}
 					}
 
-					S1251:
+					S1283:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass14_DotGram[c] != 0) goto S1252;
+							if (c <= 255 && RecognizeClass13_DotGram[c] != 0) goto S1284;
 						}
 						{ state = 0; goto Leave; }
 					}
 
-					S1252:
+					S1284:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1253:
+					S1285:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) goto S1262;
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1262, p, call, atomic, repeat, lookahead, 0));
+						if (repeating.Value >= 1) goto S1294;
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1294, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1260, p, call, atomic, repeat, lookahead, 0, 41));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1292, p, call, atomic, repeat, lookahead, 0, 42));
 						call = callIndex;
 					}
 
-					S1255:
+					S1287:
 					{
 						p = Scan_DotGram_Lex_Sp(text, p);
 					}
@@ -18490,26 +18873,26 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1259, p, call, atomic, repeat, lookahead, 0, 76));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1291, p, call, atomic, repeat, lookahead, 0, 77));
 						call = callIndex;
 						{ state = 358; goto Leave; }
 					}
 
-					S1259:
+					S1291:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 76 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 84, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 77 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 87, capturedCall, call, atomic, repeat, lookahead, p));
 						{ state = 0; goto Leave; }
 					}
 
-					S1260:
+					S1292:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 41 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 186, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 42 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 191, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -18517,10 +18900,10 @@ namespace AspectGenerator.FilterV2
 						var repeated = entries[repeat];
 						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
 						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						goto S1253;
+						goto S1285;
 					}
 
-					S1262:
+					S1294:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -18532,54 +18915,82 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1263:
+					S1295:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1264:
+					S1296:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) goto S1271;
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1271, p, call, atomic, repeat, lookahead, 0));
+						if (repeating.Value >= 1) goto S1303;
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1303, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1269, p, call, atomic, repeat, lookahead, 0, 40));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1301, p, call, atomic, repeat, lookahead, 0, 41));
 						call = callIndex;
 					}
 
-					S1266:
+					S1298:
 					{
 						p = Scan_DotGram_Lex_Sp(text, p);
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1268, p, call, atomic, repeat, lookahead, 0, 89));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1300, p, call, atomic, repeat, lookahead, 0, 90));
 						call = callIndex;
-						{ state = 718; goto Leave; }
+						{ state = 713; goto Leave; }
 					}
 
-					S1268:
+					S1300:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 89 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 83, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 90 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 86, capturedCall, call, atomic, repeat, lookahead, p));
 						{ state = 0; goto Leave; }
 					}
 
-					S1269:
+					S1301:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 40 && entries[capturedCall].Value == p);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 41 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 190, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeated = entries[repeat];
+						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
+						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
+						goto S1296;
+					}
+
+					S1303:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var finished = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
+						var previousRepeat = finished.RepeatIndex;
+						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
+						repeat = previousRepeat;
+						lookahead = finished.LookaheadIndex;
+						goto S1283;
+					}
+
+					S1304:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 107 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 185, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
@@ -18588,10 +18999,10 @@ namespace AspectGenerator.FilterV2
 						var repeated = entries[repeat];
 						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
 						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						goto S1264;
+						{ state = 1268; goto Leave; }
 					}
 
-					S1271:
+					S1306:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -18600,75 +19011,47 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						goto S1251;
+						{ state = 1266; goto Leave; }
 					}
 
-					S1272:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 106 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 180, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var repeated = entries[repeat];
-						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
-						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						{ state = 1236; goto Leave; }
-					}
-
-					S1274:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var finished = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
-						var previousRepeat = finished.RepeatIndex;
-						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
-						repeat = previousRepeat;
-						lookahead = finished.LookaheadIndex;
-						{ state = 1234; goto Leave; }
-					}
-
-					S1275:
+					S1307:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1276:
+					S1308:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1280, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1312, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1278, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1310, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1278:
+					S1310:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1279, p, call, atomic, repeat, lookahead, 0, 105));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1311, p, call, atomic, repeat, lookahead, 0, 106));
 						call = callIndex;
-						{ state = 1128; goto Leave; }
+						{ state = 1160; goto Leave; }
 					}
 
-					S1279:
+					S1311:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 105 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 179, capturedCall, call, atomic, repeat, lookahead, p));
-						goto S1276;
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 106 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 184, capturedCall, call, atomic, repeat, lookahead, p));
+						goto S1308;
 					}
 
-					S1280:
+					S1312:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -18677,23 +19060,23 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 1232; goto Leave; }
+						{ state = 1264; goto Leave; }
 					}
 
-					S1281:
+					S1313:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1282, p, call, atomic, repeat, lookahead, 0, 106));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1314, p, call, atomic, repeat, lookahead, 0, 107));
 						call = callIndex;
-						{ state = 1238; goto Leave; }
+						{ state = 1270; goto Leave; }
 					}
 
-					S1282:
+					S1314:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 106 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 181, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 107 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 186, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -18701,12 +19084,12 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1284:
+					S1316:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 104 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 189, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 105 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 194, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -18714,21 +19097,21 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1286:
+					S1318:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '/')) { state = 1311; goto Leave; }
-							goto S1287;
+							if (!(c == '/')) { state = 1343; goto Leave; }
+							goto S1319;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1311, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1343, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					S1287:
+					S1319:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1309, p, call, atomic, repeat, lookahead, 0, 107));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1341, p, call, atomic, repeat, lookahead, 0, 108));
 						call = callIndex;
 					}
 
@@ -18744,12 +19127,12 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1290, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1322, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1290:
+					S1322:
 					{
 						var atomicIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
@@ -18760,11 +19143,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1293;
+							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1325;
 						}
 					}
 
-					S1292:
+					S1324:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -18776,20 +19159,20 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1293:
+					S1325:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1294:
+					S1326:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1308, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1340, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -18801,14 +19184,14 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '"') { state = 1298; goto Leave; }
-						if (c == '(') goto S1297;
-						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1296;
+						if (c == '"') { state = 1330; goto Leave; }
+						if (c == '(') goto S1329;
+						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1328;
 						expected = ExpectedSet_DotGram(31);
 						{ state = 2; goto Leave; }
 					}
 
-					S1296:
+					S1328:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -18822,40 +19205,40 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1294;
+						goto S1326;
 					}
 
-					S1297:
+					S1329:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1294, p, call, atomic, repeat, lookahead, 0, -1));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1326, p, call, atomic, repeat, lookahead, 0, -1));
 						call = callIndex;
-						{ state = 874; goto Leave; }
+						{ state = 869; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart45_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart46_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1298: goto S1298;
-						case 1304: goto S1304;
-						case 1308: goto S1308;
-						case 1309: goto S1309;
-						case 1311: goto S1311;
-						case 1316: goto S1316;
-						case 1318: goto S1318;
-						case 1320: goto S1320;
-						case 1322: goto S1322;
-						case 1323: goto S1323;
-						case 1325: goto S1325;
+						case 1330: goto S1330;
+						case 1336: goto S1336;
+						case 1340: goto S1340;
+						case 1341: goto S1341;
+						case 1343: goto S1343;
+						case 1348: goto S1348;
+						case 1350: goto S1350;
+						case 1352: goto S1352;
+						case 1354: goto S1354;
+						case 1355: goto S1355;
+						case 1357: goto S1357;
 					}
 					goto Leave;
 
-					S1298:
+					S1330:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '"')
 						{
@@ -18865,7 +19248,7 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S1299:
+					S1331:
 					{
 						turn0 = p;
 					}
@@ -18874,15 +19257,15 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(11);
-							goto S1301;
+							goto S1333;
 						}
 						c = text[p];
-						if (c == '\\') goto S1306;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1305;
+						if (c == '\\') goto S1338;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1337;
 						expected = ExpectedSet_DotGram(11);
 					}
 
-					S1301:
+					S1333:
 					{
 						if (p > turn0 && lookahead < 0)
 						{
@@ -18904,9 +19287,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '"')) goto S1304;
+							if (!(c == '"')) goto S1336;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1304, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1336, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -18916,10 +19299,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
-						{ state = 1294; goto Leave; }
+						{ state = 1326; goto Leave; }
 					}
 
-					S1304:
+					S1336:
 					{
 						var scanned = Scan_DotGram_eof(text, p);
 						if (scanned < 0)
@@ -18929,32 +19312,32 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p = scanned;
-						{ state = 1294; goto Leave; }
+						{ state = 1326; goto Leave; }
 					}
 
-					S1305:
+					S1337:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1301;
+							goto S1333;
 						}
 						c = text[p];
 						if (!(!(c == '"' || c == '\\')))
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1301;
+							goto S1333;
 						}
 						p++;
-						goto S1299;
+						goto S1331;
 					}
 
-					S1306:
+					S1338:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '\\')
 						{
 							expected = ExpectedSet_DotGram(9);
-							goto S1301;
+							goto S1333;
 						}
 						p += 1;
 					}
@@ -18965,13 +19348,13 @@ namespace AspectGenerator.FilterV2
 						{
 							p = -1 - scanned;
 							expected = ExpectedSet_DotGram(8);
-							goto S1301;
+							goto S1333;
 						}
 						p = scanned;
-						goto S1299;
+						goto S1331;
 					}
 
-					S1308:
+					S1340:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -18980,15 +19363,15 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 1292; goto Leave; }
+						{ state = 1324; goto Leave; }
 					}
 
-					S1309:
+					S1341:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 107 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 190, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 108 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 195, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -18996,7 +19379,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1311:
+					S1343:
 					{
 						if (p > 0)
 						{
@@ -19063,12 +19446,12 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1316:
+					S1348:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 108 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 149, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 109 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 152, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -19076,31 +19459,31 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1318:
+					S1350:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '(')) goto S1322;
-							goto S1319;
+							if (!(c == '(')) goto S1354;
+							goto S1351;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1322, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1354, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					S1319:
+					S1351:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1320, p, call, atomic, repeat, lookahead, 0, 100));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1352, p, call, atomic, repeat, lookahead, 0, 101));
 						call = callIndex;
 						{ state = 55; goto Leave; }
 					}
 
-					S1320:
+					S1352:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 100 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 150, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 101 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 153, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -19108,20 +19491,20 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1322:
+					S1354:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1323, p, call, atomic, repeat, lookahead, 0, 108));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1355, p, call, atomic, repeat, lookahead, 0, 109));
 						call = callIndex;
 						{ state = 88; goto Leave; }
 					}
 
-					S1323:
+					S1355:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 108 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 151, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 109 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 154, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -19129,18 +19512,18 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1325:
+					S1357:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 99 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 143, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 100 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 146, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1327, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1359, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
@@ -19149,55 +19532,56 @@ namespace AspectGenerator.FilterV2
 					return state;
 				}
 
-				int RecognizePart46_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart47_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1327: goto S1327;
-						case 1329: goto S1329;
-						case 1331: goto S1331;
-						case 1338: goto S1338;
-						case 1339: goto S1339;
-						case 1348: goto S1348;
-						case 1350: goto S1350;
-						case 1352: goto S1352;
+						case 1359: goto S1359;
+						case 1361: goto S1361;
+						case 1363: goto S1363;
+						case 1370: goto S1370;
+						case 1371: goto S1371;
+						case 1380: goto S1380;
+						case 1382: goto S1382;
+						case 1384: goto S1384;
+						case 1389: goto S1389;
 					}
 					goto Leave;
 
-					S1327:
+					S1359:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass3_DotGram[c] != 0) goto S1328;
+							if (c <= 255 && RecognizeClass3_DotGram[c] != 0) goto S1360;
 						}
 						{ state = 0; goto Leave; }
 					}
 
-					S1328:
+					S1360:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1329:
+					S1361:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1380, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1412, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1331, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1363, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1331:
+					S1363:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1376, p, call, atomic, repeat, lookahead, 0, 98));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1408, p, call, atomic, repeat, lookahead, 0, 99));
 						call = callIndex;
 					}
 
@@ -19208,15 +19592,15 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c <= 255 && RecognizeClass4_DotGram[c] != 0) goto S1337;
-						if (c <= 255 && RecognizeClass5_DotGram[c] != 0) goto S1333;
+						if (c <= 255 && RecognizeClass4_DotGram[c] != 0) goto S1369;
+						if (c <= 255 && RecognizeClass5_DotGram[c] != 0) goto S1365;
 						expected = ExpectedSet_DotGram(24);
 						{ state = 2; goto Leave; }
 					}
 
-					S1333:
+					S1365:
 					{
-						capture146 = p;
+						capture149 = p;
 					}
 
 					{
@@ -19235,7 +19619,7 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 146, capture146, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 149, capture149, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -19243,25 +19627,25 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1337:
+					S1369:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S1343;
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S1375;
 						}
 					}
 
-					S1338:
+					S1370:
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1339, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1371, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1339:
+					S1371:
 					{
 						if (p > 0)
 						{
@@ -19316,20 +19700,20 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1343:
+					S1375:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1344:
+					S1376:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) { state = 1375; goto Leave; }
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1375, p, call, atomic, repeat, lookahead, 0));
+						if (repeating.Value >= 1) { state = 1407; goto Leave; }
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1407, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -19338,40 +19722,40 @@ namespace AspectGenerator.FilterV2
 						atomic = atomicIndex;
 					}
 
-					S1346:
+					S1378:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(0);
-							goto S1347;
+							goto S1379;
 						}
 						c = text[p];
 						if (!((c == '\t' || c == ' ')))
 						{
 							expected = ExpectedSet_DotGram(0);
-							goto S1347;
+							goto S1379;
 						}
 						p++;
-						goto S1346;
+						goto S1378;
 					}
 
-					S1347:
+					S1379:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c == '#') { state = 1373; goto Leave; }
+							if (c == '#') { state = 1405; goto Leave; }
 						}
 					}
 
-					S1348:
+					S1380:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) { state = 1372; goto Leave; }
+							if (!(c == '\r')) { state = 1404; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1372, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1404, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -19394,7 +19778,7 @@ namespace AspectGenerator.FilterV2
 						p += 2;
 					}
 
-					S1350:
+					S1382:
 					{
 						var atomicIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
@@ -19405,11 +19789,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 1363; goto Leave; }
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 1395; goto Leave; }
 						}
 					}
 
-					S1352:
+					S1384:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -19431,13 +19815,13 @@ namespace AspectGenerator.FilterV2
 							{ state = 81; goto Leave; }
 						}
 						c = text[p];
-						if (c == 'a') goto S1361;
-						if (c == 'o') goto S1355;
+						if (c == 'a') goto S1393;
+						if (c == 'o') goto S1387;
 						expected = ExpectedSet_DotGram(18);
 						{ state = 81; goto Leave; }
 					}
 
-					S1355:
+					S1387:
 					{
 						if (p > 0)
 						{
@@ -19465,7 +19849,7 @@ namespace AspectGenerator.FilterV2
 						p += 2;
 					}
 
-					S1357:
+					S1389:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -19497,10 +19881,10 @@ namespace AspectGenerator.FilterV2
 						var repeated = entries[repeat];
 						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
 						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						goto S1344;
+						goto S1376;
 					}
 
-					S1361:
+					S1393:
 					{
 						if (p > 0)
 						{
@@ -19511,8 +19895,34 @@ namespace AspectGenerator.FilterV2
 								{ state = 81; goto Leave; }
 							}
 						}
+						{ state = 1394; goto Leave; }
 					}
 
+					Leave:
+					return state;
+				}
+
+				int RecognizePart48_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1394: goto S1394;
+						case 1395: goto S1395;
+						case 1396: goto S1396;
+						case 1400: goto S1400;
+						case 1403: goto S1403;
+						case 1404: goto S1404;
+						case 1405: goto S1405;
+						case 1407: goto S1407;
+						case 1408: goto S1408;
+						case 1410: goto S1410;
+						case 1411: goto S1411;
+						case 1412: goto S1412;
+						case 1413: goto S1413;
+					}
+					goto Leave;
+
+					S1394:
 					{
 						if (text.Length - p < 3)
 						{
@@ -19526,40 +19936,17 @@ namespace AspectGenerator.FilterV2
 							{ state = 81; goto Leave; }
 						}
 						p += 3;
-						goto S1357;
+						{ state = 1389; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart47_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1363: goto S1363;
-						case 1364: goto S1364;
-						case 1368: goto S1368;
-						case 1371: goto S1371;
-						case 1372: goto S1372;
-						case 1373: goto S1373;
-						case 1375: goto S1375;
-						case 1376: goto S1376;
-						case 1378: goto S1378;
-						case 1379: goto S1379;
-						case 1380: goto S1380;
-						case 1381: goto S1381;
-					}
-					goto Leave;
-
-					S1363:
+					S1395:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1364:
+					S1396:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -19584,7 +19971,7 @@ namespace AspectGenerator.FilterV2
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1371, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1403, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -19596,21 +19983,21 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '\t' || c == ' ') { p++; goto S1364; }
-						if (c == '#') goto S1369;
-						if (c == '\n' || c == '\r') goto S1366;
+						if (c == '\t' || c == ' ') { p++; goto S1396; }
+						if (c == '#') goto S1401;
+						if (c == '\n' || c == '\r') goto S1398;
 						expected = ExpectedSet_DotGram(6);
 						{ state = 2; goto Leave; }
 					}
 
-					S1366:
+					S1398:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) goto S1368;
+							if (!(c == '\r')) goto S1400;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1368, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1400, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -19631,10 +20018,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 2;
-						goto S1364;
+						goto S1396;
 					}
 
-					S1368:
+					S1400:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -19648,10 +20035,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1364;
+						goto S1396;
 					}
 
-					S1369:
+					S1401:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -19667,11 +20054,11 @@ namespace AspectGenerator.FilterV2
 						var stop = stopFound < 0 ? -1 : p + stopFound;
 						p = stop < 0 ? text.Length : stop;
 						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 1364, runStart, call, atomic, repeat, lookahead, p));
-						goto S1364;
+							entries.Add(new ParserEntry(ParserEntry.Run, 1396, runStart, call, atomic, repeat, lookahead, p));
+						goto S1396;
 					}
 
-					S1371:
+					S1403:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -19680,10 +20067,10 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 1352; goto Leave; }
+						{ state = 1384; goto Leave; }
 					}
 
-					S1372:
+					S1404:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -19697,10 +20084,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						{ state = 1350; goto Leave; }
+						{ state = 1382; goto Leave; }
 					}
 
-					S1373:
+					S1405:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -19710,24 +20097,24 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S1374:
+					S1406:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(19) : RecognizeUnrecorded_DotGram;
-							{ state = 1348; goto Leave; }
+							{ state = 1380; goto Leave; }
 						}
 						c = text[p];
 						if (!(!(c == '\n' || c == '\r')))
 						{
 							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(19) : RecognizeUnrecorded_DotGram;
-							{ state = 1348; goto Leave; }
+							{ state = 1380; goto Leave; }
 						}
 						p++;
-						goto S1374;
+						goto S1406;
 					}
 
-					S1375:
+					S1407:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -19736,43 +20123,43 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 1338; goto Leave; }
+						{ state = 1370; goto Leave; }
 					}
 
-					S1376:
+					S1408:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 98 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 144, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 99 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 147, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1378, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1410, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1378:
+					S1410:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1379, p, call, atomic, repeat, lookahead, 0, 99));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1411, p, call, atomic, repeat, lookahead, 0, 100));
 						call = callIndex;
 						{ state = 49; goto Leave; }
 					}
 
-					S1379:
+					S1411:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 99 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 145, capturedCall, call, atomic, repeat, lookahead, p));
-						{ state = 1329; goto Leave; }
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 100 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 148, capturedCall, call, atomic, repeat, lookahead, p));
+						{ state = 1361; goto Leave; }
 					}
 
-					S1380:
+					S1412:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -19784,18 +20171,18 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1381:
+					S1413:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 96 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 141, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 97 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 144, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1383, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1415, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
@@ -19804,71 +20191,71 @@ namespace AspectGenerator.FilterV2
 					return state;
 				}
 
-				int RecognizePart48_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart49_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1383: goto S1383;
-						case 1387: goto S1387;
-						case 1388: goto S1388;
-						case 1389: goto S1389;
-						case 1393: goto S1393;
-						case 1394: goto S1394;
-						case 1400: goto S1400;
-						case 1402: goto S1402;
-						case 1404: goto S1404;
+						case 1415: goto S1415;
+						case 1419: goto S1419;
+						case 1420: goto S1420;
+						case 1421: goto S1421;
+						case 1425: goto S1425;
+						case 1426: goto S1426;
+						case 1432: goto S1432;
+						case 1434: goto S1434;
+						case 1436: goto S1436;
 					}
 					goto Leave;
 
-					S1383:
+					S1415:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass2_DotGram[c] != 0) goto S1384;
+							if (c <= 255 && RecognizeClass2_DotGram[c] != 0) goto S1416;
 						}
 						{ state = 0; goto Leave; }
 					}
 
-					S1384:
+					S1416:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1385:
+					S1417:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1428, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1460, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1387, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1419, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1387:
+					S1419:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S1395;
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S1427;
 						}
 					}
 
-					S1388:
+					S1420:
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1389, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1421, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1389:
+					S1421:
 					{
 						if (p > 0)
 						{
@@ -19916,42 +20303,42 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1393, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1425, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1393:
+					S1425:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1394, p, call, atomic, repeat, lookahead, 0, 96));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1426, p, call, atomic, repeat, lookahead, 0, 97));
 						call = callIndex;
 						{ state = 48; goto Leave; }
 					}
 
-					S1394:
+					S1426:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 96 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 142, capturedCall, call, atomic, repeat, lookahead, p));
-						goto S1385;
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 97 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 145, capturedCall, call, atomic, repeat, lookahead, p));
+						goto S1417;
 					}
 
-					S1395:
+					S1427:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1396:
+					S1428:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) { state = 1427; goto Leave; }
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1427, p, call, atomic, repeat, lookahead, 0));
+						if (repeating.Value >= 1) { state = 1459; goto Leave; }
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1459, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -19960,40 +20347,40 @@ namespace AspectGenerator.FilterV2
 						atomic = atomicIndex;
 					}
 
-					S1398:
+					S1430:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(0);
-							goto S1399;
+							goto S1431;
 						}
 						c = text[p];
 						if (!((c == '\t' || c == ' ')))
 						{
 							expected = ExpectedSet_DotGram(0);
-							goto S1399;
+							goto S1431;
 						}
 						p++;
-						goto S1398;
+						goto S1430;
 					}
 
-					S1399:
+					S1431:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c == '#') { state = 1425; goto Leave; }
+							if (c == '#') { state = 1457; goto Leave; }
 						}
 					}
 
-					S1400:
+					S1432:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) { state = 1424; goto Leave; }
+							if (!(c == '\r')) { state = 1456; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1424, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1456, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -20016,7 +20403,7 @@ namespace AspectGenerator.FilterV2
 						p += 2;
 					}
 
-					S1402:
+					S1434:
 					{
 						var atomicIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
@@ -20027,11 +20414,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S1415;
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 1447; goto Leave; }
 						}
 					}
 
-					S1404:
+					S1436:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -20053,13 +20440,13 @@ namespace AspectGenerator.FilterV2
 							{ state = 81; goto Leave; }
 						}
 						c = text[p];
-						if (c == 'a') goto S1413;
-						if (c == 'o') goto S1407;
+						if (c == 'a') goto S1445;
+						if (c == 'o') goto S1439;
 						expected = ExpectedSet_DotGram(18);
 						{ state = 81; goto Leave; }
 					}
 
-					S1407:
+					S1439:
 					{
 						if (p > 0)
 						{
@@ -20087,7 +20474,7 @@ namespace AspectGenerator.FilterV2
 						p += 2;
 					}
 
-					S1409:
+					S1441:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -20119,10 +20506,10 @@ namespace AspectGenerator.FilterV2
 						var repeated = entries[repeat];
 						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
 						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						goto S1396;
+						goto S1428;
 					}
 
-					S1413:
+					S1445:
 					{
 						if (p > 0)
 						{
@@ -20148,39 +20535,38 @@ namespace AspectGenerator.FilterV2
 							{ state = 81; goto Leave; }
 						}
 						p += 3;
-						goto S1409;
-					}
-
-					S1415:
-					{
-						var repeatIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
-						repeat = repeatIndex;
-						{ state = 1416; goto Leave; }
+						goto S1441;
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart49_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart50_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1416: goto S1416;
-						case 1420: goto S1420;
-						case 1423: goto S1423;
-						case 1424: goto S1424;
-						case 1425: goto S1425;
-						case 1427: goto S1427;
-						case 1428: goto S1428;
-						case 1429: goto S1429;
-						case 1432: goto S1432;
-						case 1433: goto S1433;
+						case 1447: goto S1447;
+						case 1448: goto S1448;
+						case 1452: goto S1452;
+						case 1455: goto S1455;
+						case 1456: goto S1456;
+						case 1457: goto S1457;
+						case 1459: goto S1459;
+						case 1460: goto S1460;
+						case 1461: goto S1461;
+						case 1464: goto S1464;
 					}
 					goto Leave;
 
-					S1416:
+					S1447:
+					{
+						var repeatIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
+						repeat = repeatIndex;
+					}
+
+					S1448:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -20205,7 +20591,7 @@ namespace AspectGenerator.FilterV2
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1423, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1455, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -20217,21 +20603,21 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '\t' || c == ' ') { p++; goto S1416; }
-						if (c == '#') goto S1421;
-						if (c == '\n' || c == '\r') goto S1418;
+						if (c == '\t' || c == ' ') { p++; goto S1448; }
+						if (c == '#') goto S1453;
+						if (c == '\n' || c == '\r') goto S1450;
 						expected = ExpectedSet_DotGram(6);
 						{ state = 2; goto Leave; }
 					}
 
-					S1418:
+					S1450:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) goto S1420;
+							if (!(c == '\r')) goto S1452;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1420, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1452, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -20252,10 +20638,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 2;
-						goto S1416;
+						goto S1448;
 					}
 
-					S1420:
+					S1452:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -20269,10 +20655,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1416;
+						goto S1448;
 					}
 
-					S1421:
+					S1453:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -20288,11 +20674,11 @@ namespace AspectGenerator.FilterV2
 						var stop = stopFound < 0 ? -1 : p + stopFound;
 						p = stop < 0 ? text.Length : stop;
 						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 1416, runStart, call, atomic, repeat, lookahead, p));
-						goto S1416;
+							entries.Add(new ParserEntry(ParserEntry.Run, 1448, runStart, call, atomic, repeat, lookahead, p));
+						goto S1448;
 					}
 
-					S1423:
+					S1455:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -20301,10 +20687,10 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 1404; goto Leave; }
+						{ state = 1436; goto Leave; }
 					}
 
-					S1424:
+					S1456:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -20318,10 +20704,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						{ state = 1402; goto Leave; }
+						{ state = 1434; goto Leave; }
 					}
 
-					S1425:
+					S1457:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -20331,24 +20717,24 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S1426:
+					S1458:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(19) : RecognizeUnrecorded_DotGram;
-							{ state = 1400; goto Leave; }
+							{ state = 1432; goto Leave; }
 						}
 						c = text[p];
 						if (!(!(c == '\n' || c == '\r')))
 						{
 							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(19) : RecognizeUnrecorded_DotGram;
-							{ state = 1400; goto Leave; }
+							{ state = 1432; goto Leave; }
 						}
 						p++;
-						goto S1426;
+						goto S1458;
 					}
 
-					S1427:
+					S1459:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -20357,10 +20743,10 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 1388; goto Leave; }
+						{ state = 1420; goto Leave; }
 					}
 
-					S1428:
+					S1460:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -20372,11 +20758,11 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1429:
+					S1461:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 95 && entries[capturedCall].Value == p);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 96 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 20, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
@@ -20387,18 +20773,40 @@ namespace AspectGenerator.FilterV2
 					{
 						seaming++;
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1432, p, call, atomic, repeat, lookahead, 0, -2));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1464, p, call, atomic, repeat, lookahead, 0, -2));
 						call = callIndex;
 						{ state = 33; goto Leave; }
 					}
 
-					S1432:
+					S1464:
 					{
 						p = Scan_DotGram_trivia(text, p);
 						{ state = 64; goto Leave; }
 					}
 
-					S1433:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart51_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1465: goto S1465;
+						case 1467: goto S1467;
+						case 1479: goto S1479;
+						case 1481: goto S1481;
+						case 1487: goto S1487;
+						case 1491: goto S1491;
+						case 1496: goto S1496;
+						case 1498: goto S1498;
+						case 1500: goto S1500;
+						case 1505: goto S1505;
+						case 1507: goto S1507;
+					}
+					goto Leave;
+
+					S1465:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -20411,36 +20819,14 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart50_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1435: goto S1435;
-						case 1447: goto S1447;
-						case 1449: goto S1449;
-						case 1455: goto S1455;
-						case 1459: goto S1459;
-						case 1464: goto S1464;
-						case 1466: goto S1466;
-						case 1468: goto S1468;
-						case 1473: goto S1473;
-						case 1475: goto S1475;
-						case 1477: goto S1477;
-					}
-					goto Leave;
-
-					S1435:
+					S1467:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'n')) { state = 1911; goto Leave; }
+							if (!(c == 'n')) { state = 1972; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1449, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1481, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -20549,12 +20935,12 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1447, p, call, atomic, repeat, lookahead, 0, 13));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1479, p, call, atomic, repeat, lookahead, 0, 13));
 						call = callIndex;
 						{ state = 24; goto Leave; }
 					}
 
-					S1447:
+					S1479:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -20567,14 +20953,14 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1449:
+					S1481:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'n')) { state = 1911; goto Leave; }
+							if (!(c == 'n')) { state = 1972; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1911, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1972, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -20632,23 +21018,23 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1909, p, call, atomic, repeat, lookahead, 0, 15));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1970, p, call, atomic, repeat, lookahead, 0, 15));
 						call = callIndex;
 					}
 
-					S1455:
+					S1487:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(RecognizeIn_DotGram(RecognizeSet2_DotGram, c))) { state = 1725; goto Leave; }
+							if (!(RecognizeIn_DotGram(RecognizeSet2_DotGram, c))) { state = 1786; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1721, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1782, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1719, p, call, atomic, repeat, lookahead, 0, 16));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1780, p, call, atomic, repeat, lookahead, 0, 16));
 						call = callIndex;
 					}
 
@@ -20656,19 +21042,19 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'n')) goto S1466;
+							if (!(c == 'n')) goto S1498;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1466, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1498, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1459, p, call, atomic, repeat, lookahead, 0, 17));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1491, p, call, atomic, repeat, lookahead, 0, 17));
 						call = callIndex;
 						{ state = 92; goto Leave; }
 					}
 
-					S1459:
+					S1491:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -20695,16 +21081,16 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1464, p, call, atomic, repeat, lookahead, 0, 29));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1496, p, call, atomic, repeat, lookahead, 0, 30));
 						call = callIndex;
 						{ state = 102; goto Leave; }
 					}
 
-					S1464:
+					S1496:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 29 && entries[capturedCall].Value == p);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 30 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 26, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
@@ -20713,24 +21099,24 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1466:
+					S1498:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c <= 255 && RecognizeClass10_DotGram[c] != 0)) goto S1475;
+							if (!(c <= 255 && RecognizeClass9_DotGram[c] != 0)) goto S1507;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1475, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1507, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1468, p, call, atomic, repeat, lookahead, 0, 18));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1500, p, call, atomic, repeat, lookahead, 0, 18));
 						call = callIndex;
 						{ state = 613; goto Leave; }
 					}
 
-					S1468:
+					S1500:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -20757,16 +21143,16 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1473, p, call, atomic, repeat, lookahead, 0, 30));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1505, p, call, atomic, repeat, lookahead, 0, 31));
 						call = callIndex;
 						{ state = 628; goto Leave; }
 					}
 
-					S1473:
+					S1505:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 30 && entries[capturedCall].Value == p);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 31 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 28, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
@@ -20775,24 +21161,51 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1475:
+					S1507:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c <= 255 && RecognizeClass9_DotGram[c] != 0)) { state = 1484; goto Leave; }
+							if (!(c == 'm')) { state = 1516; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1484, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1516, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1477, p, call, atomic, repeat, lookahead, 0, 19));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1509, p, call, atomic, repeat, lookahead, 0, 19));
 						call = callIndex;
 						{ state = 643; goto Leave; }
 					}
 
-					S1477:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart52_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1509: goto S1509;
+						case 1514: goto S1514;
+						case 1516: goto S1516;
+						case 1518: goto S1518;
+						case 1523: goto S1523;
+						case 1525: goto S1525;
+						case 1527: goto S1527;
+						case 1532: goto S1532;
+						case 1534: goto S1534;
+						case 1536: goto S1536;
+						case 1541: goto S1541;
+						case 1543: goto S1543;
+						case 1545: goto S1545;
+						case 1550: goto S1550;
+						case 1552: goto S1552;
+						case 1554: goto S1554;
+					}
+					goto Leave;
+
+					S1509:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -20819,43 +21232,16 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1482, p, call, atomic, repeat, lookahead, 0, 29));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1514, p, call, atomic, repeat, lookahead, 0, 30));
 						call = callIndex;
 						{ state = 102; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart51_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1482: goto S1482;
-						case 1484: goto S1484;
-						case 1486: goto S1486;
-						case 1491: goto S1491;
-						case 1493: goto S1493;
-						case 1495: goto S1495;
-						case 1500: goto S1500;
-						case 1502: goto S1502;
-						case 1504: goto S1504;
-						case 1509: goto S1509;
-						case 1511: goto S1511;
-						case 1513: goto S1513;
-						case 1518: goto S1518;
-						case 1520: goto S1520;
-						case 1522: goto S1522;
-						case 1528: goto S1528;
-					}
-					goto Leave;
-
-					S1482:
+					S1514:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 29 && entries[capturedCall].Value == p);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 30 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 30, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
@@ -20864,24 +21250,24 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1484:
+					S1516:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'r')) goto S1493;
+							if (!(c == 'r')) goto S1525;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1493, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1525, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1486, p, call, atomic, repeat, lookahead, 0, 20));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1518, p, call, atomic, repeat, lookahead, 0, 20));
 						call = callIndex;
-						{ state = 662; goto Leave; }
+						{ state = 657; goto Leave; }
 					}
 
-					S1486:
+					S1518:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -20908,16 +21294,16 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1491, p, call, atomic, repeat, lookahead, 0, 31));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1523, p, call, atomic, repeat, lookahead, 0, 32));
 						call = callIndex;
-						{ state = 672; goto Leave; }
+						{ state = 667; goto Leave; }
 					}
 
-					S1491:
+					S1523:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 31 && entries[capturedCall].Value == p);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 32 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 32, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
@@ -20926,24 +21312,24 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1493:
+					S1525:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'p')) goto S1511;
+							if (!(c == 'p')) goto S1543;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1502, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1534, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1495, p, call, atomic, repeat, lookahead, 0, 21));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1527, p, call, atomic, repeat, lookahead, 0, 21));
 						call = callIndex;
-						{ state = 706; goto Leave; }
+						{ state = 701; goto Leave; }
 					}
 
-					S1495:
+					S1527:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -20970,16 +21356,16 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1500, p, call, atomic, repeat, lookahead, 0, 32));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1532, p, call, atomic, repeat, lookahead, 0, 33));
 						call = callIndex;
-						{ state = 716; goto Leave; }
+						{ state = 711; goto Leave; }
 					}
 
-					S1500:
+					S1532:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 32 && entries[capturedCall].Value == p);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 33 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 34, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
@@ -20988,24 +21374,24 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1502:
+					S1534:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'p')) goto S1511;
+							if (!(c == 'p')) goto S1543;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1511, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1543, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1504, p, call, atomic, repeat, lookahead, 0, 22));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1536, p, call, atomic, repeat, lookahead, 0, 22));
 						call = callIndex;
-						{ state = 807; goto Leave; }
+						{ state = 802; goto Leave; }
 					}
 
-					S1504:
+					S1536:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -21032,16 +21418,16 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1509, p, call, atomic, repeat, lookahead, 0, 33));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1541, p, call, atomic, repeat, lookahead, 0, 34));
 						call = callIndex;
-						{ state = 817; goto Leave; }
+						{ state = 812; goto Leave; }
 					}
 
-					S1509:
+					S1541:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 33 && entries[capturedCall].Value == p);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 34 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 36, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
@@ -21050,24 +21436,24 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1511:
+					S1543:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c <= 255 && RecognizeClass8_DotGram[c] != 0)) { state = 1546; goto Leave; }
+							if (!(c <= 255 && RecognizeClass8_DotGram[c] != 0)) { state = 1578; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1520, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1552, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1513, p, call, atomic, repeat, lookahead, 0, 23));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1545, p, call, atomic, repeat, lookahead, 0, 23));
 						call = callIndex;
-						{ state = 828; goto Leave; }
+						{ state = 823; goto Leave; }
 					}
 
-					S1513:
+					S1545:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -21094,16 +21480,16 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1518, p, call, atomic, repeat, lookahead, 0, 34));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1550, p, call, atomic, repeat, lookahead, 0, 35));
 						call = callIndex;
 						{ state = 104; goto Leave; }
 					}
 
-					S1518:
+					S1550:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 34 && entries[capturedCall].Value == p);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 35 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 38, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
@@ -21112,24 +21498,24 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1520:
+					S1552:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c <= 255 && RecognizeClass8_DotGram[c] != 0)) { state = 1546; goto Leave; }
+							if (!(c <= 255 && RecognizeClass8_DotGram[c] != 0)) { state = 1578; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1546, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1578, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1522, p, call, atomic, repeat, lookahead, 0, 23));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1554, p, call, atomic, repeat, lookahead, 0, 23));
 						call = callIndex;
-						{ state = 828; goto Leave; }
+						{ state = 823; goto Leave; }
 					}
 
-					S1522:
+					S1554:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -21158,17 +21544,36 @@ namespace AspectGenerator.FilterV2
 						var atomicIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
 						atomic = atomicIndex;
+						{ state = 1559; goto Leave; }
 					}
 
+					Leave:
+					return state;
+				}
+
+				int RecognizePart53_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1559: goto S1559;
+						case 1563: goto S1563;
+						case 1573: goto S1573;
+						case 1577: goto S1577;
+						case 1578: goto S1578;
+						case 1580: goto S1580;
+					}
+					goto Leave;
+
+					S1559:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1530;
+							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1562;
 						}
 					}
 
-					S1528:
+					S1560:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -21184,39 +21589,20 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1530:
+					S1562:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
-						{ state = 1531; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart52_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1531: goto S1531;
-						case 1541: goto S1541;
-						case 1545: goto S1545;
-						case 1546: goto S1546;
-						case 1548: goto S1548;
-						case 1556: goto S1556;
-						case 1559: goto S1559;
-					}
-					goto Leave;
-
-					S1531:
+					S1563:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1545, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1577, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -21228,14 +21614,14 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '"') goto S1535;
-						if (c == '(') goto S1534;
-						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1533;
+						if (c == '"') goto S1567;
+						if (c == '(') goto S1566;
+						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1565;
 						expected = ExpectedSet_DotGram(31);
 						{ state = 2; goto Leave; }
 					}
 
-					S1533:
+					S1565:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -21249,18 +21635,18 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1531;
+						goto S1563;
 					}
 
-					S1534:
+					S1566:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1531, p, call, atomic, repeat, lookahead, 0, -1));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1563, p, call, atomic, repeat, lookahead, 0, -1));
 						call = callIndex;
-						{ state = 874; goto Leave; }
+						{ state = 869; goto Leave; }
 					}
 
-					S1535:
+					S1567:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '"')
 						{
@@ -21270,7 +21656,7 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S1536:
+					S1568:
 					{
 						turn0 = p;
 					}
@@ -21279,15 +21665,15 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(11);
-							goto S1538;
+							goto S1570;
 						}
 						c = text[p];
-						if (c == '\\') goto S1543;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1542;
+						if (c == '\\') goto S1575;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1574;
 						expected = ExpectedSet_DotGram(11);
 					}
 
-					S1538:
+					S1570:
 					{
 						if (p > turn0 && lookahead < 0)
 						{
@@ -21309,9 +21695,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '"')) goto S1541;
+							if (!(c == '"')) goto S1573;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1541, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1573, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -21321,10 +21707,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
-						goto S1531;
+						goto S1563;
 					}
 
-					S1541:
+					S1573:
 					{
 						var scanned = Scan_DotGram_eof(text, p);
 						if (scanned < 0)
@@ -21334,32 +21720,32 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p = scanned;
-						goto S1531;
+						goto S1563;
 					}
 
-					S1542:
+					S1574:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1538;
+							goto S1570;
 						}
 						c = text[p];
 						if (!(!(c == '"' || c == '\\')))
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1538;
+							goto S1570;
 						}
 						p++;
-						goto S1536;
+						goto S1568;
 					}
 
-					S1543:
+					S1575:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '\\')
 						{
 							expected = ExpectedSet_DotGram(9);
-							goto S1538;
+							goto S1570;
 						}
 						p += 1;
 					}
@@ -21370,13 +21756,13 @@ namespace AspectGenerator.FilterV2
 						{
 							p = -1 - scanned;
 							expected = ExpectedSet_DotGram(8);
-							goto S1538;
+							goto S1570;
 						}
 						p = scanned;
-						goto S1536;
+						goto S1568;
 					}
 
-					S1545:
+					S1577:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -21385,27 +21771,27 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 1528; goto Leave; }
+						goto S1560;
 					}
 
-					S1546:
+					S1578:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'p')) { state = 1574; goto Leave; }
+							if (!(c == 'p')) { state = 1606; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1574, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1606, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1548, p, call, atomic, repeat, lookahead, 0, 21));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1580, p, call, atomic, repeat, lookahead, 0, 21));
 						call = callIndex;
-						{ state = 706; goto Leave; }
+						{ state = 701; goto Leave; }
 					}
 
-					S1548:
+					S1580:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -21452,17 +21838,38 @@ namespace AspectGenerator.FilterV2
 						var atomicIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
 						atomic = atomicIndex;
+						{ state = 1587; goto Leave; }
 					}
 
+					Leave:
+					return state;
+				}
+
+				int RecognizePart54_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1587: goto S1587;
+						case 1591: goto S1591;
+						case 1601: goto S1601;
+						case 1605: goto S1605;
+						case 1606: goto S1606;
+						case 1608: goto S1608;
+						case 1615: goto S1615;
+						case 1619: goto S1619;
+					}
+					goto Leave;
+
+					S1587:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1558;
+							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1590;
 						}
 					}
 
-					S1556:
+					S1588:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -21478,20 +21885,20 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1558:
+					S1590:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1559:
+					S1591:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1573, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1605, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -21503,14 +21910,14 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '"') { state = 1563; goto Leave; }
-						if (c == '(') goto S1562;
-						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1561;
+						if (c == '"') goto S1595;
+						if (c == '(') goto S1594;
+						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1593;
 						expected = ExpectedSet_DotGram(31);
 						{ state = 2; goto Leave; }
 					}
 
-					S1561:
+					S1593:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -21524,36 +21931,18 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1559;
+						goto S1591;
 					}
 
-					S1562:
+					S1594:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1559, p, call, atomic, repeat, lookahead, 0, -1));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1591, p, call, atomic, repeat, lookahead, 0, -1));
 						call = callIndex;
-						{ state = 874; goto Leave; }
+						{ state = 869; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart53_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1563: goto S1563;
-						case 1569: goto S1569;
-						case 1573: goto S1573;
-						case 1574: goto S1574;
-						case 1576: goto S1576;
-						case 1583: goto S1583;
-						case 1587: goto S1587;
-					}
-					goto Leave;
-
-					S1563:
+					S1595:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '"')
 						{
@@ -21563,7 +21952,7 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S1564:
+					S1596:
 					{
 						turn0 = p;
 					}
@@ -21572,15 +21961,15 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(11);
-							goto S1566;
+							goto S1598;
 						}
 						c = text[p];
-						if (c == '\\') goto S1571;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1570;
+						if (c == '\\') goto S1603;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1602;
 						expected = ExpectedSet_DotGram(11);
 					}
 
-					S1566:
+					S1598:
 					{
 						if (p > turn0 && lookahead < 0)
 						{
@@ -21602,9 +21991,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '"')) goto S1569;
+							if (!(c == '"')) goto S1601;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1569, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1601, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -21614,10 +22003,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
-						{ state = 1559; goto Leave; }
+						goto S1591;
 					}
 
-					S1569:
+					S1601:
 					{
 						var scanned = Scan_DotGram_eof(text, p);
 						if (scanned < 0)
@@ -21627,32 +22016,32 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p = scanned;
-						{ state = 1559; goto Leave; }
+						goto S1591;
 					}
 
-					S1570:
+					S1602:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1566;
+							goto S1598;
 						}
 						c = text[p];
 						if (!(!(c == '"' || c == '\\')))
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1566;
+							goto S1598;
 						}
 						p++;
-						goto S1564;
+						goto S1596;
 					}
 
-					S1571:
+					S1603:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '\\')
 						{
 							expected = ExpectedSet_DotGram(9);
-							goto S1566;
+							goto S1598;
 						}
 						p += 1;
 					}
@@ -21663,13 +22052,13 @@ namespace AspectGenerator.FilterV2
 						{
 							p = -1 - scanned;
 							expected = ExpectedSet_DotGram(8);
-							goto S1566;
+							goto S1598;
 						}
 						p = scanned;
-						goto S1564;
+						goto S1596;
 					}
 
-					S1573:
+					S1605:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -21678,27 +22067,27 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 1556; goto Leave; }
+						goto S1588;
 					}
 
-					S1574:
+					S1606:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c <= 255 && RecognizeClass7_DotGram[c] != 0)) { state = 1602; goto Leave; }
+							if (!(c <= 255 && RecognizeClass7_DotGram[c] != 0)) { state = 1634; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1602, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1634, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1576, p, call, atomic, repeat, lookahead, 0, 24));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1608, p, call, atomic, repeat, lookahead, 0, 24));
 						call = callIndex;
-						{ state = 939; goto Leave; }
+						{ state = 934; goto Leave; }
 					}
 
-					S1576:
+					S1608:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -21737,11 +22126,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1586;
+							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1618;
 						}
 					}
 
-					S1583:
+					S1615:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -21761,20 +22150,20 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1586:
+					S1618:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1587:
+					S1619:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1601, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1633, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -21786,14 +22175,14 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '"') { state = 1591; goto Leave; }
-						if (c == '(') goto S1590;
-						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1589;
+						if (c == '"') { state = 1623; goto Leave; }
+						if (c == '(') goto S1622;
+						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1621;
 						expected = ExpectedSet_DotGram(34);
 						{ state = 2; goto Leave; }
 					}
 
-					S1589:
+					S1621:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -21807,36 +22196,36 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1587;
+						goto S1619;
 					}
 
-					S1590:
+					S1622:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1587, p, call, atomic, repeat, lookahead, 0, -1));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1619, p, call, atomic, repeat, lookahead, 0, -1));
 						call = callIndex;
-						{ state = 874; goto Leave; }
+						{ state = 869; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart54_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart55_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1591: goto S1591;
-						case 1597: goto S1597;
-						case 1601: goto S1601;
-						case 1602: goto S1602;
-						case 1604: goto S1604;
-						case 1611: goto S1611;
-						case 1615: goto S1615;
+						case 1623: goto S1623;
+						case 1629: goto S1629;
+						case 1633: goto S1633;
+						case 1634: goto S1634;
+						case 1636: goto S1636;
+						case 1643: goto S1643;
+						case 1647: goto S1647;
 					}
 					goto Leave;
 
-					S1591:
+					S1623:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '"')
 						{
@@ -21846,7 +22235,7 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S1592:
+					S1624:
 					{
 						turn0 = p;
 					}
@@ -21855,15 +22244,15 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(11);
-							goto S1594;
+							goto S1626;
 						}
 						c = text[p];
-						if (c == '\\') goto S1599;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1598;
+						if (c == '\\') goto S1631;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1630;
 						expected = ExpectedSet_DotGram(11);
 					}
 
-					S1594:
+					S1626:
 					{
 						if (p > turn0 && lookahead < 0)
 						{
@@ -21885,9 +22274,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '"')) goto S1597;
+							if (!(c == '"')) goto S1629;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1597, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1629, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -21897,10 +22286,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
-						{ state = 1587; goto Leave; }
+						{ state = 1619; goto Leave; }
 					}
 
-					S1597:
+					S1629:
 					{
 						var scanned = Scan_DotGram_eof(text, p);
 						if (scanned < 0)
@@ -21910,32 +22299,32 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p = scanned;
-						{ state = 1587; goto Leave; }
+						{ state = 1619; goto Leave; }
 					}
 
-					S1598:
+					S1630:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1594;
+							goto S1626;
 						}
 						c = text[p];
 						if (!(!(c == '"' || c == '\\')))
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1594;
+							goto S1626;
 						}
 						p++;
-						goto S1592;
+						goto S1624;
 					}
 
-					S1599:
+					S1631:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '\\')
 						{
 							expected = ExpectedSet_DotGram(9);
-							goto S1594;
+							goto S1626;
 						}
 						p += 1;
 					}
@@ -21946,13 +22335,13 @@ namespace AspectGenerator.FilterV2
 						{
 							p = -1 - scanned;
 							expected = ExpectedSet_DotGram(8);
-							goto S1594;
+							goto S1626;
 						}
 						p = scanned;
-						goto S1592;
+						goto S1624;
 					}
 
-					S1601:
+					S1633:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -21961,27 +22350,27 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 1583; goto Leave; }
+						{ state = 1615; goto Leave; }
 					}
 
-					S1602:
+					S1634:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'a' || c == 'w')) { state = 1630; goto Leave; }
+							if (!(c == 'a' || c == 'w')) { state = 1662; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1630, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1662, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1604, p, call, atomic, repeat, lookahead, 0, 25));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1636, p, call, atomic, repeat, lookahead, 0, 25));
 						call = callIndex;
-						{ state = 989; goto Leave; }
+						{ state = 984; goto Leave; }
 					}
 
-					S1604:
+					S1636:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -22020,11 +22409,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1614;
+							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1646;
 						}
 					}
 
-					S1611:
+					S1643:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -22044,20 +22433,20 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1614:
+					S1646:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1615:
+					S1647:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1629, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1661, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -22069,14 +22458,14 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '"') goto S1619;
-						if (c == '(') goto S1618;
-						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1617;
+						if (c == '"') { state = 1651; goto Leave; }
+						if (c == '(') goto S1650;
+						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1649;
 						expected = ExpectedSet_DotGram(34);
 						{ state = 2; goto Leave; }
 					}
 
-					S1617:
+					S1649:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -22090,18 +22479,36 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1615;
+						goto S1647;
 					}
 
-					S1618:
+					S1650:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1615, p, call, atomic, repeat, lookahead, 0, -1));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1647, p, call, atomic, repeat, lookahead, 0, -1));
 						call = callIndex;
-						{ state = 874; goto Leave; }
+						{ state = 869; goto Leave; }
 					}
 
-					S1619:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart56_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1651: goto S1651;
+						case 1657: goto S1657;
+						case 1661: goto S1661;
+						case 1662: goto S1662;
+						case 1664: goto S1664;
+						case 1671: goto S1671;
+						case 1675: goto S1675;
+					}
+					goto Leave;
+
+					S1651:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '"')
 						{
@@ -22109,29 +22516,9 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
-						{ state = 1620; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart55_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1620: goto S1620;
-						case 1625: goto S1625;
-						case 1629: goto S1629;
-						case 1630: goto S1630;
-						case 1636: goto S1636;
-						case 1642: goto S1642;
-						case 1649: goto S1649;
-						case 1653: goto S1653;
-					}
-					goto Leave;
-
-					S1620:
+					S1652:
 					{
 						turn0 = p;
 					}
@@ -22140,15 +22527,15 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(11);
-							goto S1622;
+							goto S1654;
 						}
 						c = text[p];
-						if (c == '\\') goto S1627;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1626;
+						if (c == '\\') goto S1659;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1658;
 						expected = ExpectedSet_DotGram(11);
 					}
 
-					S1622:
+					S1654:
 					{
 						if (p > turn0 && lookahead < 0)
 						{
@@ -22170,9 +22557,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '"')) goto S1625;
+							if (!(c == '"')) goto S1657;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1625, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1657, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -22182,10 +22569,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
-						{ state = 1615; goto Leave; }
+						{ state = 1647; goto Leave; }
 					}
 
-					S1625:
+					S1657:
 					{
 						var scanned = Scan_DotGram_eof(text, p);
 						if (scanned < 0)
@@ -22195,32 +22582,32 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p = scanned;
-						{ state = 1615; goto Leave; }
+						{ state = 1647; goto Leave; }
 					}
 
-					S1626:
+					S1658:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1622;
+							goto S1654;
 						}
 						c = text[p];
 						if (!(!(c == '"' || c == '\\')))
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1622;
+							goto S1654;
 						}
 						p++;
-						goto S1620;
+						goto S1652;
 					}
 
-					S1627:
+					S1659:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '\\')
 						{
 							expected = ExpectedSet_DotGram(9);
-							goto S1622;
+							goto S1654;
 						}
 						p += 1;
 					}
@@ -22231,13 +22618,13 @@ namespace AspectGenerator.FilterV2
 						{
 							p = -1 - scanned;
 							expected = ExpectedSet_DotGram(8);
-							goto S1622;
+							goto S1654;
 						}
 						p = scanned;
-						goto S1620;
+						goto S1652;
 					}
 
-					S1629:
+					S1661:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -22246,27 +22633,312 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 1611; goto Leave; }
+						{ state = 1643; goto Leave; }
 					}
 
-					S1630:
+					S1662:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(RecognizeIn_DotGram(RecognizeSet3_DotGram, c))) { state = 1668; goto Leave; }
+							if (!(c == 'i' || c == 'o')) { state = 1690; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1668, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1690, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1642, p, call, atomic, repeat, lookahead, 0, 27));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1664, p, call, atomic, repeat, lookahead, 0, 26));
+						call = callIndex;
+						{ state = 1020; goto Leave; }
+					}
+
+					S1664:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 26 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 45, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						p = Scan_DotGram_trivia(text, p);
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != ':')
+						{
+							expected = ExpectedSet_DotGram(32);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					{
+						p = Scan_DotGram_trivia(text, p);
+					}
+
+					{
+						capture46 = p;
+					}
+
+					{
+						var atomicIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
+						atomic = atomicIndex;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1674;
+						}
+					}
+
+					S1671:
+					{
+						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
+						var boundary = entries[atomic];
+						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
+						entries.RemoveRange(atomic, entries.Count - atomic);
+						atomic = boundary.AtomicIndex;
+						repeat = boundary.RepeatIndex;
+						lookahead = boundary.LookaheadIndex;
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Capture, 46, capture46, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 11, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S1674:
+					{
+						var repeatIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
+						repeat = repeatIndex;
+					}
+
+					S1675:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeating = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
+						{
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1689, p, call, atomic, repeat, lookahead, 0));
+							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
+						}
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(34);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (c == '"') goto S1679;
+						if (c == '(') goto S1678;
+						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1677;
+						expected = ExpectedSet_DotGram(34);
+						{ state = 2; goto Leave; }
+					}
+
+					S1677:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(33);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (!(!(c == '\n' || c == '\r' || (c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
+						{
+							expected = ExpectedSet_DotGram(33);
+							{ state = 2; goto Leave; }
+						}
+						p++;
+						goto S1675;
+					}
+
+					S1678:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1675, p, call, atomic, repeat, lookahead, 0, -1));
+						call = callIndex;
+						{ state = 869; goto Leave; }
+					}
+
+					S1679:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+						{ state = 1680; goto Leave; }
+					}
+
+					Leave:
+					return state;
+				}
+
+				int RecognizePart57_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1680: goto S1680;
+						case 1685: goto S1685;
+						case 1689: goto S1689;
+						case 1690: goto S1690;
+						case 1696: goto S1696;
+						case 1702: goto S1702;
+						case 1709: goto S1709;
+						case 1713: goto S1713;
+					}
+					goto Leave;
+
+					S1680:
+					{
+						turn0 = p;
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(11);
+							goto S1682;
+						}
+						c = text[p];
+						if (c == '\\') goto S1687;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1686;
+						expected = ExpectedSet_DotGram(11);
+					}
+
+					S1682:
+					{
+						if (p > turn0 && lookahead < 0)
+						{
+							if (p > failure.Position)
+							{
+								failure.Position = p;
+								failure.Expected = expected;
+								failure.ExpectedMore?.Clear();
+							}
+							if (p > reach)
+								reach = p;
+							if (p > reach0)
+								reach0 = p;
+						}
+						p = turn0;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c == '"')) goto S1685;
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1685, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+						{ state = 1675; goto Leave; }
+					}
+
+					S1685:
+					{
+						var scanned = Scan_DotGram_eof(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(2);
+							{ state = 2; goto Leave; }
+						}
+						p = scanned;
+						{ state = 1675; goto Leave; }
+					}
+
+					S1686:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S1682;
+						}
+						c = text[p];
+						if (!(!(c == '"' || c == '\\')))
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S1682;
+						}
+						p++;
+						goto S1680;
+					}
+
+					S1687:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '\\')
+						{
+							expected = ExpectedSet_DotGram(9);
+							goto S1682;
+						}
+						p += 1;
+					}
+
+					{
+						var scanned = Scan_DotGram_any(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(8);
+							goto S1682;
+						}
+						p = scanned;
+						goto S1680;
+					}
+
+					S1689:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var finished = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
+						var previousRepeat = finished.RepeatIndex;
+						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
+						repeat = previousRepeat;
+						lookahead = finished.LookaheadIndex;
+						{ state = 1671; goto Leave; }
+					}
+
+					S1690:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(RecognizeIn_DotGram(RecognizeSet3_DotGram, c))) { state = 1728; goto Leave; }
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1728, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1702, p, call, atomic, repeat, lookahead, 0, 28));
 						call = callIndex;
 					}
 
 					{
-						capture58 = p;
+						capture61 = p;
 					}
 
 					{
@@ -22281,7 +22953,7 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 58, capture58, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 61, capture61, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -22291,7 +22963,7 @@ namespace AspectGenerator.FilterV2
 						for (var candidateAt = entries.Count - 1; candidateAt > call; candidateAt--)
 						{
 							var candidate = entries[candidateAt];
-							if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == call && (candidate.State == 58))
+							if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == call && (candidate.State == 61))
 							{
 								guardCaptured0At = candidateAt;
 								break;
@@ -22301,7 +22973,7 @@ namespace AspectGenerator.FilterV2
 						if (!RecognizeGuard1_DotGram(guardCaptured0)) { expected = null; { state = 2; goto Leave; } }
 					}
 
-					S1636:
+					S1696:
 					{
 						p = Scan_DotGram_trivia(text, p);
 					}
@@ -22340,518 +23012,11 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1642:
+					S1702:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 27 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 45, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						p = Scan_DotGram_trivia(text, p);
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != ':')
-						{
-							expected = ExpectedSet_DotGram(32);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					{
-						p = Scan_DotGram_trivia(text, p);
-					}
-
-					{
-						capture46 = p;
-					}
-
-					{
-						var atomicIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
-						atomic = atomicIndex;
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1652;
-						}
-					}
-
-					S1649:
-					{
-						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
-						var boundary = entries[atomic];
-						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
-						entries.RemoveRange(atomic, entries.Count - atomic);
-						atomic = boundary.AtomicIndex;
-						repeat = boundary.RepeatIndex;
-						lookahead = boundary.LookaheadIndex;
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 46, capture46, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 11, p, call, atomic, repeat, lookahead, 0));
-						{ state = 0; goto Leave; }
-					}
-
-					S1652:
-					{
-						var repeatIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
-						repeat = repeatIndex;
-					}
-
-					S1653:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var repeating = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1667, p, call, atomic, repeat, lookahead, 0));
-							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
-						}
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(34);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (c == '"') { state = 1657; goto Leave; }
-						if (c == '(') goto S1656;
-						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1655;
-						expected = ExpectedSet_DotGram(34);
-						{ state = 2; goto Leave; }
-					}
-
-					S1655:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(33);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (!(!(c == '\n' || c == '\r' || (c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
-						{
-							expected = ExpectedSet_DotGram(33);
-							{ state = 2; goto Leave; }
-						}
-						p++;
-						goto S1653;
-					}
-
-					S1656:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1653, p, call, atomic, repeat, lookahead, 0, -1));
-						call = callIndex;
-						{ state = 874; goto Leave; }
-					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart56_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1657: goto S1657;
-						case 1663: goto S1663;
-						case 1667: goto S1667;
-						case 1668: goto S1668;
-						case 1671: goto S1671;
-						case 1672: goto S1672;
-						case 1675: goto S1675;
-						case 1676: goto S1676;
-						case 1681: goto S1681;
-						case 1684: goto S1684;
-						case 1688: goto S1688;
-						case 1689: goto S1689;
-						case 1690: goto S1690;
-					}
-					goto Leave;
-
-					S1657:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '"')
-						{
-							expected = ExpectedSet_DotGram(7);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					S1658:
-					{
-						turn0 = p;
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(11);
-							goto S1660;
-						}
-						c = text[p];
-						if (c == '\\') goto S1665;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1664;
-						expected = ExpectedSet_DotGram(11);
-					}
-
-					S1660:
-					{
-						if (p > turn0 && lookahead < 0)
-						{
-							if (p > failure.Position)
-							{
-								failure.Position = p;
-								failure.Expected = expected;
-								failure.ExpectedMore?.Clear();
-							}
-							if (p > reach)
-								reach = p;
-							if (p > reach0)
-								reach0 = p;
-						}
-						p = turn0;
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c == '"')) goto S1663;
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1663, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '"')
-						{
-							expected = ExpectedSet_DotGram(7);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-						{ state = 1653; goto Leave; }
-					}
-
-					S1663:
-					{
-						var scanned = Scan_DotGram_eof(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(2);
-							{ state = 2; goto Leave; }
-						}
-						p = scanned;
-						{ state = 1653; goto Leave; }
-					}
-
-					S1664:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(10);
-							goto S1660;
-						}
-						c = text[p];
-						if (!(!(c == '"' || c == '\\')))
-						{
-							expected = ExpectedSet_DotGram(10);
-							goto S1660;
-						}
-						p++;
-						goto S1658;
-					}
-
-					S1665:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '\\')
-						{
-							expected = ExpectedSet_DotGram(9);
-							goto S1660;
-						}
-						p += 1;
-					}
-
-					{
-						var scanned = Scan_DotGram_any(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(8);
-							goto S1660;
-						}
-						p = scanned;
-						goto S1658;
-					}
-
-					S1667:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var finished = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
-						var previousRepeat = finished.RepeatIndex;
-						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
-						repeat = previousRepeat;
-						lookahead = finished.LookaheadIndex;
-						{ state = 1649; goto Leave; }
-					}
-
-					S1668:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1695, p, call, atomic, repeat, lookahead, 0, 26));
-						call = callIndex;
-					}
-
-					{
-						var lookaheadIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Lookahead, 1690, p, call, atomic, repeat, lookahead, 0));
-						lookahead = lookaheadIndex;
-						negating++;
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(72);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						switch (c)
-						{
-							case 'a': goto S1687;
-							case 'c': case 'f': goto S1676;
-							case 'e': case 'g': case 'l': case 'v': goto S1675;
-							case 'i': goto S1686;
-							case 'm': goto S1684;
-							case 'n': goto S1685;
-							case 'o': goto S1683;
-							case 'p': goto S1679;
-							case 'r': goto S1677;
-							case 's': goto S1674;
-							case 't': goto S1673;
-							case 'w': goto S1671;
-						}
-						expected = ExpectedSet_DotGram(72);
-						{ state = 2; goto Leave; }
-					}
-
-					S1671:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1672, p, call, atomic, repeat, lookahead, 0, 25));
-						call = callIndex;
-						{ state = 989; goto Leave; }
-					}
-
-					S1672:
-					{
-						global::System.Diagnostics.Debug.Assert(lookahead >= 0 && lookahead < entries.Count);
-						var looked = entries[lookahead];
-						global::System.Diagnostics.Debug.Assert(looked.Kind == ParserEntry.Lookahead);
-						entries.RemoveRange(lookahead, entries.Count - lookahead);
-						p         = looked.Position;
-						call      = looked.CallIndex;
-						atomic    = looked.AtomicIndex;
-						repeat    = looked.RepeatIndex;
-						lookahead = looked.LookaheadIndex;
-						negating--;
-						if (global::System.Object.ReferenceEquals(expected, RecognizeUnrecorded_DotGram)) expected = null;
-						{ state = 2; goto Leave; }
-					}
-
-					S1673:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1672, p, call, atomic, repeat, lookahead, 0, 18));
-						call = callIndex;
-						{ state = 613; goto Leave; }
-					}
-
-					S1674:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1676, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					S1675:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1672, p, call, atomic, repeat, lookahead, 0, 23));
-						call = callIndex;
-						{ state = 828; goto Leave; }
-					}
-
-					S1676:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1672, p, call, atomic, repeat, lookahead, 0, 24));
-						call = callIndex;
-						{ state = 939; goto Leave; }
-					}
-
-					S1677:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1676, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1672, p, call, atomic, repeat, lookahead, 0, 20));
-						call = callIndex;
-						{ state = 662; goto Leave; }
-					}
-
-					S1679:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1681, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1672, p, call, atomic, repeat, lookahead, 0, 21));
-						call = callIndex;
-						{ state = 706; goto Leave; }
-					}
-
-					S1681:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1676, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1672, p, call, atomic, repeat, lookahead, 0, 22));
-						call = callIndex;
-						{ state = 807; goto Leave; }
-					}
-
-					S1683:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1675, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					S1684:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1672, p, call, atomic, repeat, lookahead, 0, 19));
-						call = callIndex;
-						{ state = 643; goto Leave; }
-					}
-
-					S1685:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1672, p, call, atomic, repeat, lookahead, 0, 17));
-						call = callIndex;
-						{ state = 92; goto Leave; }
-					}
-
-					S1686:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1684, p, call, atomic, repeat, lookahead, 0));
-						goto S1673;
-					}
-
-					S1687:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1688, p, call, atomic, repeat, lookahead, 0));
-						goto S1673;
-					}
-
-					S1688:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1689, p, call, atomic, repeat, lookahead, 0));
-						goto S1675;
-					}
-
-					S1689:
-					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1671, p, call, atomic, repeat, lookahead, 0));
-						goto S1676;
-					}
-
-					S1690:
-					{
-						p = Scan_DotGram_trivia(text, p);
-					}
-
-					{
-						capture57 = p;
-					}
-
-					{
-						var scanned = Scan_DotGram_Lex_Identifier(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(71);
-							{ state = 2; goto Leave; }
-						}
-						p = scanned;
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 57, capture57, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						global::System.Diagnostics.Debug.Assert(call >= 0 && call < entries.Count);
-						var ruleStart = entries[call].Position;
-						var guardCaptured0At = -1;
-						for (var candidateAt = entries.Count - 1; candidateAt > call; candidateAt--)
-						{
-							var candidate = entries[candidateAt];
-							if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == call && (candidate.State == 57))
-							{
-								guardCaptured0At = candidateAt;
-								break;
-							}
-						}
-						var guardCaptured0 = guardCaptured0At < 0 ? string.Empty : text.Slice(entries[guardCaptured0At].Position, entries[guardCaptured0At].Value - entries[guardCaptured0At].Position).ToString();
-						if (!RecognizeGuard0_DotGram(guardCaptured0)) { expected = null; { state = 2; goto Leave; } }
-						{ state = 1636; goto Leave; }
-					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart57_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1695: goto S1695;
-						case 1704: goto S1704;
-						case 1714: goto S1714;
-						case 1718: goto S1718;
-						case 1719: goto S1719;
-						case 1721: goto S1721;
-						case 1723: goto S1723;
-						case 1725: goto S1725;
-					}
-					goto Leave;
-
-					S1695:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 26 && entries[capturedCall].Value == p);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 28 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 47, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
@@ -22873,6 +23038,10 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
+						capture48 = p;
+					}
+
+					{
 						var atomicIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
 						atomic = atomicIndex;
@@ -22882,11 +23051,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1703;
+							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1712;
 						}
 					}
 
-					S1701:
+					S1709:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -22898,24 +23067,28 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
+						entries.Add(new ParserEntry(ParserEntry.Capture, 48, capture48, call, atomic, repeat, lookahead, p));
+					}
+
+					{
 						entries.Add(new ParserEntry(ParserEntry.Construct, 12, p, call, atomic, repeat, lookahead, 0));
 						{ state = 0; goto Leave; }
 					}
 
-					S1703:
+					S1712:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1704:
+					S1713:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1718, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1727, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -22923,43 +23096,66 @@ namespace AspectGenerator.FilterV2
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
-							expected = ExpectedSet_DotGram(31);
+							expected = ExpectedSet_DotGram(34);
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '"') goto S1708;
-						if (c == '(') goto S1707;
-						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1706;
-						expected = ExpectedSet_DotGram(31);
+						if (c == '"') { state = 1717; goto Leave; }
+						if (c == '(') goto S1716;
+						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1715;
+						expected = ExpectedSet_DotGram(34);
 						{ state = 2; goto Leave; }
 					}
 
-					S1706:
+					S1715:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
-							expected = ExpectedSet_DotGram(30);
+							expected = ExpectedSet_DotGram(33);
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (!(!((c >= '\t' && c <= '\n') || c == '\r' || c == ' ' || (c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
+						if (!(!(c == '\n' || c == '\r' || (c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
 						{
-							expected = ExpectedSet_DotGram(30);
+							expected = ExpectedSet_DotGram(33);
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1704;
+						goto S1713;
 					}
 
-					S1707:
+					S1716:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1704, p, call, atomic, repeat, lookahead, 0, -1));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1713, p, call, atomic, repeat, lookahead, 0, -1));
 						call = callIndex;
-						{ state = 874; goto Leave; }
+						{ state = 869; goto Leave; }
 					}
 
-					S1708:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart58_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1717: goto S1717;
+						case 1723: goto S1723;
+						case 1727: goto S1727;
+						case 1728: goto S1728;
+						case 1731: goto S1731;
+						case 1732: goto S1732;
+						case 1736: goto S1736;
+						case 1741: goto S1741;
+						case 1744: goto S1744;
+						case 1749: goto S1749;
+						case 1750: goto S1750;
+						case 1751: goto S1751;
+					}
+					goto Leave;
+
+					S1717:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '"')
 						{
@@ -22969,7 +23165,7 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S1709:
+					S1718:
 					{
 						turn0 = p;
 					}
@@ -22978,15 +23174,15 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(11);
-							goto S1711;
+							goto S1720;
 						}
 						c = text[p];
-						if (c == '\\') goto S1716;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1715;
+						if (c == '\\') goto S1725;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1724;
 						expected = ExpectedSet_DotGram(11);
 					}
 
-					S1711:
+					S1720:
 					{
 						if (p > turn0 && lookahead < 0)
 						{
@@ -23008,9 +23204,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '"')) goto S1714;
+							if (!(c == '"')) goto S1723;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1714, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1723, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -23020,10 +23216,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
-						goto S1704;
+						{ state = 1713; goto Leave; }
 					}
 
-					S1714:
+					S1723:
 					{
 						var scanned = Scan_DotGram_eof(text, p);
 						if (scanned < 0)
@@ -23033,32 +23229,32 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p = scanned;
-						goto S1704;
+						{ state = 1713; goto Leave; }
 					}
 
-					S1715:
+					S1724:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1711;
+							goto S1720;
 						}
 						c = text[p];
 						if (!(!(c == '"' || c == '\\')))
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1711;
+							goto S1720;
 						}
 						p++;
-						goto S1709;
+						goto S1718;
 					}
 
-					S1716:
+					S1725:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '\\')
 						{
 							expected = ExpectedSet_DotGram(9);
-							goto S1711;
+							goto S1720;
 						}
 						p += 1;
 					}
@@ -23069,13 +23265,13 @@ namespace AspectGenerator.FilterV2
 						{
 							p = -1 - scanned;
 							expected = ExpectedSet_DotGram(8);
-							goto S1711;
+							goto S1720;
 						}
 						p = scanned;
-						goto S1709;
+						goto S1718;
 					}
 
-					S1718:
+					S1727:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -23084,10 +23280,495 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						goto S1701;
+						{ state = 1709; goto Leave; }
 					}
 
-					S1719:
+					S1728:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1756, p, call, atomic, repeat, lookahead, 0, 27));
+						call = callIndex;
+					}
+
+					{
+						var lookaheadIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Lookahead, 1751, p, call, atomic, repeat, lookahead, 0));
+						lookahead = lookaheadIndex;
+						negating++;
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(72);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						switch (c)
+						{
+							case 'a': goto S1748;
+							case 'c': case 'f': goto S1736;
+							case 'e': case 'g': case 'l': case 'v': goto S1735;
+							case 'i': goto S1747;
+							case 'm': goto S1746;
+							case 'n': goto S1745;
+							case 'o': goto S1743;
+							case 'p': goto S1739;
+							case 'r': goto S1737;
+							case 's': goto S1734;
+							case 't': goto S1733;
+							case 'w': goto S1731;
+						}
+						expected = ExpectedSet_DotGram(72);
+						{ state = 2; goto Leave; }
+					}
+
+					S1731:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1732, p, call, atomic, repeat, lookahead, 0, 25));
+						call = callIndex;
+						{ state = 984; goto Leave; }
+					}
+
+					S1732:
+					{
+						global::System.Diagnostics.Debug.Assert(lookahead >= 0 && lookahead < entries.Count);
+						var looked = entries[lookahead];
+						global::System.Diagnostics.Debug.Assert(looked.Kind == ParserEntry.Lookahead);
+						entries.RemoveRange(lookahead, entries.Count - lookahead);
+						p         = looked.Position;
+						call      = looked.CallIndex;
+						atomic    = looked.AtomicIndex;
+						repeat    = looked.RepeatIndex;
+						lookahead = looked.LookaheadIndex;
+						negating--;
+						if (global::System.Object.ReferenceEquals(expected, RecognizeUnrecorded_DotGram)) expected = null;
+						{ state = 2; goto Leave; }
+					}
+
+					S1733:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1732, p, call, atomic, repeat, lookahead, 0, 18));
+						call = callIndex;
+						{ state = 613; goto Leave; }
+					}
+
+					S1734:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1736, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					S1735:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1732, p, call, atomic, repeat, lookahead, 0, 23));
+						call = callIndex;
+						{ state = 823; goto Leave; }
+					}
+
+					S1736:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1732, p, call, atomic, repeat, lookahead, 0, 24));
+						call = callIndex;
+						{ state = 934; goto Leave; }
+					}
+
+					S1737:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1736, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1732, p, call, atomic, repeat, lookahead, 0, 20));
+						call = callIndex;
+						{ state = 657; goto Leave; }
+					}
+
+					S1739:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1741, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1732, p, call, atomic, repeat, lookahead, 0, 21));
+						call = callIndex;
+						{ state = 701; goto Leave; }
+					}
+
+					S1741:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1736, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1732, p, call, atomic, repeat, lookahead, 0, 22));
+						call = callIndex;
+						{ state = 802; goto Leave; }
+					}
+
+					S1743:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1744, p, call, atomic, repeat, lookahead, 0));
+						goto S1735;
+					}
+
+					S1744:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1732, p, call, atomic, repeat, lookahead, 0, 26));
+						call = callIndex;
+						{ state = 1020; goto Leave; }
+					}
+
+					S1745:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1732, p, call, atomic, repeat, lookahead, 0, 17));
+						call = callIndex;
+						{ state = 92; goto Leave; }
+					}
+
+					S1746:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1732, p, call, atomic, repeat, lookahead, 0, 19));
+						call = callIndex;
+						{ state = 643; goto Leave; }
+					}
+
+					S1747:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1744, p, call, atomic, repeat, lookahead, 0));
+						goto S1733;
+					}
+
+					S1748:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1749, p, call, atomic, repeat, lookahead, 0));
+						goto S1733;
+					}
+
+					S1749:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1750, p, call, atomic, repeat, lookahead, 0));
+						goto S1735;
+					}
+
+					S1750:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1731, p, call, atomic, repeat, lookahead, 0));
+						goto S1736;
+					}
+
+					S1751:
+					{
+						p = Scan_DotGram_trivia(text, p);
+					}
+
+					{
+						capture60 = p;
+					}
+
+					{
+						var scanned = Scan_DotGram_Lex_Identifier(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(71);
+							{ state = 2; goto Leave; }
+						}
+						p = scanned;
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Capture, 60, capture60, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						global::System.Diagnostics.Debug.Assert(call >= 0 && call < entries.Count);
+						var ruleStart = entries[call].Position;
+						var guardCaptured0At = -1;
+						for (var candidateAt = entries.Count - 1; candidateAt > call; candidateAt--)
+						{
+							var candidate = entries[candidateAt];
+							if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == call && (candidate.State == 60))
+							{
+								guardCaptured0At = candidateAt;
+								break;
+							}
+						}
+						var guardCaptured0 = guardCaptured0At < 0 ? string.Empty : text.Slice(entries[guardCaptured0At].Position, entries[guardCaptured0At].Value - entries[guardCaptured0At].Position).ToString();
+						if (!RecognizeGuard0_DotGram(guardCaptured0)) { expected = null; { state = 2; goto Leave; } }
+						{ state = 1696; goto Leave; }
+					}
+
+					Leave:
+					return state;
+				}
+
+				int RecognizePart59_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1756: goto S1756;
+						case 1765: goto S1765;
+						case 1775: goto S1775;
+						case 1779: goto S1779;
+						case 1780: goto S1780;
+						case 1782: goto S1782;
+						case 1784: goto S1784;
+						case 1786: goto S1786;
+						case 1790: goto S1790;
+					}
+					goto Leave;
+
+					S1756:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 27 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 49, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						p = Scan_DotGram_trivia(text, p);
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != ':')
+						{
+							expected = ExpectedSet_DotGram(32);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					{
+						p = Scan_DotGram_trivia(text, p);
+					}
+
+					{
+						var atomicIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
+						atomic = atomicIndex;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1764;
+						}
+					}
+
+					S1762:
+					{
+						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
+						var boundary = entries[atomic];
+						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
+						entries.RemoveRange(atomic, entries.Count - atomic);
+						atomic = boundary.AtomicIndex;
+						repeat = boundary.RepeatIndex;
+						lookahead = boundary.LookaheadIndex;
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 13, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S1764:
+					{
+						var repeatIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
+						repeat = repeatIndex;
+					}
+
+					S1765:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeating = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
+						{
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1779, p, call, atomic, repeat, lookahead, 0));
+							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
+						}
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(31);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (c == '"') goto S1769;
+						if (c == '(') goto S1768;
+						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1767;
+						expected = ExpectedSet_DotGram(31);
+						{ state = 2; goto Leave; }
+					}
+
+					S1767:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(30);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (!(!((c >= '\t' && c <= '\n') || c == '\r' || c == ' ' || (c >= '"' && c <= '#') || (c >= '(' && c <= ')'))))
+						{
+							expected = ExpectedSet_DotGram(30);
+							{ state = 2; goto Leave; }
+						}
+						p++;
+						goto S1765;
+					}
+
+					S1768:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1765, p, call, atomic, repeat, lookahead, 0, -1));
+						call = callIndex;
+						{ state = 869; goto Leave; }
+					}
+
+					S1769:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					S1770:
+					{
+						turn0 = p;
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(11);
+							goto S1772;
+						}
+						c = text[p];
+						if (c == '\\') goto S1777;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1776;
+						expected = ExpectedSet_DotGram(11);
+					}
+
+					S1772:
+					{
+						if (p > turn0 && lookahead < 0)
+						{
+							if (p > failure.Position)
+							{
+								failure.Position = p;
+								failure.Expected = expected;
+								failure.ExpectedMore?.Clear();
+							}
+							if (p > reach)
+								reach = p;
+							if (p > reach0)
+								reach0 = p;
+						}
+						p = turn0;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c == '"')) goto S1775;
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1775, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+						goto S1765;
+					}
+
+					S1775:
+					{
+						var scanned = Scan_DotGram_eof(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(2);
+							{ state = 2; goto Leave; }
+						}
+						p = scanned;
+						goto S1765;
+					}
+
+					S1776:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S1772;
+						}
+						c = text[p];
+						if (!(!(c == '"' || c == '\\')))
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S1772;
+						}
+						p++;
+						goto S1770;
+					}
+
+					S1777:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '\\')
+						{
+							expected = ExpectedSet_DotGram(9);
+							goto S1772;
+						}
+						p += 1;
+					}
+
+					{
+						var scanned = Scan_DotGram_any(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(8);
+							goto S1772;
+						}
+						p = scanned;
+						goto S1770;
+					}
+
+					S1779:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var finished = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
+						var previousRepeat = finished.RepeatIndex;
+						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
+						repeat = previousRepeat;
+						lookahead = finished.LookaheadIndex;
+						goto S1762;
+					}
+
+					S1780:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -23100,28 +23781,28 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1721:
+					S1782:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'a')) goto S1725;
+							if (!(c == 'a')) goto S1786;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1725, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1786, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1723, p, call, atomic, repeat, lookahead, 0, 35));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1784, p, call, atomic, repeat, lookahead, 0, 36));
 						call = callIndex;
 						{ state = 111; goto Leave; }
 					}
 
-					S1723:
+					S1784:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 35 && entries[capturedCall].Value == p);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 36 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 22, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
@@ -23130,57 +23811,40 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1725:
+					S1786:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(RecognizeIn_DotGram(RecognizeSet1_DotGram, c))) { state = 1879; goto Leave; }
-							if (!(c == '/' || c == 'a')) goto S1726;
+							if (!(RecognizeIn_DotGram(RecognizeSet1_DotGram, c))) { state = 1940; goto Leave; }
+							if (!(c == '/' || c == 'a')) goto S1787;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1879, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1940, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					S1726:
+					S1787:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1877, p, call, atomic, repeat, lookahead, 0, 37));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1938, p, call, atomic, repeat, lookahead, 0, 38));
 						call = callIndex;
-						{ state = 1727; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart58_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1727: goto S1727;
-						case 1729: goto S1729;
-						case 1730: goto S1730;
-						case 1734: goto S1734;
-					}
-					goto Leave;
-
-					S1727:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c <= 255 && RecognizeClass13_DotGram[c] != 0)) { state = 1874; goto Leave; }
+							if (!(c <= 255 && RecognizeClass12_DotGram[c] != 0)) { state = 1935; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1874, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1935, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1830, p, call, atomic, repeat, lookahead, 0, 38));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1891, p, call, atomic, repeat, lookahead, 0, 39));
 						call = callIndex;
 					}
 
-					S1729:
+					S1790:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -23190,20 +23854,33 @@ namespace AspectGenerator.FilterV2
 						c = text[p];
 						switch (c)
 						{
-							case 'a': case 'g': case 'o': case 's': case 'v': { state = 1777; goto Leave; }
-							case 'e': { state = 1776; goto Leave; }
-							case 'i': { state = 1820; goto Leave; }
-							case 'p': { state = 1746; goto Leave; }
-							case 'r': case 'u': goto S1730;
+							case 'a': case 'g': case 'o': case 's': case 'v': { state = 1838; goto Leave; }
+							case 'e': { state = 1837; goto Leave; }
+							case 'i': { state = 1881; goto Leave; }
+							case 'p': { state = 1807; goto Leave; }
+							case 'r': case 'u': { state = 1791; goto Leave; }
 						}
 						expected = ExpectedSet_DotGram(93);
 						{ state = 2; goto Leave; }
 					}
 
-					S1730:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart60_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
 					{
-						opened79 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 79, p, call, atomic, repeat, lookahead, 0));
+						case 1791: goto S1791;
+						case 1795: goto S1795;
+					}
+					goto Leave;
+
+					S1791:
+					{
+						opened82 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 82, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -23213,16 +23890,16 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == 'i') { state = 1744; goto Leave; }
-						if (c == 'u') goto S1742;
-						if (c == 'p') goto S1740;
-						if (c == 'r') goto S1738;
-						if (c == 'e') goto S1732;
+						if (c == 'i') { state = 1805; goto Leave; }
+						if (c == 'u') goto S1803;
+						if (c == 'p') goto S1801;
+						if (c == 'r') goto S1799;
+						if (c == 'e') goto S1793;
 						expected = ExpectedSet_DotGram(92);
 						{ state = 2; goto Leave; }
 					}
 
-					S1732:
+					S1793:
 					{
 						if (p > 0)
 						{
@@ -23268,7 +23945,7 @@ namespace AspectGenerator.FilterV2
 						p += 7;
 					}
 
-					S1734:
+					S1795:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -23282,9 +23959,9 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						var openedAt = opened79;
+						var openedAt = opened82;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 79 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 82 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -23292,7 +23969,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 79) continue;
+								if (opened.State != 82) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -23309,11 +23986,11 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened79 = openedAt;
+							opened82 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 79, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 82, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -23333,7 +24010,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1738:
+					S1799:
 					{
 						if (p > 0)
 						{
@@ -23379,10 +24056,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						goto S1734;
+						goto S1795;
 					}
 
-					S1740:
+					S1801:
 					{
 						if (p > 0)
 						{
@@ -23426,10 +24103,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 7;
-						goto S1734;
+						goto S1795;
 					}
 
-					S1742:
+					S1803:
 					{
 						if (p > 0)
 						{
@@ -23471,24 +24148,24 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
-						goto S1734;
+						goto S1795;
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart59_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart61_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1744: goto S1744;
-						case 1746: goto S1746;
-						case 1756: goto S1756;
+						case 1805: goto S1805;
+						case 1807: goto S1807;
+						case 1817: goto S1817;
 					}
 					goto Leave;
 
-					S1744:
+					S1805:
 					{
 						if (p > 0)
 						{
@@ -23534,12 +24211,12 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						{ state = 1734; goto Leave; }
+						{ state = 1795; goto Leave; }
 					}
 
-					S1746:
+					S1807:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1756, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1817, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -23683,9 +24360,9 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1756:
+					S1817:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1766, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1827, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -23796,25 +24473,25 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 9;
-						{ state = 1763; goto Leave; }
+						{ state = 1824; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart60_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart62_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1763: goto S1763;
-						case 1766: goto S1766;
-						case 1776: goto S1776;
-						case 1777: goto S1777;
+						case 1824: goto S1824;
+						case 1827: goto S1827;
+						case 1837: goto S1837;
+						case 1838: goto S1838;
 					}
 					goto Leave;
 
-					S1763:
+					S1824:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -23844,9 +24521,9 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1766:
+					S1827:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1776, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1837, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -23988,15 +24665,15 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1776:
+					S1837:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1730, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1791, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					S1777:
+					S1838:
 					{
-						opened78 = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 78, p, call, atomic, repeat, lookahead, 0));
+						opened81 = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.CaptureOpen, 81, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -24008,20 +24685,20 @@ namespace AspectGenerator.FilterV2
 						c = text[p];
 						switch (c)
 						{
-							case 'a': { state = 1815; goto Leave; }
-							case 'e': { state = 1810; goto Leave; }
-							case 'g': { state = 1808; goto Leave; }
-							case 'i': { state = 1803; goto Leave; }
-							case 'o': { state = 1801; goto Leave; }
-							case 'p': { state = 1790; goto Leave; }
-							case 's': { state = 1785; goto Leave; }
-							case 'v': goto S1779;
+							case 'a': { state = 1876; goto Leave; }
+							case 'e': { state = 1871; goto Leave; }
+							case 'g': { state = 1869; goto Leave; }
+							case 'i': { state = 1864; goto Leave; }
+							case 'o': { state = 1862; goto Leave; }
+							case 'p': { state = 1851; goto Leave; }
+							case 's': { state = 1846; goto Leave; }
+							case 'v': goto S1840;
 						}
 						expected = ExpectedSet_DotGram(86);
 						{ state = 2; goto Leave; }
 					}
 
-					S1779:
+					S1840:
 					{
 						if (p > 0)
 						{
@@ -24065,28 +24742,28 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 7;
-						{ state = 1781; goto Leave; }
+						{ state = 1842; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart61_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart63_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1781: goto S1781;
-						case 1785: goto S1785;
-						case 1788: goto S1788;
-						case 1790: goto S1790;
-						case 1793: goto S1793;
-						case 1796: goto S1796;
-						case 1799: goto S1799;
+						case 1842: goto S1842;
+						case 1846: goto S1846;
+						case 1849: goto S1849;
+						case 1851: goto S1851;
+						case 1854: goto S1854;
+						case 1857: goto S1857;
+						case 1860: goto S1860;
 					}
 					goto Leave;
 
-					S1781:
+					S1842:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -24100,9 +24777,9 @@ namespace AspectGenerator.FilterV2
 					}
 
 					{
-						var openedAt = opened78;
+						var openedAt = opened81;
 
-						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 78 || entries[openedAt].CallIndex != call)
+						if ((uint)openedAt >= (uint)entries.Count || entries[openedAt].Kind != ParserEntry.CaptureOpen || entries[openedAt].State != 81 || entries[openedAt].CallIndex != call)
 						{
 							var closed = 0;
 
@@ -24110,7 +24787,7 @@ namespace AspectGenerator.FilterV2
 							{
 								var opened = entries[openedAt];
 
-								if (opened.State != 78) continue;
+								if (opened.State != 81) continue;
 
 								if (opened.Kind == ParserEntry.Capture)
 								{
@@ -24127,11 +24804,11 @@ namespace AspectGenerator.FilterV2
 								closed--;
 							}
 
-							opened78 = openedAt;
+							opened81 = openedAt;
 						}
 
 						global::System.Diagnostics.Debug.Assert(openedAt >= 0);
-						entries.Add(new ParserEntry(ParserEntry.Capture, 78, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.Capture, 81, entries[openedAt].Position, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -24151,9 +24828,9 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1785:
+					S1846:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1788, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1849, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -24172,7 +24849,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 6)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "static", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(55);
+							expected = ExpectedSet_DotGram(52);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("static")))
@@ -24193,14 +24870,14 @@ namespace AspectGenerator.FilterV2
 										p += 5;
 								}
 							}
-							expected = ExpectedSet_DotGram(55);
+							expected = ExpectedSet_DotGram(52);
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
-						goto S1781;
+						goto S1842;
 					}
 
-					S1788:
+					S1849:
 					{
 						if (p > 0)
 						{
@@ -24242,12 +24919,12 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
-						goto S1781;
+						goto S1842;
 					}
 
-					S1790:
+					S1851:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1793, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1854, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -24291,12 +24968,12 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
-						goto S1781;
+						goto S1842;
 					}
 
-					S1793:
+					S1854:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1796, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1857, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -24346,12 +25023,12 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 9;
-						goto S1781;
+						goto S1842;
 					}
 
-					S1796:
+					S1857:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1799, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1860, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -24397,10 +25074,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 7;
-						goto S1781;
+						goto S1842;
 					}
 
-					S1799:
+					S1860:
 					{
 						if (p > 0)
 						{
@@ -24444,28 +25121,28 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 7;
-						goto S1781;
+						goto S1842;
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart62_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart64_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1801: goto S1801;
-						case 1803: goto S1803;
-						case 1806: goto S1806;
-						case 1808: goto S1808;
-						case 1810: goto S1810;
-						case 1813: goto S1813;
-						case 1815: goto S1815;
+						case 1862: goto S1862;
+						case 1864: goto S1864;
+						case 1867: goto S1867;
+						case 1869: goto S1869;
+						case 1871: goto S1871;
+						case 1874: goto S1874;
+						case 1876: goto S1876;
 					}
 					goto Leave;
 
-					S1801:
+					S1862:
 					{
 						if (p > 0)
 						{
@@ -24511,12 +25188,12 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						{ state = 1781; goto Leave; }
+						{ state = 1842; goto Leave; }
 					}
 
-					S1803:
+					S1864:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1806, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1867, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -24564,10 +25241,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						{ state = 1781; goto Leave; }
+						{ state = 1842; goto Leave; }
 					}
 
-					S1806:
+					S1867:
 					{
 						if (p > 0)
 						{
@@ -24613,10 +25290,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						{ state = 1781; goto Leave; }
+						{ state = 1842; goto Leave; }
 					}
 
-					S1808:
+					S1869:
 					{
 						if (p > 0)
 						{
@@ -24633,7 +25310,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 9)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "generated", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(52);
+							expected = ExpectedSet_DotGram(49);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("generated")))
@@ -24660,16 +25337,16 @@ namespace AspectGenerator.FilterV2
 										p += 8;
 								}
 							}
-							expected = ExpectedSet_DotGram(52);
+							expected = ExpectedSet_DotGram(49);
 							{ state = 2; goto Leave; }
 						}
 						p += 9;
-						{ state = 1781; goto Leave; }
+						{ state = 1842; goto Leave; }
 					}
 
-					S1810:
+					S1871:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1813, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1874, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -24688,7 +25365,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 6)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "extern", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(51);
+							expected = ExpectedSet_DotGram(48);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 6), global::System.MemoryExtensions.AsSpan("extern")))
@@ -24709,14 +25386,14 @@ namespace AspectGenerator.FilterV2
 										p += 5;
 								}
 							}
-							expected = ExpectedSet_DotGram(51);
+							expected = ExpectedSet_DotGram(48);
 							{ state = 2; goto Leave; }
 						}
 						p += 6;
-						{ state = 1781; goto Leave; }
+						{ state = 1842; goto Leave; }
 					}
 
-					S1813:
+					S1874:
 					{
 						if (p > 0)
 						{
@@ -24733,7 +25410,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 9)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "extension", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(50);
+							expected = ExpectedSet_DotGram(47);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 9), global::System.MemoryExtensions.AsSpan("extension")))
@@ -24760,38 +25437,18 @@ namespace AspectGenerator.FilterV2
 										p += 8;
 								}
 							}
-							expected = ExpectedSet_DotGram(50);
+							expected = ExpectedSet_DotGram(47);
 							{ state = 2; goto Leave; }
 						}
 						p += 9;
-						{ state = 1781; goto Leave; }
+						{ state = 1842; goto Leave; }
 					}
 
-					S1815:
+					S1876:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1818, p, call, atomic, repeat, lookahead, 0));
-						{ state = 1816; goto Leave; }
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1879, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart63_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1816: goto S1816;
-						case 1818: goto S1818;
-						case 1820: goto S1820;
-						case 1830: goto S1830;
-						case 1833: goto S1833;
-						case 1835: goto S1835;
-						case 1837: goto S1837;
-					}
-					goto Leave;
-
-					S1816:
 					{
 						if (p > 0)
 						{
@@ -24808,7 +25465,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 5)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "async", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(48);
+							expected = ExpectedSet_DotGram(45);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 5), global::System.MemoryExtensions.AsSpan("async")))
@@ -24827,14 +25484,31 @@ namespace AspectGenerator.FilterV2
 										p += 4;
 								}
 							}
-							expected = ExpectedSet_DotGram(48);
+							expected = ExpectedSet_DotGram(45);
 							{ state = 2; goto Leave; }
 						}
 						p += 5;
-						{ state = 1781; goto Leave; }
+						{ state = 1842; goto Leave; }
 					}
 
-					S1818:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart65_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 1879: goto S1879;
+						case 1881: goto S1881;
+						case 1891: goto S1891;
+						case 1894: goto S1894;
+						case 1896: goto S1896;
+						case 1898: goto S1898;
+					}
+					goto Leave;
+
+					S1879:
 					{
 						if (p > 0)
 						{
@@ -24880,12 +25554,12 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						{ state = 1781; goto Leave; }
+						{ state = 1842; goto Leave; }
 					}
 
-					S1820:
+					S1881:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1776, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1837, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -25029,12 +25703,12 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1830:
+					S1891:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 38 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 74, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 39 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 77, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -25045,11 +25719,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass12_DotGram[c] != 0) { state = 1868; goto Leave; }
+							if (c <= 255 && RecognizeClass11_DotGram[c] != 0) { state = 1929; goto Leave; }
 						}
 					}
 
-					S1833:
+					S1894:
 					{
 						p = Scan_DotGram_trivia(text, p);
 					}
@@ -25058,70 +25732,70 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (RecognizeIn_DotGram(RecognizeSet1_DotGram, c)) goto S1836;
+							if (RecognizeIn_DotGram(RecognizeSet1_DotGram, c)) goto S1897;
 						}
 					}
 
-					S1835:
+					S1896:
 					{
 						entries.Add(new ParserEntry(ParserEntry.Construct, 0, p, call, atomic, repeat, lookahead, 0));
 						{ state = 0; goto Leave; }
 					}
 
-					S1836:
+					S1897:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1837:
+					S1898:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) { state = 1867; goto Leave; }
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1867, p, call, atomic, repeat, lookahead, 0));
+						if (repeating.Value >= 1) { state = 1928; goto Leave; }
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1928, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1865, p, call, atomic, repeat, lookahead, 0, 39));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1926, p, call, atomic, repeat, lookahead, 0, 40));
 						call = callIndex;
-						{ state = 1839; goto Leave; }
+						{ state = 1900; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart64_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart66_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1839: goto S1839;
-						case 1846: goto S1846;
-						case 1848: goto S1848;
-						case 1850: goto S1850;
-						case 1856: goto S1856;
-						case 1858: goto S1858;
-						case 1862: goto S1862;
-						case 1864: goto S1864;
-						case 1865: goto S1865;
-						case 1867: goto S1867;
-						case 1868: goto S1868;
-						case 1872: goto S1872;
-						case 1873: goto S1873;
-						case 1874: goto S1874;
-						case 1875: goto S1875;
-						case 1877: goto S1877;
+						case 1900: goto S1900;
+						case 1907: goto S1907;
+						case 1909: goto S1909;
+						case 1911: goto S1911;
+						case 1917: goto S1917;
+						case 1919: goto S1919;
+						case 1923: goto S1923;
+						case 1925: goto S1925;
+						case 1926: goto S1926;
+						case 1928: goto S1928;
+						case 1929: goto S1929;
+						case 1933: goto S1933;
+						case 1934: goto S1934;
+						case 1935: goto S1935;
+						case 1936: goto S1936;
+						case 1938: goto S1938;
 					}
 					goto Leave;
 
-					S1839:
+					S1900:
 					{
 						var lookaheadIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Lookahead, 1848, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Lookahead, 1909, p, call, atomic, repeat, lookahead, 0));
 						lookahead = lookaheadIndex;
 						negating++;
 					}
@@ -25130,9 +25804,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == 'a')) goto S1846;
+							if (!(c == 'a')) goto S1907;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1846, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1907, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -25178,7 +25852,7 @@ namespace AspectGenerator.FilterV2
 						p += 6;
 					}
 
-					S1843:
+					S1904:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -25215,7 +25889,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 2; goto Leave; }
 					}
 
-					S1846:
+					S1907:
 					{
 						if (p > 0)
 						{
@@ -25232,7 +25906,7 @@ namespace AspectGenerator.FilterV2
 						if (text.Length - p < 8)
 						{
 							p = RecognizeRanOut_DotGram(text, p, "assembly", false, lookahead < 0, negating == 0, ref failure);
-							expected = ExpectedSet_DotGram(68);
+							expected = ExpectedSet_DotGram(65);
 							{ state = 2; goto Leave; }
 						}
 						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 8), global::System.MemoryExtensions.AsSpan("assembly")))
@@ -25257,80 +25931,131 @@ namespace AspectGenerator.FilterV2
 										p += 7;
 								}
 							}
-							expected = ExpectedSet_DotGram(68);
+							expected = ExpectedSet_DotGram(65);
 							{ state = 2; goto Leave; }
 						}
 						p += 8;
-						goto S1843;
+						goto S1904;
 					}
 
-					S1848:
+					S1909:
 					{
 						p = Scan_DotGram_trivia(text, p);
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1850, p, call, atomic, repeat, lookahead, 0, 65));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1911, p, call, atomic, repeat, lookahead, 0, 66));
 						call = callIndex;
 						{ state = 138; goto Leave; }
 					}
 
-					S1850:
+					S1911:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 65 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 80, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 66 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 83, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass15_DotGram[c] != 0) goto S1859;
+							if (c <= 255 && RecognizeClass14_DotGram[c] != 0) goto S1920;
 						}
 					}
 
-					S1852:
+					S1913:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass14_DotGram[c] != 0) goto S1853;
+							if (c <= 255 && RecognizeClass13_DotGram[c] != 0) goto S1914;
 						}
 						{ state = 0; goto Leave; }
 					}
 
-					S1853:
+					S1914:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1854:
+					S1915:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) goto S1858;
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1858, p, call, atomic, repeat, lookahead, 0));
+						if (repeating.Value >= 1) goto S1919;
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1919, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1856, p, call, atomic, repeat, lookahead, 0, 41));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1917, p, call, atomic, repeat, lookahead, 0, 42));
 						call = callIndex;
-						{ state = 1255; goto Leave; }
+						{ state = 1287; goto Leave; }
 					}
 
-					S1856:
+					S1917:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 42 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 85, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeated = entries[repeat];
+						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
+						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
+						goto S1915;
+					}
+
+					S1919:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var finished = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
+						var previousRepeat = finished.RepeatIndex;
+						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
+						repeat = previousRepeat;
+						lookahead = finished.LookaheadIndex;
+						{ state = 0; goto Leave; }
+					}
+
+					S1920:
+					{
+						var repeatIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
+						repeat = repeatIndex;
+					}
+
+					S1921:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeating = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
+						if (repeating.Value >= 1) goto S1925;
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1925, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 1923, p, call, atomic, repeat, lookahead, 0, 41));
+						call = callIndex;
+						{ state = 1298; goto Leave; }
+					}
+
+					S1923:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
 						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 41 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 82, capturedCall, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 84, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -25338,10 +26063,10 @@ namespace AspectGenerator.FilterV2
 						var repeated = entries[repeat];
 						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
 						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						goto S1854;
+						goto S1921;
 					}
 
-					S1858:
+					S1925:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -25350,38 +26075,15 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 0; goto Leave; }
+						goto S1913;
 					}
 
-					S1859:
-					{
-						var repeatIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
-						repeat = repeatIndex;
-					}
-
-					S1860:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var repeating = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) goto S1864;
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1864, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1862, p, call, atomic, repeat, lookahead, 0, 40));
-						call = callIndex;
-						{ state = 1266; goto Leave; }
-					}
-
-					S1862:
+					S1926:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
 						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 40 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 81, capturedCall, call, atomic, repeat, lookahead, p));
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 79, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -25389,10 +26091,10 @@ namespace AspectGenerator.FilterV2
 						var repeated = entries[repeat];
 						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
 						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						goto S1860;
+						{ state = 1898; goto Leave; }
 					}
 
-					S1864:
+					S1928:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -25401,47 +26103,19 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						goto S1852;
+						{ state = 1896; goto Leave; }
 					}
 
-					S1865:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 39 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 76, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var repeated = entries[repeat];
-						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
-						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						{ state = 1837; goto Leave; }
-					}
-
-					S1867:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var finished = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
-						var previousRepeat = finished.RepeatIndex;
-						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
-						repeat = previousRepeat;
-						lookahead = finished.LookaheadIndex;
-						{ state = 1835; goto Leave; }
-					}
-
-					S1868:
+					S1929:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1869:
+					S1930:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1873, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1934, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -25450,21 +26124,21 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1872, p, call, atomic, repeat, lookahead, 0, 38));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1933, p, call, atomic, repeat, lookahead, 0, 39));
 						call = callIndex;
-						{ state = 1729; goto Leave; }
+						{ state = 1790; goto Leave; }
 					}
 
-					S1872:
+					S1933:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 38 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 75, capturedCall, call, atomic, repeat, lookahead, p));
-						goto S1869;
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 39 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 78, capturedCall, call, atomic, repeat, lookahead, p));
+						goto S1930;
 					}
 
-					S1873:
+					S1934:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -25473,23 +26147,23 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 1833; goto Leave; }
+						{ state = 1894; goto Leave; }
 					}
 
-					S1874:
+					S1935:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1875, p, call, atomic, repeat, lookahead, 0, 39));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1936, p, call, atomic, repeat, lookahead, 0, 40));
 						call = callIndex;
-						goto S1839;
+						goto S1900;
 					}
 
-					S1875:
+					S1936:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 39 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 77, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 40 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 80, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
@@ -25497,11 +26171,11 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1877:
+					S1938:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 37 && entries[capturedCall].Value == p);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 38 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 23, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
@@ -25514,36 +26188,36 @@ namespace AspectGenerator.FilterV2
 					return state;
 				}
 
-				int RecognizePart65_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart67_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1879: goto S1879;
-						case 1887: goto S1887;
-						case 1897: goto S1897;
-						case 1901: goto S1901;
-						case 1902: goto S1902;
-						case 1904: goto S1904;
-						case 1909: goto S1909;
-						case 1911: goto S1911;
+						case 1940: goto S1940;
+						case 1948: goto S1948;
+						case 1958: goto S1958;
+						case 1962: goto S1962;
+						case 1963: goto S1963;
+						case 1965: goto S1965;
+						case 1970: goto S1970;
+						case 1972: goto S1972;
 					}
 					goto Leave;
 
-					S1879:
+					S1940:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '/')) goto S1904;
-							goto S1880;
+							if (!(c == '/')) goto S1965;
+							goto S1941;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1904, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1965, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					S1880:
+					S1941:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1902, p, call, atomic, repeat, lookahead, 0, 42));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1963, p, call, atomic, repeat, lookahead, 0, 43));
 						call = callIndex;
 					}
 
@@ -25570,11 +26244,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1886;
+							if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || (c >= '!' && c <= '"') || (c >= '$' && c <= '(') || (c >= '*' && c <= '\uFFFF')) goto S1947;
 						}
 					}
 
-					S1885:
+					S1946:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -25586,20 +26260,20 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1886:
+					S1947:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1887:
+					S1948:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1901, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1962, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -25611,14 +26285,14 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '"') goto S1891;
-						if (c == '(') goto S1890;
-						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1889;
+						if (c == '"') goto S1952;
+						if (c == '(') goto S1951;
+						if ((c >= '\0' && c <= '\b') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '\u001F') || c == '!' || (c >= '$' && c <= '\'') || (c >= '*' && c <= '\uFFFF')) goto S1950;
 						expected = ExpectedSet_DotGram(31);
 						{ state = 2; goto Leave; }
 					}
 
-					S1889:
+					S1950:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -25632,18 +26306,18 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1887;
+						goto S1948;
 					}
 
-					S1890:
+					S1951:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1887, p, call, atomic, repeat, lookahead, 0, -1));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1948, p, call, atomic, repeat, lookahead, 0, -1));
 						call = callIndex;
-						{ state = 874; goto Leave; }
+						{ state = 869; goto Leave; }
 					}
 
-					S1891:
+					S1952:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '"')
 						{
@@ -25653,7 +26327,7 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S1892:
+					S1953:
 					{
 						turn0 = p;
 					}
@@ -25662,15 +26336,15 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(11);
-							goto S1894;
+							goto S1955;
 						}
 						c = text[p];
-						if (c == '\\') goto S1899;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1898;
+						if (c == '\\') goto S1960;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S1959;
 						expected = ExpectedSet_DotGram(11);
 					}
 
-					S1894:
+					S1955:
 					{
 						if (p > turn0 && lookahead < 0)
 						{
@@ -25692,9 +26366,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '"')) goto S1897;
+							if (!(c == '"')) goto S1958;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1897, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1958, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -25704,10 +26378,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
-						goto S1887;
+						goto S1948;
 					}
 
-					S1897:
+					S1958:
 					{
 						var scanned = Scan_DotGram_eof(text, p);
 						if (scanned < 0)
@@ -25717,32 +26391,32 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p = scanned;
-						goto S1887;
+						goto S1948;
 					}
 
-					S1898:
+					S1959:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1894;
+							goto S1955;
 						}
 						c = text[p];
 						if (!(!(c == '"' || c == '\\')))
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S1894;
+							goto S1955;
 						}
 						p++;
-						goto S1892;
+						goto S1953;
 					}
 
-					S1899:
+					S1960:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '\\')
 						{
 							expected = ExpectedSet_DotGram(9);
-							goto S1894;
+							goto S1955;
 						}
 						p += 1;
 					}
@@ -25753,13 +26427,13 @@ namespace AspectGenerator.FilterV2
 						{
 							p = -1 - scanned;
 							expected = ExpectedSet_DotGram(8);
-							goto S1894;
+							goto S1955;
 						}
 						p = scanned;
-						goto S1892;
+						goto S1953;
 					}
 
-					S1901:
+					S1962:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -25768,14 +26442,14 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						goto S1885;
+						goto S1946;
 					}
 
-					S1902:
+					S1963:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 42 && entries[capturedCall].Value == p);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 43 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 24, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
@@ -25784,7 +26458,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1904:
+					S1965:
 					{
 						if (p > 0)
 						{
@@ -25851,7 +26525,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1909:
+					S1970:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -25864,21 +26538,21 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1911:
+					S1972:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '(')) { state = 1915; goto Leave; }
-							goto S1912;
+							if (!(c == '(')) { state = 1976; goto Leave; }
+							goto S1973;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1915, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 1976, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					S1912:
+					S1973:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1913, p, call, atomic, repeat, lookahead, 0, 14));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1974, p, call, atomic, repeat, lookahead, 0, 14));
 						call = callIndex;
 						{ state = 30; goto Leave; }
 					}
@@ -25887,22 +26561,22 @@ namespace AspectGenerator.FilterV2
 					return state;
 				}
 
-				int RecognizePart66_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart68_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1913: goto S1913;
-						case 1915: goto S1915;
-						case 1916: goto S1916;
-						case 1918: goto S1918;
-						case 1922: goto S1922;
-						case 1931: goto S1931;
-						case 1937: goto S1937;
-						case 1941: goto S1941;
+						case 1974: goto S1974;
+						case 1976: goto S1976;
+						case 1977: goto S1977;
+						case 1979: goto S1979;
+						case 1983: goto S1983;
+						case 1992: goto S1992;
+						case 1998: goto S1998;
+						case 2002: goto S2002;
 					}
 					goto Leave;
 
-					S1913:
+					S1974:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -25915,15 +26589,15 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1915:
+					S1976:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1916, p, call, atomic, repeat, lookahead, 0, 15));
+						entries.Add(new ParserEntry(ParserEntry.Call, 1977, p, call, atomic, repeat, lookahead, 0, 15));
 						call = callIndex;
-						{ state = 1455; goto Leave; }
+						{ state = 1487; goto Leave; }
 					}
 
-					S1916:
+					S1977:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -25936,7 +26610,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1918:
+					S1979:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -25952,21 +26626,21 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass3_DotGram[c] != 0) goto S1921;
+							if (c <= 255 && RecognizeClass3_DotGram[c] != 0) goto S1982;
 						}
 						{ state = 0; goto Leave; }
 					}
 
-					S1921:
+					S1982:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1922:
+					S1983:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1973, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2034, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -25975,7 +26649,7 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1969, p, call, atomic, repeat, lookahead, 0, 12));
+						entries.Add(new ParserEntry(ParserEntry.Call, 2030, p, call, atomic, repeat, lookahead, 0, 12));
 						call = callIndex;
 					}
 
@@ -25986,13 +26660,13 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c <= 255 && RecognizeClass4_DotGram[c] != 0) goto S1930;
-						if (c <= 255 && RecognizeClass5_DotGram[c] != 0) goto S1926;
+						if (c <= 255 && RecognizeClass4_DotGram[c] != 0) goto S1991;
+						if (c <= 255 && RecognizeClass5_DotGram[c] != 0) goto S1987;
 						expected = ExpectedSet_DotGram(24);
 						{ state = 2; goto Leave; }
 					}
 
-					S1926:
+					S1987:
 					{
 						capture14 = p;
 					}
@@ -26021,16 +26695,16 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1930:
+					S1991:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S1936;
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S1997;
 						}
 					}
 
-					S1931:
+					S1992:
 					{
 						p = Scan_DotGram_trivia(text, p);
 					}
@@ -26089,20 +26763,20 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1936:
+					S1997:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1937:
+					S1998:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) { state = 1968; goto Leave; }
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1968, p, call, atomic, repeat, lookahead, 0));
+						if (repeating.Value >= 1) { state = 2029; goto Leave; }
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2029, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -26111,40 +26785,40 @@ namespace AspectGenerator.FilterV2
 						atomic = atomicIndex;
 					}
 
-					S1939:
+					S2000:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(0);
-							goto S1940;
+							goto S2001;
 						}
 						c = text[p];
 						if (!((c == '\t' || c == ' ')))
 						{
 							expected = ExpectedSet_DotGram(0);
-							goto S1940;
+							goto S2001;
 						}
 						p++;
-						goto S1939;
+						goto S2000;
 					}
 
-					S1940:
+					S2001:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c == '#') { state = 1966; goto Leave; }
+							if (c == '#') { state = 2027; goto Leave; }
 						}
 					}
 
-					S1941:
+					S2002:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) { state = 1965; goto Leave; }
+							if (!(c == '\r')) { state = 2026; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1965, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2026, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -26165,26 +26839,27 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 2;
-						{ state = 1943; goto Leave; }
+						{ state = 2004; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart67_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart69_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 1943: goto S1943;
-						case 1957: goto S1957;
-						case 1961: goto S1961;
-						case 1964: goto S1964;
-						case 1965: goto S1965;
+						case 2004: goto S2004;
+						case 2018: goto S2018;
+						case 2022: goto S2022;
+						case 2025: goto S2025;
+						case 2026: goto S2026;
+						case 2027: goto S2027;
 					}
 					goto Leave;
 
-					S1943:
+					S2004:
 					{
 						var atomicIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
@@ -26195,11 +26870,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S1956;
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S2017;
 						}
 					}
 
-					S1945:
+					S2006:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -26221,13 +26896,13 @@ namespace AspectGenerator.FilterV2
 							{ state = 81; goto Leave; }
 						}
 						c = text[p];
-						if (c == 'a') goto S1954;
-						if (c == 'o') goto S1948;
+						if (c == 'a') goto S2015;
+						if (c == 'o') goto S2009;
 						expected = ExpectedSet_DotGram(18);
 						{ state = 81; goto Leave; }
 					}
 
-					S1948:
+					S2009:
 					{
 						if (p > 0)
 						{
@@ -26255,7 +26930,7 @@ namespace AspectGenerator.FilterV2
 						p += 2;
 					}
 
-					S1950:
+					S2011:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -26287,10 +26962,10 @@ namespace AspectGenerator.FilterV2
 						var repeated = entries[repeat];
 						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
 						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						{ state = 1937; goto Leave; }
+						{ state = 1998; goto Leave; }
 					}
 
-					S1954:
+					S2015:
 					{
 						if (p > 0)
 						{
@@ -26316,17 +26991,17 @@ namespace AspectGenerator.FilterV2
 							{ state = 81; goto Leave; }
 						}
 						p += 3;
-						goto S1950;
+						goto S2011;
 					}
 
-					S1956:
+					S2017:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1957:
+					S2018:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -26351,7 +27026,7 @@ namespace AspectGenerator.FilterV2
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 1964, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2025, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -26363,21 +27038,21 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '\t' || c == ' ') { p++; goto S1957; }
-						if (c == '#') goto S1962;
-						if (c == '\n' || c == '\r') goto S1959;
+						if (c == '\t' || c == ' ') { p++; goto S2018; }
+						if (c == '#') goto S2023;
+						if (c == '\n' || c == '\r') goto S2020;
 						expected = ExpectedSet_DotGram(6);
 						{ state = 2; goto Leave; }
 					}
 
-					S1959:
+					S2020:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) goto S1961;
+							if (!(c == '\r')) goto S2022;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 1961, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2022, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -26398,10 +27073,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 2;
-						goto S1957;
+						goto S2018;
 					}
 
-					S1961:
+					S2022:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -26415,10 +27090,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1957;
+						goto S2018;
 					}
 
-					S1962:
+					S2023:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -26434,11 +27109,11 @@ namespace AspectGenerator.FilterV2
 						var stop = stopFound < 0 ? -1 : p + stopFound;
 						p = stop < 0 ? text.Length : stop;
 						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 1957, runStart, call, atomic, repeat, lookahead, p));
-						goto S1957;
+							entries.Add(new ParserEntry(ParserEntry.Run, 2018, runStart, call, atomic, repeat, lookahead, p));
+						goto S2018;
 					}
 
-					S1964:
+					S2025:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -26447,10 +27122,10 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						goto S1945;
+						goto S2006;
 					}
 
-					S1965:
+					S2026:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -26464,33 +27139,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S1943;
+						goto S2004;
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart68_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 1966: goto S1966;
-						case 1968: goto S1968;
-						case 1969: goto S1969;
-						case 1972: goto S1972;
-						case 1973: goto S1973;
-						case 1974: goto S1974;
-						case 1981: goto S1981;
-						case 1987: goto S1987;
-						case 1989: goto S1989;
-						case 1993: goto S1993;
-						case 1995: goto S1995;
-						case 1997: goto S1997;
-					}
-					goto Leave;
-
-					S1966:
+					S2027:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -26500,24 +27152,46 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S1967:
+					S2028:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(19) : RecognizeUnrecorded_DotGram;
-							{ state = 1941; goto Leave; }
+							{ state = 2002; goto Leave; }
 						}
 						c = text[p];
 						if (!(!(c == '\n' || c == '\r')))
 						{
 							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(19) : RecognizeUnrecorded_DotGram;
-							{ state = 1941; goto Leave; }
+							{ state = 2002; goto Leave; }
 						}
 						p++;
-						goto S1967;
+						goto S2028;
 					}
 
-					S1968:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart70_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 2029: goto S2029;
+						case 2030: goto S2030;
+						case 2033: goto S2033;
+						case 2034: goto S2034;
+						case 2035: goto S2035;
+						case 2042: goto S2042;
+						case 2048: goto S2048;
+						case 2050: goto S2050;
+						case 2054: goto S2054;
+						case 2056: goto S2056;
+						case 2058: goto S2058;
+					}
+					goto Leave;
+
+					S2029:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -26526,10 +27200,10 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 1931; goto Leave; }
+						{ state = 1992; goto Leave; }
 					}
 
-					S1969:
+					S2030:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -26543,21 +27217,21 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1972, p, call, atomic, repeat, lookahead, 0, 13));
+						entries.Add(new ParserEntry(ParserEntry.Call, 2033, p, call, atomic, repeat, lookahead, 0, 13));
 						call = callIndex;
 						{ state = 24; goto Leave; }
 					}
 
-					S1972:
+					S2033:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
 						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 13 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 13, capturedCall, call, atomic, repeat, lookahead, p));
-						{ state = 1922; goto Leave; }
+						{ state = 1983; goto Leave; }
 					}
 
-					S1973:
+					S2034:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -26569,7 +27243,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S1974:
+					S2035:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -26585,21 +27259,21 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass2_DotGram[c] != 0) goto S1977;
+							if (c <= 255 && RecognizeClass2_DotGram[c] != 0) goto S2038;
 						}
 						{ state = 0; goto Leave; }
 					}
 
-					S1977:
+					S2038:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1978:
+					S2039:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2021, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2082, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -26610,11 +27284,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S1988;
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S2049;
 						}
 					}
 
-					S1981:
+					S2042:
 					{
 						p = Scan_DotGram_trivia(text, p);
 					}
@@ -26669,34 +27343,34 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 1987, p, call, atomic, repeat, lookahead, 0, 10));
+						entries.Add(new ParserEntry(ParserEntry.Call, 2048, p, call, atomic, repeat, lookahead, 0, 10));
 						call = callIndex;
 						{ state = 23; goto Leave; }
 					}
 
-					S1987:
+					S2048:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
 						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 10 && entries[capturedCall].Value == p);
 						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 10, capturedCall, call, atomic, repeat, lookahead, p));
-						goto S1978;
+						goto S2039;
 					}
 
-					S1988:
+					S2049:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S1989:
+					S2050:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) { state = 2020; goto Leave; }
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2020, p, call, atomic, repeat, lookahead, 0));
+						if (repeating.Value >= 1) { state = 2081; goto Leave; }
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2081, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -26705,40 +27379,40 @@ namespace AspectGenerator.FilterV2
 						atomic = atomicIndex;
 					}
 
-					S1991:
+					S2052:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(0);
-							goto S1992;
+							goto S2053;
 						}
 						c = text[p];
 						if (!((c == '\t' || c == ' ')))
 						{
 							expected = ExpectedSet_DotGram(0);
-							goto S1992;
+							goto S2053;
 						}
 						p++;
-						goto S1991;
+						goto S2052;
 					}
 
-					S1992:
+					S2053:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c == '#') { state = 2018; goto Leave; }
+							if (c == '#') { state = 2079; goto Leave; }
 						}
 					}
 
-					S1993:
+					S2054:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) { state = 2017; goto Leave; }
+							if (!(c == '\r')) { state = 2078; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2017, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2078, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -26761,7 +27435,7 @@ namespace AspectGenerator.FilterV2
 						p += 2;
 					}
 
-					S1995:
+					S2056:
 					{
 						var atomicIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
@@ -26772,11 +27446,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 2008; goto Leave; }
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 2069; goto Leave; }
 						}
 					}
 
-					S1997:
+					S2058:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -26798,13 +27472,13 @@ namespace AspectGenerator.FilterV2
 							{ state = 81; goto Leave; }
 						}
 						c = text[p];
-						if (c == 'a') { state = 2006; goto Leave; }
-						if (c == 'o') goto S2000;
+						if (c == 'a') { state = 2067; goto Leave; }
+						if (c == 'o') goto S2061;
 						expected = ExpectedSet_DotGram(18);
 						{ state = 81; goto Leave; }
 					}
 
-					S2000:
+					S2061:
 					{
 						if (p > 0)
 						{
@@ -26830,30 +27504,30 @@ namespace AspectGenerator.FilterV2
 							{ state = 81; goto Leave; }
 						}
 						p += 2;
-						{ state = 2002; goto Leave; }
+						{ state = 2063; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart69_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart71_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 2002: goto S2002;
-						case 2006: goto S2006;
-						case 2008: goto S2008;
-						case 2009: goto S2009;
-						case 2013: goto S2013;
-						case 2016: goto S2016;
-						case 2017: goto S2017;
-						case 2018: goto S2018;
-						case 2020: goto S2020;
+						case 2063: goto S2063;
+						case 2067: goto S2067;
+						case 2069: goto S2069;
+						case 2070: goto S2070;
+						case 2074: goto S2074;
+						case 2077: goto S2077;
+						case 2078: goto S2078;
+						case 2079: goto S2079;
+						case 2081: goto S2081;
 					}
 					goto Leave;
 
-					S2002:
+					S2063:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -26885,10 +27559,10 @@ namespace AspectGenerator.FilterV2
 						var repeated = entries[repeat];
 						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
 						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						{ state = 1989; goto Leave; }
+						{ state = 2050; goto Leave; }
 					}
 
-					S2006:
+					S2067:
 					{
 						if (p > 0)
 						{
@@ -26914,683 +27588,7 @@ namespace AspectGenerator.FilterV2
 							{ state = 81; goto Leave; }
 						}
 						p += 3;
-						goto S2002;
-					}
-
-					S2008:
-					{
-						var repeatIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
-						repeat = repeatIndex;
-					}
-
-					S2009:
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (c == '\t' || c == ' ')
-							{
-								var untilEnd = text.Length - 1;
-
-								if (p < untilEnd)
-								{
-									p++;
-									while (p < untilEnd)
-									{
-										c = text[p];
-										if (!(c == '\t' || c == ' ')) break;
-										p++;
-									}
-								}
-							}
-						}
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var repeating = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2016, p, call, atomic, repeat, lookahead, 0));
-							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
-						}
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(6);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (c == '\t' || c == ' ') { p++; goto S2009; }
-						if (c == '#') goto S2014;
-						if (c == '\n' || c == '\r') goto S2011;
-						expected = ExpectedSet_DotGram(6);
-						{ state = 2; goto Leave; }
-					}
-
-					S2011:
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c == '\r')) goto S2013;
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2013, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if (text.Length - p < 2)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "\r\n", false, lookahead < 0, negating == 0, ref failure);
-							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(5) : RecognizeUnrecorded_DotGram;
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 2), global::System.MemoryExtensions.AsSpan("\r\n")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == '\r')
-									p += 1;
-							}
-							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(5) : RecognizeUnrecorded_DotGram;
-							{ state = 2; goto Leave; }
-						}
-						p += 2;
-						goto S2009;
-					}
-
-					S2013:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(4) : RecognizeUnrecorded_DotGram;
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (!((c == '\n' || c == '\r')))
-						{
-							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(4) : RecognizeUnrecorded_DotGram;
-							{ state = 2; goto Leave; }
-						}
-						p++;
-						goto S2009;
-					}
-
-					S2014:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '#')
-						{
-							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(3) : RecognizeUnrecorded_DotGram;
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					{
-						var runStart = p;
-						var stopFound = global::System.MemoryExtensions.IndexOfAny(text.Slice(p), '\n', '\r');
-						var stop = stopFound < 0 ? -1 : p + stopFound;
-						p = stop < 0 ? text.Length : stop;
-						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 2009, runStart, call, atomic, repeat, lookahead, p));
-						goto S2009;
-					}
-
-					S2016:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var finished = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
-						var previousRepeat = finished.RepeatIndex;
-						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
-						repeat = previousRepeat;
-						lookahead = finished.LookaheadIndex;
-						{ state = 1997; goto Leave; }
-					}
-
-					S2017:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(4) : RecognizeUnrecorded_DotGram;
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (!((c == '\n' || c == '\r')))
-						{
-							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(4) : RecognizeUnrecorded_DotGram;
-							{ state = 2; goto Leave; }
-						}
-						p++;
-						{ state = 1995; goto Leave; }
-					}
-
-					S2018:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '#')
-						{
-							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(3) : RecognizeUnrecorded_DotGram;
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					S2019:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(19) : RecognizeUnrecorded_DotGram;
-							{ state = 1993; goto Leave; }
-						}
-						c = text[p];
-						if (!(!(c == '\n' || c == '\r')))
-						{
-							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(19) : RecognizeUnrecorded_DotGram;
-							{ state = 1993; goto Leave; }
-						}
-						p++;
-						goto S2019;
-					}
-
-					S2020:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var finished = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
-						var previousRepeat = finished.RepeatIndex;
-						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
-						repeat = previousRepeat;
-						lookahead = finished.LookaheadIndex;
-						{ state = 1981; goto Leave; }
-					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart70_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 2021: goto S2021;
-						case 2022: goto S2022;
-						case 2024: goto S2024;
-						case 2033: goto S2033;
-						case 2043: goto S2043;
-						case 2047: goto S2047;
-						case 2048: goto S2048;
-						case 2050: goto S2050;
-						case 2052: goto S2052;
-					}
-					goto Leave;
-
-					S2021:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var finished = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
-						var previousRepeat = finished.RepeatIndex;
-						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
-						repeat = previousRepeat;
-						lookahead = finished.LookaheadIndex;
-						{ state = 0; goto Leave; }
-					}
-
-					S2022:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 9 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 7, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 2, p, call, atomic, repeat, lookahead, 0));
-						{ state = 0; goto Leave; }
-					}
-
-					S2024:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 2048, p, call, atomic, repeat, lookahead, 0, 8));
-						call = callIndex;
-					}
-
-					{
-						capture8 = p;
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(22);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (!((c == '&' || c == '|')))
-						{
-							expected = ExpectedSet_DotGram(22);
-							{ state = 2; goto Leave; }
-						}
-						p++;
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Capture, 8, capture8, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						p = Scan_DotGram_trivia(text, p);
-					}
-
-					{
-						var atomicIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
-						atomic = atomicIndex;
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '\uFFFF')) goto S2032;
-						}
-					}
-
-					S2031:
-					{
-						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
-						var boundary = entries[atomic];
-						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
-						entries.RemoveRange(atomic, entries.Count - atomic);
-						atomic = boundary.AtomicIndex;
-						repeat = boundary.RepeatIndex;
-						lookahead = boundary.LookaheadIndex;
-						{ state = 0; goto Leave; }
-					}
-
-					S2032:
-					{
-						var repeatIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
-						repeat = repeatIndex;
-					}
-
-					S2033:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var repeating = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2047, p, call, atomic, repeat, lookahead, 0));
-							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
-						}
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(13);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (c == '"') goto S2037;
-						if (c == '(') goto S2036;
-						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= ')' && c <= '\uFFFF')) goto S2035;
-						expected = ExpectedSet_DotGram(13);
-						{ state = 2; goto Leave; }
-					}
-
-					S2035:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(12);
-							{ state = 2; goto Leave; }
-						}
-						c = text[p];
-						if (!(!(c == '\n' || c == '\r' || (c >= '"' && c <= '#') || c == '(')))
-						{
-							expected = ExpectedSet_DotGram(12);
-							{ state = 2; goto Leave; }
-						}
-						p++;
-						goto S2033;
-					}
-
-					S2036:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 2033, p, call, atomic, repeat, lookahead, 0, -1));
-						call = callIndex;
-						{ state = 874; goto Leave; }
-					}
-
-					S2037:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '"')
-						{
-							expected = ExpectedSet_DotGram(7);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-					}
-
-					S2038:
-					{
-						turn0 = p;
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(11);
-							goto S2040;
-						}
-						c = text[p];
-						if (c == '\\') goto S2045;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S2044;
-						expected = ExpectedSet_DotGram(11);
-					}
-
-					S2040:
-					{
-						if (p > turn0 && lookahead < 0)
-						{
-							if (p > failure.Position)
-							{
-								failure.Position = p;
-								failure.Expected = expected;
-								failure.ExpectedMore?.Clear();
-							}
-							if (p > reach)
-								reach = p;
-							if (p > reach0)
-								reach0 = p;
-						}
-						p = turn0;
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c == '"')) goto S2043;
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2043, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '"')
-						{
-							expected = ExpectedSet_DotGram(7);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-						goto S2033;
-					}
-
-					S2043:
-					{
-						var scanned = Scan_DotGram_eof(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(2);
-							{ state = 2; goto Leave; }
-						}
-						p = scanned;
-						goto S2033;
-					}
-
-					S2044:
-					{
-						if ((uint)p >= (uint)text.Length)
-						{
-							expected = ExpectedSet_DotGram(10);
-							goto S2040;
-						}
-						c = text[p];
-						if (!(!(c == '"' || c == '\\')))
-						{
-							expected = ExpectedSet_DotGram(10);
-							goto S2040;
-						}
-						p++;
-						goto S2038;
-					}
-
-					S2045:
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '\\')
-						{
-							expected = ExpectedSet_DotGram(9);
-							goto S2040;
-						}
-						p += 1;
-					}
-
-					{
-						var scanned = Scan_DotGram_any(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(8);
-							goto S2040;
-						}
-						p = scanned;
-						goto S2038;
-					}
-
-					S2047:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var finished = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
-						var previousRepeat = finished.RepeatIndex;
-						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
-						repeat = previousRepeat;
-						lookahead = finished.LookaheadIndex;
-						goto S2031;
-					}
-
-					S2048:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 8 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 6, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 1, p, call, atomic, repeat, lookahead, 0));
-						{ state = 0; goto Leave; }
-					}
-
-					S2050:
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 2052, p, call, atomic, repeat, lookahead, 0, 7));
-						call = callIndex;
-					}
-
-					{
-						if ((uint)p >= (uint)text.Length || text[p] != '-')
-						{
-							expected = ExpectedSet_DotGram(21);
-							{ state = 2; goto Leave; }
-						}
-						p += 1;
-						{ state = 0; goto Leave; }
-					}
-
-					S2052:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 7 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 4, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						p = Scan_DotGram_trivia(text, p);
-					}
-
-					{
-						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 2055, p, call, atomic, repeat, lookahead, 0, 9));
-						call = callIndex;
-						{ state = 22; goto Leave; }
-					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart71_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 2055: goto S2055;
-						case 2057: goto S2057;
-						case 2061: goto S2061;
-						case 2062: goto S2062;
-						case 2065: goto S2065;
-						case 2068: goto S2068;
-						case 2070: goto S2070;
-						case 2074: goto S2074;
-						case 2077: goto S2077;
-					}
-					goto Leave;
-
-					S2055:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 9 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 5, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						entries.Add(new ParserEntry(ParserEntry.Construct, 0, p, call, atomic, repeat, lookahead, 0));
-						{ state = 0; goto Leave; }
-					}
-
-					S2057:
-					{
-						var capturedCall = completedCall;
-						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 6 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 3, capturedCall, call, atomic, repeat, lookahead, p));
-					}
-
-					{
-						p = Scan_DotGram_trivia(text, p);
-					}
-
-					{
-						var atomicIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
-						atomic = atomicIndex;
-					}
-
-					{
-						var runStart = p;
-						while (true)
-						{
-							if ((uint)p >= (uint)text.Length) break;
-							c = text[p];
-							if (!((c == '\t' || c == ' '))) break;
-							p++;
-						}
-						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 2061, runStart, call, atomic, repeat, lookahead, p));
-					}
-
-					S2061:
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (c == '#') { state = 2082; goto Leave; }
-						}
-					}
-
-					S2062:
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c == '\n' || c == '\r')) { state = 2079; goto Leave; }
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2079, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c == '\r')) { state = 2078; goto Leave; }
-						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2078, p, call, atomic, repeat, lookahead, 0));
-					}
-
-					{
-						if (text.Length - p < 2)
-						{
-							p = RecognizeRanOut_DotGram(text, p, "\r\n", false, lookahead < 0, negating == 0, ref failure);
-							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(5) : RecognizeUnrecorded_DotGram;
-							{ state = 2; goto Leave; }
-						}
-						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 2), global::System.MemoryExtensions.AsSpan("\r\n")))
-						{
-							if (lookahead < 0)
-							{
-								if (text[p] == '\r')
-									p += 1;
-							}
-							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(5) : RecognizeUnrecorded_DotGram;
-							{ state = 2; goto Leave; }
-						}
-						p += 2;
-					}
-
-					S2065:
-					{
-						var atomicIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
-						atomic = atomicIndex;
-					}
-
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S2069;
-						}
-					}
-
-					S2067:
-					{
-						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
-						var boundary = entries[atomic];
-						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
-						entries.RemoveRange(atomic, entries.Count - atomic);
-						atomic = boundary.AtomicIndex;
-						repeat = boundary.RepeatIndex;
-						lookahead = boundary.LookaheadIndex;
-					}
-
-					S2068:
-					{
-						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
-						var boundary = entries[atomic];
-						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
-						entries.RemoveRange(atomic, entries.Count - atomic);
-						atomic = boundary.AtomicIndex;
-						repeat = boundary.RepeatIndex;
-						lookahead = boundary.LookaheadIndex;
-						{ state = 0; goto Leave; }
+						goto S2063;
 					}
 
 					S2069:
@@ -27721,31 +27719,8 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						goto S2067;
+						{ state = 2058; goto Leave; }
 					}
-
-					Leave:
-					return state;
-				}
-
-				int RecognizePart72_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 2078: goto S2078;
-						case 2079: goto S2079;
-						case 2082: goto S2082;
-						case 2086: goto S2086;
-						case 2087: goto S2087;
-						case 2088: goto S2088;
-						case 2090: goto S2090;
-						case 2091: goto S2091;
-						case 2095: goto S2095;
-						case 2097: goto S2097;
-						case 2099: goto S2099;
-						case 2100: goto S2100;
-					}
-					goto Leave;
 
 					S2078:
 					{
@@ -27761,46 +27736,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						{ state = 2065; goto Leave; }
+						{ state = 2056; goto Leave; }
 					}
 
 					S2079:
-					{
-						turn0 = p;
-					}
-
-					{
-						var scanned = Scan_DotGram_eof(text, p);
-						if (scanned < 0)
-						{
-							p = -1 - scanned;
-							expected = ExpectedSet_DotGram(2);
-							{ state = 81; goto Leave; }
-						}
-						p = scanned;
-					}
-
-					{
-						p = turn0;
-						{ state = 2068; goto Leave; }
-					}
-
-					S2082:
-					{
-						var repeatIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
-						repeat = repeatIndex;
-					}
-
-					S2083:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var repeating = entries[repeat];
-						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) goto S2087;
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2087, p, call, atomic, repeat, lookahead, 0));
-					}
-
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -27810,25 +27749,24 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
+					S2080:
 					{
-						var runStart = p;
-						var stopFound = global::System.MemoryExtensions.IndexOfAny(text.Slice(p), '\n', '\r');
-						var stop = stopFound < 0 ? -1 : p + stopFound;
-						p = stop < 0 ? text.Length : stop;
-						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 2086, runStart, call, atomic, repeat, lookahead, p));
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(19) : RecognizeUnrecorded_DotGram;
+							{ state = 2054; goto Leave; }
+						}
+						c = text[p];
+						if (!(!(c == '\n' || c == '\r')))
+						{
+							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(19) : RecognizeUnrecorded_DotGram;
+							{ state = 2054; goto Leave; }
+						}
+						p++;
+						goto S2080;
 					}
 
-					S2086:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var repeated = entries[repeat];
-						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
-						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						goto S2083;
-					}
-
-					S2087:
+					S2081:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -27837,49 +27775,86 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 2062; goto Leave; }
+						{ state = 2042; goto Leave; }
 					}
 
-					S2088:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart72_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 2082: goto S2082;
+						case 2083: goto S2083;
+						case 2085: goto S2085;
+						case 2094: goto S2094;
+						case 2104: goto S2104;
+						case 2108: goto S2108;
+						case 2109: goto S2109;
+						case 2111: goto S2111;
+						case 2113: goto S2113;
+					}
+					goto Leave;
+
+					S2082:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var finished = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
+						var previousRepeat = finished.RepeatIndex;
+						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
+						repeat = previousRepeat;
+						lookahead = finished.LookaheadIndex;
+						{ state = 0; goto Leave; }
+					}
+
+					S2083:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
-						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 4 && entries[capturedCall].Value == p);
-						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 2, capturedCall, call, atomic, repeat, lookahead, p));
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 9 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 7, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
 					{
-						for (var choiceAt = entries.Count - 1; choiceAt > repeat; choiceAt--)
+						entries.Add(new ParserEntry(ParserEntry.Construct, 2, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S2085:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 2109, p, call, atomic, repeat, lookahead, 0, 8));
+						call = callIndex;
+					}
+
+					{
+						capture8 = p;
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
 						{
-							var choice = entries[choiceAt];
-							if (choice.Kind == ParserEntry.Choice)
-								entries[choiceAt] = new ParserEntry(ParserEntry.Dead, choice.State, choice.Position, choice.CallIndex, choice.AtomicIndex, choice.RepeatIndex, choice.LookaheadIndex, choice.Value, choice.RuleIndex);
-							if (choice.RepeatIndex == repeat && choice.State == 2090 && (choice.Kind == ParserEntry.Choice || choice.Kind == ParserEntry.Dead || choice.Kind == ParserEntry.PendingRecovery)) break;
+							expected = ExpectedSet_DotGram(22);
+							{ state = 2; goto Leave; }
 						}
-						var acceptedRepeat = entries[repeat];
-						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, acceptedRepeat.Position, acceptedRepeat.CallIndex, acceptedRepeat.AtomicIndex, acceptedRepeat.RepeatIndex, acceptedRepeat.LookaheadIndex, acceptedRepeat.Value + 1);
-						{ state = 15; goto Leave; }
-					}
-
-					S2090:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						if ((uint)p >= (uint)text.Length) { expected = null; { state = 2; goto Leave; } }
-						expecting0 = Expecting_DotGram(ref failure, reach0, stood0, tied0);
-						entries.Add(new ParserEntry(ParserEntry.PendingRecovery, 2090, p, call, reach0, repeat, lookahead, 0));
-					}
-
-					S2091:
-					{
-						if ((uint)p >= (uint)text.Length) { state = 2109; goto Leave; }
-						syncFrom = p;
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2196, p, call, atomic, repeat, lookahead, 0));
+						c = text[p];
+						if (!((c == '&' || c == '|')))
+						{
+							expected = ExpectedSet_DotGram(22);
+							{ state = 2; goto Leave; }
+						}
+						p++;
 					}
 
 					{
-						var atomicIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
-						atomic = atomicIndex;
+						entries.Add(new ParserEntry(ParserEntry.Capture, 8, capture8, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						p = Scan_DotGram_trivia(text, p);
 					}
 
 					{
@@ -27892,11 +27867,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '\uFFFF')) { state = 2180; goto Leave; }
+							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '\uFFFF')) goto S2093;
 						}
 					}
 
-					S2095:
+					S2092:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -27905,17 +27880,288 @@ namespace AspectGenerator.FilterV2
 						atomic = boundary.AtomicIndex;
 						repeat = boundary.RepeatIndex;
 						lookahead = boundary.LookaheadIndex;
+						{ state = 0; goto Leave; }
+					}
+
+					S2093:
+					{
+						var repeatIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
+						repeat = repeatIndex;
+					}
+
+					S2094:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeating = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
+						{
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2108, p, call, atomic, repeat, lookahead, 0));
+							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
+						}
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(13);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (c == '"') goto S2098;
+						if (c == '(') goto S2097;
+						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= ')' && c <= '\uFFFF')) goto S2096;
+						expected = ExpectedSet_DotGram(13);
+						{ state = 2; goto Leave; }
+					}
+
+					S2096:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(12);
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (!(!(c == '\n' || c == '\r' || (c >= '"' && c <= '#') || c == '(')))
+						{
+							expected = ExpectedSet_DotGram(12);
+							{ state = 2; goto Leave; }
+						}
+						p++;
+						goto S2094;
+					}
+
+					S2097:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 2094, p, call, atomic, repeat, lookahead, 0, -1));
+						call = callIndex;
+						{ state = 869; goto Leave; }
+					}
+
+					S2098:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					S2099:
+					{
+						turn0 = p;
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(11);
+							goto S2101;
+						}
+						c = text[p];
+						if (c == '\\') goto S2106;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S2105;
+						expected = ExpectedSet_DotGram(11);
+					}
+
+					S2101:
+					{
+						if (p > turn0 && lookahead < 0)
+						{
+							if (p > failure.Position)
+							{
+								failure.Position = p;
+								failure.Expected = expected;
+								failure.ExpectedMore?.Clear();
+							}
+							if (p > reach)
+								reach = p;
+							if (p > reach0)
+								reach0 = p;
+						}
+						p = turn0;
 					}
 
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 2129; goto Leave; }
+							if (!(c == '"')) goto S2104;
 						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2104, p, call, atomic, repeat, lookahead, 0));
 					}
 
-					S2097:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '"')
+						{
+							expected = ExpectedSet_DotGram(7);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+						goto S2094;
+					}
+
+					S2104:
+					{
+						var scanned = Scan_DotGram_eof(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(2);
+							{ state = 2; goto Leave; }
+						}
+						p = scanned;
+						goto S2094;
+					}
+
+					S2105:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S2101;
+						}
+						c = text[p];
+						if (!(!(c == '"' || c == '\\')))
+						{
+							expected = ExpectedSet_DotGram(10);
+							goto S2101;
+						}
+						p++;
+						goto S2099;
+					}
+
+					S2106:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '\\')
+						{
+							expected = ExpectedSet_DotGram(9);
+							goto S2101;
+						}
+						p += 1;
+					}
+
+					{
+						var scanned = Scan_DotGram_any(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(8);
+							goto S2101;
+						}
+						p = scanned;
+						goto S2099;
+					}
+
+					S2108:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var finished = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
+						var previousRepeat = finished.RepeatIndex;
+						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
+						repeat = previousRepeat;
+						lookahead = finished.LookaheadIndex;
+						goto S2092;
+					}
+
+					S2109:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 8 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 6, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 1, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S2111:
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 2113, p, call, atomic, repeat, lookahead, 0, 7));
+						call = callIndex;
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '-')
+						{
+							expected = ExpectedSet_DotGram(21);
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+						{ state = 0; goto Leave; }
+					}
+
+					S2113:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 7 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 4, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						p = Scan_DotGram_trivia(text, p);
+					}
+
+					{
+						var callIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Call, 2116, p, call, atomic, repeat, lookahead, 0, 9));
+						call = callIndex;
+						{ state = 22; goto Leave; }
+					}
+
+					Leave:
+					return state;
+				}
+
+				int RecognizePart73_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 2116: goto S2116;
+						case 2118: goto S2118;
+						case 2122: goto S2122;
+						case 2123: goto S2123;
+						case 2126: goto S2126;
+						case 2129: goto S2129;
+						case 2131: goto S2131;
+						case 2135: goto S2135;
+						case 2138: goto S2138;
+					}
+					goto Leave;
+
+					S2116:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 9 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 5, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						entries.Add(new ParserEntry(ParserEntry.Construct, 0, p, call, atomic, repeat, lookahead, 0));
+						{ state = 0; goto Leave; }
+					}
+
+					S2118:
+					{
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 6 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 3, capturedCall, call, atomic, repeat, lookahead, p));
+					}
+
+					{
+						p = Scan_DotGram_trivia(text, p);
+					}
+
 					{
 						var atomicIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
@@ -27932,35 +28178,35 @@ namespace AspectGenerator.FilterV2
 							p++;
 						}
 						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 2099, runStart, call, atomic, repeat, lookahead, p));
+							entries.Add(new ParserEntry(ParserEntry.Run, 2122, runStart, call, atomic, repeat, lookahead, p));
 					}
 
-					S2099:
+					S2122:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c == '#') { state = 2123; goto Leave; }
+							if (c == '#') { state = 2143; goto Leave; }
 						}
 					}
 
-					S2100:
+					S2123:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\n' || c == '\r')) { state = 2120; goto Leave; }
+							if (!(c == '\n' || c == '\r')) { state = 2140; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2120, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2140, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) { state = 2119; goto Leave; }
+							if (!(c == '\r')) { state = 2139; goto Leave; }
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2119, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2139, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -27981,29 +28227,9 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 2;
-						{ state = 2103; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart73_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 2103: goto S2103;
-						case 2109: goto S2109;
-						case 2111: goto S2111;
-						case 2115: goto S2115;
-						case 2118: goto S2118;
-						case 2119: goto S2119;
-						case 2120: goto S2120;
-						case 2123: goto S2123;
-					}
-					goto Leave;
-
-					S2103:
+					S2126:
 					{
 						var atomicIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
@@ -28014,11 +28240,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S2110;
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S2130;
 						}
 					}
 
-					S2105:
+					S2128:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -28029,7 +28255,7 @@ namespace AspectGenerator.FilterV2
 						lookahead = boundary.LookaheadIndex;
 					}
 
-					S2106:
+					S2129:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -28038,66 +28264,17 @@ namespace AspectGenerator.FilterV2
 						atomic = boundary.AtomicIndex;
 						repeat = boundary.RepeatIndex;
 						lookahead = boundary.LookaheadIndex;
+						{ state = 0; goto Leave; }
 					}
 
-					{
-						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
-						var boundary = entries[atomic];
-						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
-						entries.RemoveRange(atomic, entries.Count - atomic);
-						atomic = boundary.AtomicIndex;
-						repeat = boundary.RepeatIndex;
-						lookahead = boundary.LookaheadIndex;
-					}
-
-					{
-						if (p <= syncFrom) { expected = null; { state = 2; goto Leave; } }
-					}
-
-					S2109:
-					{
-						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
-						var recoveryFrom = p;
-						var recoveryReach = p;
-						var recoveryTo = p;
-						var recoveryBoundary = false;
-						for (var recoveryAt = entries.Count - 1; recoveryAt > repeat; recoveryAt--)
-						{
-							var candidate = entries[recoveryAt];
-							if (candidate.Kind == ParserEntry.PendingRecovery && candidate.State == 2090)
-							{
-								recoveryFrom = candidate.Position;
-								recoveryReach = candidate.AtomicIndex;
-								break;
-							}
-							if (!recoveryBoundary && candidate.Kind == ParserEntry.Choice && candidate.State == 2196)
-							{
-								recoveryTo = candidate.Position;
-								recoveryBoundary = true;
-							}
-						}
-						for (var choiceAt = entries.Count - 1; choiceAt > repeat; choiceAt--)
-						{
-							var choice = entries[choiceAt];
-							if (choice.Kind == ParserEntry.Choice)
-								entries[choiceAt] = new ParserEntry(ParserEntry.Dead, choice.State, choice.Position, choice.CallIndex, choice.AtomicIndex, choice.RepeatIndex, choice.LookaheadIndex, choice.Value, choice.RuleIndex);
-							if (choice.RepeatIndex == repeat && choice.State == 2090 && (choice.Kind == ParserEntry.Choice || choice.Kind == ParserEntry.Dead || choice.Kind == ParserEntry.PendingRecovery)) break;
-						}
-						(parser.Expectations ??= new global::System.Collections.Generic.Dictionary<int, string[]?>())[entries.Count] = expecting0;
-						entries.Add(new ParserEntry(ParserEntry.Recovery, 0, recoveryFrom, call, recoveryReach, repeat, lookahead, recoveryTo, entries[repeat].Value));
-						var recoveredRepeat = entries[repeat];
-						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, recoveredRepeat.Position, recoveredRepeat.CallIndex, recoveredRepeat.AtomicIndex, recoveredRepeat.RepeatIndex, recoveredRepeat.LookaheadIndex, recoveredRepeat.Value + 1);
-						{ state = 15; goto Leave; }
-					}
-
-					S2110:
+					S2130:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S2111:
+					S2131:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -28122,7 +28299,7 @@ namespace AspectGenerator.FilterV2
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2118, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2138, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -28134,21 +28311,21 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '\t' || c == ' ') { p++; goto S2111; }
-						if (c == '#') goto S2116;
-						if (c == '\n' || c == '\r') goto S2113;
+						if (c == '\t' || c == ' ') { p++; goto S2131; }
+						if (c == '#') goto S2136;
+						if (c == '\n' || c == '\r') goto S2133;
 						expected = ExpectedSet_DotGram(6);
 						{ state = 2; goto Leave; }
 					}
 
-					S2113:
+					S2133:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) goto S2115;
+							if (!(c == '\r')) goto S2135;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2115, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2135, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -28169,10 +28346,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 2;
-						goto S2111;
+						goto S2131;
 					}
 
-					S2115:
+					S2135:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -28186,10 +28363,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S2111;
+						goto S2131;
 					}
 
-					S2116:
+					S2136:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -28205,11 +28382,11 @@ namespace AspectGenerator.FilterV2
 						var stop = stopFound < 0 ? -1 : p + stopFound;
 						p = stop < 0 ? text.Length : stop;
 						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 2111, runStart, call, atomic, repeat, lookahead, p));
-						goto S2111;
+							entries.Add(new ParserEntry(ParserEntry.Run, 2131, runStart, call, atomic, repeat, lookahead, p));
+						goto S2131;
 					}
 
-					S2118:
+					S2138:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -28218,10 +28395,33 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						goto S2105;
+						goto S2128;
 					}
 
-					S2119:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart74_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 2139: goto S2139;
+						case 2140: goto S2140;
+						case 2143: goto S2143;
+						case 2147: goto S2147;
+						case 2148: goto S2148;
+						case 2149: goto S2149;
+						case 2151: goto S2151;
+						case 2152: goto S2152;
+						case 2156: goto S2156;
+						case 2158: goto S2158;
+						case 2160: goto S2160;
+						case 2161: goto S2161;
+					}
+					goto Leave;
+
+					S2139:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -28235,10 +28435,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S2103;
+						{ state = 2126; goto Leave; }
 					}
 
-					S2120:
+					S2140:
 					{
 						turn0 = p;
 					}
@@ -28256,45 +28456,23 @@ namespace AspectGenerator.FilterV2
 
 					{
 						p = turn0;
-						goto S2106;
+						{ state = 2129; goto Leave; }
 					}
 
-					S2123:
+					S2143:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
-						{ state = 2124; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart74_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 2124: goto S2124;
-						case 2127: goto S2127;
-						case 2128: goto S2128;
-						case 2129: goto S2129;
-						case 2134: goto S2134;
-						case 2136: goto S2136;
-						case 2138: goto S2138;
-						case 2143: goto S2143;
-						case 2148: goto S2148;
-						case 2150: goto S2150;
-					}
-					goto Leave;
-
-					S2124:
+					S2144:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) goto S2128;
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2128, p, call, atomic, repeat, lookahead, 0));
+						if (repeating.Value >= 1) goto S2148;
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2148, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -28312,19 +28490,19 @@ namespace AspectGenerator.FilterV2
 						var stop = stopFound < 0 ? -1 : p + stopFound;
 						p = stop < 0 ? text.Length : stop;
 						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 2127, runStart, call, atomic, repeat, lookahead, p));
+							entries.Add(new ParserEntry(ParserEntry.Run, 2147, runStart, call, atomic, repeat, lookahead, p));
 					}
 
-					S2127:
+					S2147:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeated = entries[repeat];
 						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
 						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						goto S2124;
+						goto S2144;
 					}
 
-					S2128:
+					S2148:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -28333,19 +28511,43 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 2100; goto Leave; }
+						{ state = 2123; goto Leave; }
 					}
 
-					S2129:
+					S2149:
 					{
-						var repeatIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
-						repeat = repeatIndex;
+						var capturedCall = completedCall;
+						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
+						global::System.Diagnostics.Debug.Assert(entries[capturedCall].Kind == ParserEntry.Completed && entries[capturedCall].CallIndex == call && entries[capturedCall].RuleIndex == 4 && entries[capturedCall].Value == p);
+						entries.Add(new ParserEntry(ParserEntry.RuleCapture, 2, capturedCall, call, atomic, repeat, lookahead, p));
 					}
 
-					S2130:
 					{
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2179, p, call, atomic, repeat, lookahead, 0));
+						for (var choiceAt = entries.Count - 1; choiceAt > repeat; choiceAt--)
+						{
+							var choice = entries[choiceAt];
+							if (choice.Kind == ParserEntry.Choice)
+								entries[choiceAt] = new ParserEntry(ParserEntry.Dead, choice.State, choice.Position, choice.CallIndex, choice.AtomicIndex, choice.RepeatIndex, choice.LookaheadIndex, choice.Value, choice.RuleIndex);
+							if (choice.RepeatIndex == repeat && choice.State == 2151 && (choice.Kind == ParserEntry.Choice || choice.Kind == ParserEntry.Dead || choice.Kind == ParserEntry.PendingRecovery)) break;
+						}
+						var acceptedRepeat = entries[repeat];
+						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, acceptedRepeat.Position, acceptedRepeat.CallIndex, acceptedRepeat.AtomicIndex, acceptedRepeat.RepeatIndex, acceptedRepeat.LookaheadIndex, acceptedRepeat.Value + 1);
+						{ state = 15; goto Leave; }
+					}
+
+					S2151:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						if ((uint)p >= (uint)text.Length) { expected = null; { state = 2; goto Leave; } }
+						expecting0 = Expecting_DotGram(ref failure, reach0, stood0, tied0);
+						entries.Add(new ParserEntry(ParserEntry.PendingRecovery, 2151, p, call, reach0, repeat, lookahead, 0));
+					}
+
+					S2152:
+					{
+						if ((uint)p >= (uint)text.Length) { state = 2170; goto Leave; }
+						syncFrom = p;
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2257, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -28354,38 +28556,273 @@ namespace AspectGenerator.FilterV2
 						atomic = atomicIndex;
 					}
 
-					S2132:
+					{
+						var atomicIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
+						atomic = atomicIndex;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '\uFFFF')) { state = 2241; goto Leave; }
+						}
+					}
+
+					S2156:
+					{
+						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
+						var boundary = entries[atomic];
+						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
+						entries.RemoveRange(atomic, entries.Count - atomic);
+						atomic = boundary.AtomicIndex;
+						repeat = boundary.RepeatIndex;
+						lookahead = boundary.LookaheadIndex;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 2190; goto Leave; }
+						}
+					}
+
+					S2158:
+					{
+						var atomicIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
+						atomic = atomicIndex;
+					}
+
+					{
+						var runStart = p;
+						while (true)
+						{
+							if ((uint)p >= (uint)text.Length) break;
+							c = text[p];
+							if (!((c == '\t' || c == ' '))) break;
+							p++;
+						}
+						if (p > runStart)
+							entries.Add(new ParserEntry(ParserEntry.Run, 2160, runStart, call, atomic, repeat, lookahead, p));
+					}
+
+					S2160:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (c == '#') { state = 2184; goto Leave; }
+						}
+					}
+
+					S2161:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c == '\n' || c == '\r')) { state = 2181; goto Leave; }
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2181, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c == '\r')) { state = 2180; goto Leave; }
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2180, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if (text.Length - p < 2)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "\r\n", false, lookahead < 0, negating == 0, ref failure);
+							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(5) : RecognizeUnrecorded_DotGram;
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 2), global::System.MemoryExtensions.AsSpan("\r\n")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == '\r')
+									p += 1;
+							}
+							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(5) : RecognizeUnrecorded_DotGram;
+							{ state = 2; goto Leave; }
+						}
+						p += 2;
+						{ state = 2164; goto Leave; }
+					}
+
+					Leave:
+					return state;
+				}
+
+				int RecognizePart75_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 2164: goto S2164;
+						case 2170: goto S2170;
+						case 2172: goto S2172;
+						case 2176: goto S2176;
+						case 2179: goto S2179;
+						case 2180: goto S2180;
+						case 2181: goto S2181;
+						case 2184: goto S2184;
+						case 2188: goto S2188;
+						case 2189: goto S2189;
+					}
+					goto Leave;
+
+					S2164:
+					{
+						var atomicIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
+						atomic = atomicIndex;
+					}
+
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S2171;
+						}
+					}
+
+					S2166:
+					{
+						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
+						var boundary = entries[atomic];
+						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
+						entries.RemoveRange(atomic, entries.Count - atomic);
+						atomic = boundary.AtomicIndex;
+						repeat = boundary.RepeatIndex;
+						lookahead = boundary.LookaheadIndex;
+					}
+
+					S2167:
+					{
+						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
+						var boundary = entries[atomic];
+						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
+						entries.RemoveRange(atomic, entries.Count - atomic);
+						atomic = boundary.AtomicIndex;
+						repeat = boundary.RepeatIndex;
+						lookahead = boundary.LookaheadIndex;
+					}
+
+					{
+						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
+						var boundary = entries[atomic];
+						global::System.Diagnostics.Debug.Assert(boundary.Kind == ParserEntry.Atomic);
+						entries.RemoveRange(atomic, entries.Count - atomic);
+						atomic = boundary.AtomicIndex;
+						repeat = boundary.RepeatIndex;
+						lookahead = boundary.LookaheadIndex;
+					}
+
+					{
+						if (p <= syncFrom) { expected = null; { state = 2; goto Leave; } }
+					}
+
+					S2170:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var recoveryFrom = p;
+						var recoveryReach = p;
+						var recoveryTo = p;
+						var recoveryBoundary = false;
+						for (var recoveryAt = entries.Count - 1; recoveryAt > repeat; recoveryAt--)
+						{
+							var candidate = entries[recoveryAt];
+							if (candidate.Kind == ParserEntry.PendingRecovery && candidate.State == 2151)
+							{
+								recoveryFrom = candidate.Position;
+								recoveryReach = candidate.AtomicIndex;
+								break;
+							}
+							if (!recoveryBoundary && candidate.Kind == ParserEntry.Choice && candidate.State == 2257)
+							{
+								recoveryTo = candidate.Position;
+								recoveryBoundary = true;
+							}
+						}
+						for (var choiceAt = entries.Count - 1; choiceAt > repeat; choiceAt--)
+						{
+							var choice = entries[choiceAt];
+							if (choice.Kind == ParserEntry.Choice)
+								entries[choiceAt] = new ParserEntry(ParserEntry.Dead, choice.State, choice.Position, choice.CallIndex, choice.AtomicIndex, choice.RepeatIndex, choice.LookaheadIndex, choice.Value, choice.RuleIndex);
+							if (choice.RepeatIndex == repeat && choice.State == 2151 && (choice.Kind == ParserEntry.Choice || choice.Kind == ParserEntry.Dead || choice.Kind == ParserEntry.PendingRecovery)) break;
+						}
+						(parser.Expectations ??= new global::System.Collections.Generic.Dictionary<int, string[]?>())[entries.Count] = expecting0;
+						entries.Add(new ParserEntry(ParserEntry.Recovery, 0, recoveryFrom, call, recoveryReach, repeat, lookahead, recoveryTo, entries[repeat].Value));
+						var recoveredRepeat = entries[repeat];
+						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, recoveredRepeat.Position, recoveredRepeat.CallIndex, recoveredRepeat.AtomicIndex, recoveredRepeat.RepeatIndex, recoveredRepeat.LookaheadIndex, recoveredRepeat.Value + 1);
+						{ state = 15; goto Leave; }
+					}
+
+					S2171:
+					{
+						var repeatIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
+						repeat = repeatIndex;
+					}
+
+					S2172:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (c == '\t' || c == ' ')
+							{
+								var untilEnd = text.Length - 1;
+
+								if (p < untilEnd)
+								{
+									p++;
+									while (p < untilEnd)
+									{
+										c = text[p];
+										if (!(c == '\t' || c == ' ')) break;
+										p++;
+									}
+								}
+							}
+						}
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeating = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
+						{
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2179, p, call, atomic, repeat, lookahead, 0));
+							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
+						}
+					}
+
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
-							expected = ExpectedSet_DotGram(0);
-							goto S2133;
+							expected = ExpectedSet_DotGram(6);
+							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (!((c == '\t' || c == ' ')))
-						{
-							expected = ExpectedSet_DotGram(0);
-							goto S2133;
-						}
-						p++;
-						goto S2132;
+						if (c == '\t' || c == ' ') { p++; goto S2172; }
+						if (c == '#') goto S2177;
+						if (c == '\n' || c == '\r') goto S2174;
+						expected = ExpectedSet_DotGram(6);
+						{ state = 2; goto Leave; }
 					}
 
-					S2133:
+					S2174:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c == '#') { state = 2177; goto Leave; }
-						}
-					}
-
-					S2134:
-					{
-						if ((uint)p < (uint)text.Length)
-						{
-							c = text[p];
-							if (!(c == '\r')) { state = 2176; goto Leave; }
+							if (!(c == '\r')) goto S2176;
 						}
 						entries.Add(new ParserEntry(ParserEntry.Choice, 2176, p, call, atomic, repeat, lookahead, 0));
 					}
@@ -28408,9 +28845,244 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 2;
+						goto S2172;
 					}
 
-					S2136:
+					S2176:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(4) : RecognizeUnrecorded_DotGram;
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (!((c == '\n' || c == '\r')))
+						{
+							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(4) : RecognizeUnrecorded_DotGram;
+							{ state = 2; goto Leave; }
+						}
+						p++;
+						goto S2172;
+					}
+
+					S2177:
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '#')
+						{
+							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(3) : RecognizeUnrecorded_DotGram;
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					{
+						var runStart = p;
+						var stopFound = global::System.MemoryExtensions.IndexOfAny(text.Slice(p), '\n', '\r');
+						var stop = stopFound < 0 ? -1 : p + stopFound;
+						p = stop < 0 ? text.Length : stop;
+						if (p > runStart)
+							entries.Add(new ParserEntry(ParserEntry.Run, 2172, runStart, call, atomic, repeat, lookahead, p));
+						goto S2172;
+					}
+
+					S2179:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var finished = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
+						var previousRepeat = finished.RepeatIndex;
+						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
+						repeat = previousRepeat;
+						lookahead = finished.LookaheadIndex;
+						goto S2166;
+					}
+
+					S2180:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(4) : RecognizeUnrecorded_DotGram;
+							{ state = 2; goto Leave; }
+						}
+						c = text[p];
+						if (!((c == '\n' || c == '\r')))
+						{
+							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(4) : RecognizeUnrecorded_DotGram;
+							{ state = 2; goto Leave; }
+						}
+						p++;
+						goto S2164;
+					}
+
+					S2181:
+					{
+						turn0 = p;
+					}
+
+					{
+						var scanned = Scan_DotGram_eof(text, p);
+						if (scanned < 0)
+						{
+							p = -1 - scanned;
+							expected = ExpectedSet_DotGram(2);
+							{ state = 81; goto Leave; }
+						}
+						p = scanned;
+					}
+
+					{
+						p = turn0;
+						goto S2167;
+					}
+
+					S2184:
+					{
+						var repeatIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
+						repeat = repeatIndex;
+					}
+
+					S2185:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeating = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
+						if (repeating.Value >= 1) goto S2189;
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2189, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if ((uint)p >= (uint)text.Length || text[p] != '#')
+						{
+							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(3) : RecognizeUnrecorded_DotGram;
+							{ state = 2; goto Leave; }
+						}
+						p += 1;
+					}
+
+					{
+						var runStart = p;
+						var stopFound = global::System.MemoryExtensions.IndexOfAny(text.Slice(p), '\n', '\r');
+						var stop = stopFound < 0 ? -1 : p + stopFound;
+						p = stop < 0 ? text.Length : stop;
+						if (p > runStart)
+							entries.Add(new ParserEntry(ParserEntry.Run, 2188, runStart, call, atomic, repeat, lookahead, p));
+					}
+
+					S2188:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var repeated = entries[repeat];
+						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
+						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
+						goto S2185;
+					}
+
+					S2189:
+					{
+						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
+						var finished = entries[repeat];
+						global::System.Diagnostics.Debug.Assert(finished.Kind == ParserEntry.Repeat);
+						var previousRepeat = finished.RepeatIndex;
+						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
+						repeat = previousRepeat;
+						lookahead = finished.LookaheadIndex;
+						{ state = 2161; goto Leave; }
+					}
+
+					Leave:
+					return state;
+				}
+
+				int RecognizePart76_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 2190: goto S2190;
+						case 2195: goto S2195;
+						case 2197: goto S2197;
+						case 2199: goto S2199;
+						case 2204: goto S2204;
+						case 2209: goto S2209;
+						case 2211: goto S2211;
+					}
+					goto Leave;
+
+					S2190:
+					{
+						var repeatIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
+						repeat = repeatIndex;
+					}
+
+					S2191:
+					{
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2240, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						var atomicIndex = entries.Count;
+						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
+						atomic = atomicIndex;
+					}
+
+					S2193:
+					{
+						if ((uint)p >= (uint)text.Length)
+						{
+							expected = ExpectedSet_DotGram(0);
+							goto S2194;
+						}
+						c = text[p];
+						if (!((c == '\t' || c == ' ')))
+						{
+							expected = ExpectedSet_DotGram(0);
+							goto S2194;
+						}
+						p++;
+						goto S2193;
+					}
+
+					S2194:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (c == '#') { state = 2238; goto Leave; }
+						}
+					}
+
+					S2195:
+					{
+						if ((uint)p < (uint)text.Length)
+						{
+							c = text[p];
+							if (!(c == '\r')) { state = 2237; goto Leave; }
+						}
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2237, p, call, atomic, repeat, lookahead, 0));
+					}
+
+					{
+						if (text.Length - p < 2)
+						{
+							p = RecognizeRanOut_DotGram(text, p, "\r\n", false, lookahead < 0, negating == 0, ref failure);
+							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(5) : RecognizeUnrecorded_DotGram;
+							{ state = 2; goto Leave; }
+						}
+						if (!global::System.MemoryExtensions.SequenceEqual(text.Slice(p, 2), global::System.MemoryExtensions.AsSpan("\r\n")))
+						{
+							if (lookahead < 0)
+							{
+								if (text[p] == '\r')
+									p += 1;
+							}
+							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(5) : RecognizeUnrecorded_DotGram;
+							{ state = 2; goto Leave; }
+						}
+						p += 2;
+					}
+
+					S2197:
 					{
 						var atomicIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Atomic, 0, p, call, atomic, repeat, lookahead, 0));
@@ -28421,11 +29093,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 2167; goto Leave; }
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 2228; goto Leave; }
 						}
 					}
 
-					S2138:
+					S2199:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -28447,13 +29119,13 @@ namespace AspectGenerator.FilterV2
 							{ state = 81; goto Leave; }
 						}
 						c = text[p];
-						if (c == 'a') { state = 2165; goto Leave; }
-						if (c == 'o') goto S2141;
+						if (c == 'a') { state = 2226; goto Leave; }
+						if (c == 'o') goto S2202;
 						expected = ExpectedSet_DotGram(18);
 						{ state = 81; goto Leave; }
 					}
 
-					S2141:
+					S2202:
 					{
 						if (p > 0)
 						{
@@ -28481,7 +29153,7 @@ namespace AspectGenerator.FilterV2
 						p += 2;
 					}
 
-					S2143:
+					S2204:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -28518,11 +29190,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '\uFFFF')) goto S2149;
+							if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '"') || (c >= '$' && c <= '\uFFFF')) goto S2210;
 						}
 					}
 
-					S2148:
+					S2209:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -28531,23 +29203,23 @@ namespace AspectGenerator.FilterV2
 						atomic = boundary.AtomicIndex;
 						repeat = boundary.RepeatIndex;
 						lookahead = boundary.LookaheadIndex;
-						goto S2130;
+						goto S2191;
 					}
 
-					S2149:
+					S2210:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S2150:
+					S2211:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2164, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2225, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -28559,14 +29231,14 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '"') { state = 2154; goto Leave; }
-						if (c == '(') goto S2153;
-						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= ')' && c <= '\uFFFF')) goto S2152;
+						if (c == '"') goto S2215;
+						if (c == '(') goto S2214;
+						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= ')' && c <= '\uFFFF')) goto S2213;
 						expected = ExpectedSet_DotGram(13);
 						{ state = 2; goto Leave; }
 					}
 
-					S2152:
+					S2213:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -28580,38 +29252,18 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S2150;
+						goto S2211;
 					}
 
-					S2153:
+					S2214:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 2150, p, call, atomic, repeat, lookahead, 0, -1));
+						entries.Add(new ParserEntry(ParserEntry.Call, 2211, p, call, atomic, repeat, lookahead, 0, -1));
 						call = callIndex;
-						{ state = 874; goto Leave; }
+						{ state = 869; goto Leave; }
 					}
 
-					Leave:
-					return state;
-				}
-
-				int RecognizePart75_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
-				{
-					switch (state)
-					{
-						case 2154: goto S2154;
-						case 2160: goto S2160;
-						case 2164: goto S2164;
-						case 2165: goto S2165;
-						case 2167: goto S2167;
-						case 2168: goto S2168;
-						case 2172: goto S2172;
-						case 2175: goto S2175;
-						case 2176: goto S2176;
-					}
-					goto Leave;
-
-					S2154:
+					S2215:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '"')
 						{
@@ -28619,9 +29271,30 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
+						{ state = 2216; goto Leave; }
 					}
 
-					S2155:
+					Leave:
+					return state;
+				}
+
+				int RecognizePart77_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				{
+					switch (state)
+					{
+						case 2216: goto S2216;
+						case 2221: goto S2221;
+						case 2225: goto S2225;
+						case 2226: goto S2226;
+						case 2228: goto S2228;
+						case 2229: goto S2229;
+						case 2233: goto S2233;
+						case 2236: goto S2236;
+						case 2237: goto S2237;
+					}
+					goto Leave;
+
+					S2216:
 					{
 						turn0 = p;
 					}
@@ -28630,15 +29303,15 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(11);
-							goto S2157;
+							goto S2218;
 						}
 						c = text[p];
-						if (c == '\\') goto S2162;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S2161;
+						if (c == '\\') goto S2223;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S2222;
 						expected = ExpectedSet_DotGram(11);
 					}
 
-					S2157:
+					S2218:
 					{
 						if (p > turn0 && lookahead < 0)
 						{
@@ -28660,9 +29333,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '"')) goto S2160;
+							if (!(c == '"')) goto S2221;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2160, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2221, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -28672,10 +29345,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
-						{ state = 2150; goto Leave; }
+						{ state = 2211; goto Leave; }
 					}
 
-					S2160:
+					S2221:
 					{
 						var scanned = Scan_DotGram_eof(text, p);
 						if (scanned < 0)
@@ -28685,32 +29358,32 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p = scanned;
-						{ state = 2150; goto Leave; }
+						{ state = 2211; goto Leave; }
 					}
 
-					S2161:
+					S2222:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S2157;
+							goto S2218;
 						}
 						c = text[p];
 						if (!(!(c == '"' || c == '\\')))
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S2157;
+							goto S2218;
 						}
 						p++;
-						goto S2155;
+						goto S2216;
 					}
 
-					S2162:
+					S2223:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '\\')
 						{
 							expected = ExpectedSet_DotGram(9);
-							goto S2157;
+							goto S2218;
 						}
 						p += 1;
 					}
@@ -28721,13 +29394,13 @@ namespace AspectGenerator.FilterV2
 						{
 							p = -1 - scanned;
 							expected = ExpectedSet_DotGram(8);
-							goto S2157;
+							goto S2218;
 						}
 						p = scanned;
-						goto S2155;
+						goto S2216;
 					}
 
-					S2164:
+					S2225:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -28736,10 +29409,10 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 2148; goto Leave; }
+						{ state = 2209; goto Leave; }
 					}
 
-					S2165:
+					S2226:
 					{
 						if (p > 0)
 						{
@@ -28765,17 +29438,17 @@ namespace AspectGenerator.FilterV2
 							{ state = 81; goto Leave; }
 						}
 						p += 3;
-						{ state = 2143; goto Leave; }
+						{ state = 2204; goto Leave; }
 					}
 
-					S2167:
+					S2228:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S2168:
+					S2229:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -28800,7 +29473,7 @@ namespace AspectGenerator.FilterV2
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2175, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2236, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -28812,21 +29485,21 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '\t' || c == ' ') { p++; goto S2168; }
-						if (c == '#') goto S2173;
-						if (c == '\n' || c == '\r') goto S2170;
+						if (c == '\t' || c == ' ') { p++; goto S2229; }
+						if (c == '#') goto S2234;
+						if (c == '\n' || c == '\r') goto S2231;
 						expected = ExpectedSet_DotGram(6);
 						{ state = 2; goto Leave; }
 					}
 
-					S2170:
+					S2231:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) goto S2172;
+							if (!(c == '\r')) goto S2233;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2172, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2233, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -28847,10 +29520,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 2;
-						goto S2168;
+						goto S2229;
 					}
 
-					S2172:
+					S2233:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -28864,10 +29537,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S2168;
+						goto S2229;
 					}
 
-					S2173:
+					S2234:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -28883,11 +29556,11 @@ namespace AspectGenerator.FilterV2
 						var stop = stopFound < 0 ? -1 : p + stopFound;
 						p = stop < 0 ? text.Length : stop;
 						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 2168, runStart, call, atomic, repeat, lookahead, p));
-						goto S2168;
+							entries.Add(new ParserEntry(ParserEntry.Run, 2229, runStart, call, atomic, repeat, lookahead, p));
+						goto S2229;
 					}
 
-					S2175:
+					S2236:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -28896,10 +29569,10 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 2138; goto Leave; }
+						{ state = 2199; goto Leave; }
 					}
 
-					S2176:
+					S2237:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -28913,31 +29586,31 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						{ state = 2136; goto Leave; }
+						{ state = 2197; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart76_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart78_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 2177: goto S2177;
-						case 2179: goto S2179;
-						case 2180: goto S2180;
-						case 2181: goto S2181;
-						case 2191: goto S2191;
-						case 2195: goto S2195;
-						case 2196: goto S2196;
-						case 2197: goto S2197;
-						case 2198: goto S2198;
-						case 2200: goto S2200;
+						case 2238: goto S2238;
+						case 2240: goto S2240;
+						case 2241: goto S2241;
+						case 2242: goto S2242;
+						case 2252: goto S2252;
+						case 2256: goto S2256;
+						case 2257: goto S2257;
+						case 2258: goto S2258;
+						case 2259: goto S2259;
+						case 2261: goto S2261;
 					}
 					goto Leave;
 
-					S2177:
+					S2238:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -28947,24 +29620,24 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S2178:
+					S2239:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(19) : RecognizeUnrecorded_DotGram;
-							{ state = 2134; goto Leave; }
+							{ state = 2195; goto Leave; }
 						}
 						c = text[p];
 						if (!(!(c == '\n' || c == '\r')))
 						{
 							expected = (seaming == 0 || ((uint)p >= (uint)text.Length || failure.OutOfInput > p)) ? ExpectedSet_DotGram(19) : RecognizeUnrecorded_DotGram;
-							{ state = 2134; goto Leave; }
+							{ state = 2195; goto Leave; }
 						}
 						p++;
-						goto S2178;
+						goto S2239;
 					}
 
-					S2179:
+					S2240:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -28973,23 +29646,23 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 2097; goto Leave; }
+						{ state = 2158; goto Leave; }
 					}
 
-					S2180:
+					S2241:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S2181:
+					S2242:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2195, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2256, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -29001,14 +29674,14 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '"') goto S2185;
-						if (c == '(') goto S2184;
-						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= ')' && c <= '\uFFFF')) goto S2183;
+						if (c == '"') goto S2246;
+						if (c == '(') goto S2245;
+						if ((c >= '\0' && c <= '\t') || (c >= '\v' && c <= '\f') || (c >= '\u000E' && c <= '!') || (c >= '$' && c <= '\'') || (c >= ')' && c <= '\uFFFF')) goto S2244;
 						expected = ExpectedSet_DotGram(13);
 						{ state = 2; goto Leave; }
 					}
 
-					S2183:
+					S2244:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -29022,18 +29695,18 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S2181;
+						goto S2242;
 					}
 
-					S2184:
+					S2245:
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 2181, p, call, atomic, repeat, lookahead, 0, -1));
+						entries.Add(new ParserEntry(ParserEntry.Call, 2242, p, call, atomic, repeat, lookahead, 0, -1));
 						call = callIndex;
-						{ state = 874; goto Leave; }
+						{ state = 869; goto Leave; }
 					}
 
-					S2185:
+					S2246:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '"')
 						{
@@ -29043,7 +29716,7 @@ namespace AspectGenerator.FilterV2
 						p += 1;
 					}
 
-					S2186:
+					S2247:
 					{
 						turn0 = p;
 					}
@@ -29052,15 +29725,15 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(11);
-							goto S2188;
+							goto S2249;
 						}
 						c = text[p];
-						if (c == '\\') goto S2193;
-						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S2192;
+						if (c == '\\') goto S2254;
+						if ((c >= '\0' && c <= '!') || (c >= '#' && c <= '[') || (c >= ']' && c <= '\uFFFF')) goto S2253;
 						expected = ExpectedSet_DotGram(11);
 					}
 
-					S2188:
+					S2249:
 					{
 						if (p > turn0 && lookahead < 0)
 						{
@@ -29082,9 +29755,9 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '"')) goto S2191;
+							if (!(c == '"')) goto S2252;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2191, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2252, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -29094,10 +29767,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 1;
-						goto S2181;
+						goto S2242;
 					}
 
-					S2191:
+					S2252:
 					{
 						var scanned = Scan_DotGram_eof(text, p);
 						if (scanned < 0)
@@ -29107,32 +29780,32 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p = scanned;
-						goto S2181;
+						goto S2242;
 					}
 
-					S2192:
+					S2253:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S2188;
+							goto S2249;
 						}
 						c = text[p];
 						if (!(!(c == '"' || c == '\\')))
 						{
 							expected = ExpectedSet_DotGram(10);
-							goto S2188;
+							goto S2249;
 						}
 						p++;
-						goto S2186;
+						goto S2247;
 					}
 
-					S2193:
+					S2254:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '\\')
 						{
 							expected = ExpectedSet_DotGram(9);
-							goto S2188;
+							goto S2249;
 						}
 						p += 1;
 					}
@@ -29143,13 +29816,13 @@ namespace AspectGenerator.FilterV2
 						{
 							p = -1 - scanned;
 							expected = ExpectedSet_DotGram(8);
-							goto S2188;
+							goto S2249;
 						}
 						p = scanned;
-						goto S2186;
+						goto S2247;
 					}
 
-					S2195:
+					S2256:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -29158,16 +29831,16 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 2095; goto Leave; }
+						{ state = 2156; goto Leave; }
 					}
 
-					S2196:
+					S2257:
 					{
 						p++;
-						{ state = 2091; goto Leave; }
+						{ state = 2152; goto Leave; }
 					}
 
-					S2197:
+					S2258:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -29179,7 +29852,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S2198:
+					S2259:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -29189,37 +29862,37 @@ namespace AspectGenerator.FilterV2
 
 					{
 						p = Scan_DotGram_trivia(text, p);
-						{ state = 879; goto Leave; }
+						{ state = 874; goto Leave; }
 					}
 
-					S2200:
+					S2261:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
-						{ state = 2201; goto Leave; }
+						{ state = 2262; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart77_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart79_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 2201: goto S2201;
-						case 2205: goto S2205;
-						case 2208: goto S2208;
-						case 2209: goto S2209;
-						case 2212: goto S2212;
-						case 2218: goto S2218;
-						case 2220: goto S2220;
-						case 2221: goto S2221;
+						case 2262: goto S2262;
+						case 2266: goto S2266;
+						case 2269: goto S2269;
+						case 2270: goto S2270;
+						case 2273: goto S2273;
+						case 2279: goto S2279;
+						case 2281: goto S2281;
+						case 2282: goto S2282;
 					}
 					goto Leave;
 
-					S2201:
+					S2262:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -29244,7 +29917,7 @@ namespace AspectGenerator.FilterV2
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2208, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2269, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -29256,21 +29929,21 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '\t' || c == ' ') { p++; goto S2201; }
-						if (c == '#') goto S2206;
-						if (c == '\n' || c == '\r') goto S2203;
+						if (c == '\t' || c == ' ') { p++; goto S2262; }
+						if (c == '#') goto S2267;
+						if (c == '\n' || c == '\r') goto S2264;
 						expected = ExpectedSet_DotGram(6);
 						{ state = 2; goto Leave; }
 					}
 
-					S2203:
+					S2264:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) goto S2205;
+							if (!(c == '\r')) goto S2266;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2205, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2266, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -29291,10 +29964,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 2;
-						goto S2201;
+						goto S2262;
 					}
 
-					S2205:
+					S2266:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -29308,10 +29981,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S2201;
+						goto S2262;
 					}
 
-					S2206:
+					S2267:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -29327,11 +30000,11 @@ namespace AspectGenerator.FilterV2
 						var stop = stopFound < 0 ? -1 : p + stopFound;
 						p = stop < 0 ? text.Length : stop;
 						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 2201, runStart, call, atomic, repeat, lookahead, p));
-						goto S2201;
+							entries.Add(new ParserEntry(ParserEntry.Run, 2262, runStart, call, atomic, repeat, lookahead, p));
+						goto S2262;
 					}
 
-					S2208:
+					S2269:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -29343,29 +30016,29 @@ namespace AspectGenerator.FilterV2
 						{ state = 11; goto Leave; }
 					}
 
-					S2209:
+					S2270:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S2210:
+					S2271:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) goto S2220;
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2220, p, call, atomic, repeat, lookahead, 0));
+						if (repeating.Value >= 1) goto S2281;
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2281, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 2218, p, call, atomic, repeat, lookahead, 0, 5));
+						entries.Add(new ParserEntry(ParserEntry.Call, 2279, p, call, atomic, repeat, lookahead, 0, 5));
 						call = callIndex;
 					}
 
-					S2212:
+					S2273:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -29373,13 +30046,13 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == 'a') goto S2216;
-						if (c == 'o') goto S2213;
+						if (c == 'a') goto S2277;
+						if (c == 'o') goto S2274;
 						expected = ExpectedSet_DotGram(18);
 						{ state = 2; goto Leave; }
 					}
 
-					S2213:
+					S2274:
 					{
 						if (p > 0)
 						{
@@ -29412,7 +30085,7 @@ namespace AspectGenerator.FilterV2
 						p += 2;
 					}
 
-					S2215:
+					S2276:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -29426,7 +30099,7 @@ namespace AspectGenerator.FilterV2
 						{ state = 0; goto Leave; }
 					}
 
-					S2216:
+					S2277:
 					{
 						if (p > 0)
 						{
@@ -29462,10 +30135,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 3;
-						goto S2215;
+						goto S2276;
 					}
 
-					S2218:
+					S2279:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -29478,10 +30151,10 @@ namespace AspectGenerator.FilterV2
 						var repeated = entries[repeat];
 						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
 						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						goto S2210;
+						goto S2271;
 					}
 
-					S2220:
+					S2281:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -29493,37 +30166,37 @@ namespace AspectGenerator.FilterV2
 						{ state = 8; goto Leave; }
 					}
 
-					S2221:
+					S2282:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
-						{ state = 2222; goto Leave; }
+						{ state = 2283; goto Leave; }
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart78_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart80_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 2222: goto S2222;
-						case 2226: goto S2226;
-						case 2229: goto S2229;
-						case 2230: goto S2230;
-						case 2231: goto S2231;
-						case 2235: goto S2235;
-						case 2238: goto S2238;
-						case 2241: goto S2241;
-						case 2244: goto S2244;
-						case 2249: goto S2249;
-						case 2253: goto S2253;
+						case 2283: goto S2283;
+						case 2287: goto S2287;
+						case 2290: goto S2290;
+						case 2291: goto S2291;
+						case 2292: goto S2292;
+						case 2296: goto S2296;
+						case 2299: goto S2299;
+						case 2302: goto S2302;
+						case 2305: goto S2305;
+						case 2310: goto S2310;
+						case 2314: goto S2314;
 					}
 					goto Leave;
 
-					S2222:
+					S2283:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -29548,7 +30221,7 @@ namespace AspectGenerator.FilterV2
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2229, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2290, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -29560,21 +30233,21 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '\t' || c == ' ') { p++; goto S2222; }
-						if (c == '#') goto S2227;
-						if (c == '\n' || c == '\r') goto S2224;
+						if (c == '\t' || c == ' ') { p++; goto S2283; }
+						if (c == '#') goto S2288;
+						if (c == '\n' || c == '\r') goto S2285;
 						expected = ExpectedSet_DotGram(6);
 						{ state = 2; goto Leave; }
 					}
 
-					S2224:
+					S2285:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) goto S2226;
+							if (!(c == '\r')) goto S2287;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2226, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2287, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -29595,10 +30268,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 2;
-						goto S2222;
+						goto S2283;
 					}
 
-					S2226:
+					S2287:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -29612,10 +30285,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S2222;
+						goto S2283;
 					}
 
-					S2227:
+					S2288:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -29631,11 +30304,11 @@ namespace AspectGenerator.FilterV2
 						var stop = stopFound < 0 ? -1 : p + stopFound;
 						p = stop < 0 ? text.Length : stop;
 						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 2222, runStart, call, atomic, repeat, lookahead, p));
-						goto S2222;
+							entries.Add(new ParserEntry(ParserEntry.Run, 2283, runStart, call, atomic, repeat, lookahead, p));
+						goto S2283;
 					}
 
-					S2229:
+					S2290:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -29647,13 +30320,13 @@ namespace AspectGenerator.FilterV2
 						{ state = 5; goto Leave; }
 					}
 
-					S2230:
+					S2291:
 					{
 						p = Scan_DotGram_trivia(text, p);
 						{ state = 0; goto Leave; }
 					}
 
-					S2231:
+					S2292:
 					{
 						p = Scan_DotGram_trivia(text, p);
 					}
@@ -29674,11 +30347,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 2263; goto Leave; }
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) { state = 2324; goto Leave; }
 						}
 					}
 
-					S2235:
+					S2296:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -29697,11 +30370,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c == 'a' || c == 'o') { state = 2257; goto Leave; }
+							if (c == 'a' || c == 'o') { state = 2318; goto Leave; }
 						}
 					}
 
-					S2238:
+					S2299:
 					{
 						p = Scan_DotGram_trivia(text, p);
 					}
@@ -29716,11 +30389,11 @@ namespace AspectGenerator.FilterV2
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S2248;
+							if (c <= 255 && RecognizeClass1_DotGram[c] != 0) goto S2309;
 						}
 					}
 
-					S2241:
+					S2302:
 					{
 						global::System.Diagnostics.Debug.Assert(atomic >= 0 && atomic < entries.Count);
 						var boundary = entries[atomic];
@@ -29737,12 +30410,12 @@ namespace AspectGenerator.FilterV2
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 2244, p, call, atomic, repeat, lookahead, 0, 3));
+						entries.Add(new ParserEntry(ParserEntry.Call, 2305, p, call, atomic, repeat, lookahead, 0, 3));
 						call = callIndex;
 						{ state = 14; goto Leave; }
 					}
 
-					S2244:
+					S2305:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -29767,17 +30440,17 @@ namespace AspectGenerator.FilterV2
 
 					{
 						failure.Ended = p;
-						goto S2230;
+						goto S2291;
 					}
 
-					S2248:
+					S2309:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S2249:
+					S2310:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -29802,7 +30475,7 @@ namespace AspectGenerator.FilterV2
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2256, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2317, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -29814,21 +30487,21 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '\t' || c == ' ') { p++; goto S2249; }
-						if (c == '#') { state = 2254; goto Leave; }
-						if (c == '\n' || c == '\r') goto S2251;
+						if (c == '\t' || c == ' ') { p++; goto S2310; }
+						if (c == '#') { state = 2315; goto Leave; }
+						if (c == '\n' || c == '\r') goto S2312;
 						expected = ExpectedSet_DotGram(6);
 						{ state = 2; goto Leave; }
 					}
 
-					S2251:
+					S2312:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) goto S2253;
+							if (!(c == '\r')) goto S2314;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2253, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2314, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -29849,10 +30522,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 2;
-						goto S2249;
+						goto S2310;
 					}
 
-					S2253:
+					S2314:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -29866,30 +30539,30 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S2249;
+						goto S2310;
 					}
 
 					Leave:
 					return state;
 				}
 
-				int RecognizePart79_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
+				int RecognizePart81_DotGram(global::System.ReadOnlySpan<char> text, ref Failure failure)
 				{
 					switch (state)
 					{
-						case 2254: goto S2254;
-						case 2256: goto S2256;
-						case 2257: goto S2257;
-						case 2260: goto S2260;
-						case 2262: goto S2262;
-						case 2263: goto S2263;
-						case 2264: goto S2264;
-						case 2268: goto S2268;
-						case 2271: goto S2271;
+						case 2315: goto S2315;
+						case 2317: goto S2317;
+						case 2318: goto S2318;
+						case 2321: goto S2321;
+						case 2323: goto S2323;
+						case 2324: goto S2324;
+						case 2325: goto S2325;
+						case 2329: goto S2329;
+						case 2332: goto S2332;
 					}
 					goto Leave;
 
-					S2254:
+					S2315:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -29905,11 +30578,11 @@ namespace AspectGenerator.FilterV2
 						var stop = stopFound < 0 ? -1 : p + stopFound;
 						p = stop < 0 ? text.Length : stop;
 						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 2249, runStart, call, atomic, repeat, lookahead, p));
-						{ state = 2249; goto Leave; }
+							entries.Add(new ParserEntry(ParserEntry.Run, 2310, runStart, call, atomic, repeat, lookahead, p));
+						{ state = 2310; goto Leave; }
 					}
 
-					S2256:
+					S2317:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -29918,33 +30591,33 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 2241; goto Leave; }
+						{ state = 2302; goto Leave; }
 					}
 
-					S2257:
+					S2318:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S2258:
+					S2319:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
-						if (repeating.Value >= 1) goto S2262;
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2262, p, call, atomic, repeat, lookahead, 0));
+						if (repeating.Value >= 1) goto S2323;
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2323, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
 						var callIndex = entries.Count;
-						entries.Add(new ParserEntry(ParserEntry.Call, 2260, p, call, atomic, repeat, lookahead, 0, 5));
+						entries.Add(new ParserEntry(ParserEntry.Call, 2321, p, call, atomic, repeat, lookahead, 0, 5));
 						call = callIndex;
-						{ state = 2212; goto Leave; }
+						{ state = 2273; goto Leave; }
 					}
 
-					S2260:
+					S2321:
 					{
 						var capturedCall = completedCall;
 						global::System.Diagnostics.Debug.Assert(capturedCall >= 0);
@@ -29957,10 +30630,10 @@ namespace AspectGenerator.FilterV2
 						var repeated = entries[repeat];
 						entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeated.Position, repeated.CallIndex, repeated.AtomicIndex, repeated.RepeatIndex, repeated.LookaheadIndex, repeated.Value + 1);
 						entries.Add(new ParserEntry(ParserEntry.TurnDone, 0, p, call, atomic, repeat, lookahead, 0));
-						goto S2258;
+						goto S2319;
 					}
 
-					S2262:
+					S2323:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -29969,17 +30642,17 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 2238; goto Leave; }
+						{ state = 2299; goto Leave; }
 					}
 
-					S2263:
+					S2324:
 					{
 						var repeatIndex = entries.Count;
 						entries.Add(new ParserEntry(ParserEntry.Repeat, 0, p, call, atomic, repeat, lookahead, 0));
 						repeat = repeatIndex;
 					}
 
-					S2264:
+					S2325:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
@@ -30004,7 +30677,7 @@ namespace AspectGenerator.FilterV2
 						var repeating = entries[repeat];
 						global::System.Diagnostics.Debug.Assert(repeating.Kind == ParserEntry.Repeat);
 						{
-							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2271, p, call, atomic, repeat, lookahead, 0));
+							entries.Add(new ParserEntry(ParserEntry.LoopExit, 2332, p, call, atomic, repeat, lookahead, 0));
 							entries[repeat] = new ParserEntry(ParserEntry.Repeat, 0, repeating.Position, repeating.CallIndex, repeating.AtomicIndex, repeating.RepeatIndex, repeating.LookaheadIndex, repeating.Value, p);
 						}
 					}
@@ -30016,21 +30689,21 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						c = text[p];
-						if (c == '\t' || c == ' ') { p++; goto S2264; }
-						if (c == '#') goto S2269;
-						if (c == '\n' || c == '\r') goto S2266;
+						if (c == '\t' || c == ' ') { p++; goto S2325; }
+						if (c == '#') goto S2330;
+						if (c == '\n' || c == '\r') goto S2327;
 						expected = ExpectedSet_DotGram(6);
 						{ state = 2; goto Leave; }
 					}
 
-					S2266:
+					S2327:
 					{
 						if ((uint)p < (uint)text.Length)
 						{
 							c = text[p];
-							if (!(c == '\r')) goto S2268;
+							if (!(c == '\r')) goto S2329;
 						}
-						entries.Add(new ParserEntry(ParserEntry.Choice, 2268, p, call, atomic, repeat, lookahead, 0));
+						entries.Add(new ParserEntry(ParserEntry.Choice, 2329, p, call, atomic, repeat, lookahead, 0));
 					}
 
 					{
@@ -30051,10 +30724,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p += 2;
-						goto S2264;
+						goto S2325;
 					}
 
-					S2268:
+					S2329:
 					{
 						if ((uint)p >= (uint)text.Length)
 						{
@@ -30068,10 +30741,10 @@ namespace AspectGenerator.FilterV2
 							{ state = 2; goto Leave; }
 						}
 						p++;
-						goto S2264;
+						goto S2325;
 					}
 
-					S2269:
+					S2330:
 					{
 						if ((uint)p >= (uint)text.Length || text[p] != '#')
 						{
@@ -30087,11 +30760,11 @@ namespace AspectGenerator.FilterV2
 						var stop = stopFound < 0 ? -1 : p + stopFound;
 						p = stop < 0 ? text.Length : stop;
 						if (p > runStart)
-							entries.Add(new ParserEntry(ParserEntry.Run, 2264, runStart, call, atomic, repeat, lookahead, p));
-						goto S2264;
+							entries.Add(new ParserEntry(ParserEntry.Run, 2325, runStart, call, atomic, repeat, lookahead, p));
+						goto S2325;
 					}
 
-					S2271:
+					S2332:
 					{
 						global::System.Diagnostics.Debug.Assert(repeat >= 0 && repeat < entries.Count);
 						var finished = entries[repeat];
@@ -30100,7 +30773,7 @@ namespace AspectGenerator.FilterV2
 						if (entries.Count == repeat + 1) entries.RemoveAt(repeat);
 						repeat = previousRepeat;
 						lookahead = finished.LookaheadIndex;
-						{ state = 2235; goto Leave; }
+						{ state = 2296; goto Leave; }
 					}
 
 					Leave:
@@ -30240,7 +30913,7 @@ namespace AspectGenerator.FilterV2
 
 			if ((uint)p >= (uint)text.Length) goto Refuse;
 			c = text[p];
-			if (!((c < 128 ? c <= 255 && RecognizeClass16_DotGram[c] != 0 : (c == '_' || Categories_DotGram_21F(c))))) goto Refuse;
+			if (!((c < 128 ? c <= 255 && RecognizeClass15_DotGram[c] != 0 : (c == '_' || Categories_DotGram_21F(c))))) goto Refuse;
 			p++;
 			L2_turn:
 			if ((uint)p >= (uint)text.Length) goto L3_done;
@@ -30325,7 +30998,7 @@ namespace AspectGenerator.FilterV2
 		static int RecWhole_DotGram_Item(global::System.ReadOnlySpan<char> text, int pos, ref Failure failure, out FilterItemSyntax value, string parserInput)
 		{
 			object? recognized;
-			var end = Recognize_DotGram(text, pos, 2231, 2, true, true, parserInput, ref failure, out recognized);
+			var end = Recognize_DotGram(text, pos, 2292, 2, true, true, parserInput, ref failure, out recognized);
 			value = end < 0 ? default! : (FilterItemSyntax)recognized!;
 			return end;
 		}
@@ -30353,22 +31026,22 @@ namespace AspectGenerator.FilterV2
 		}
 
 		static bool RecognizeGuard0_DotGram(string k) =>
-#line 120 "../../FilterV2/FilterV2.gram"
+#line 124 "../../FilterV2/FilterV2.gram"
                                                                   (IsLowercase(k));
 #line default
 
 		static bool RecognizeGuard1_DotGram(string k) =>
-#line 122 "../../FilterV2/FilterV2.gram"
+#line 126 "../../FilterV2/FilterV2.gram"
                                                      (IsKeyInAnotherCase(k));
 #line default
 
 		static bool RecognizeGuard2_DotGram(string k) =>
-#line 120 "../../FilterV2/FilterV2.gram"
+#line 124 "../../FilterV2/FilterV2.gram"
                                                                   (IsLowercase(k));
 #line default
 
 		static bool RecognizeGuard3_DotGram(string k) =>
-#line 122 "../../FilterV2/FilterV2.gram"
+#line 126 "../../FilterV2/FilterV2.gram"
                                                      (IsKeyInAnotherCase(k));
 #line default
 
@@ -30487,20 +31160,20 @@ namespace AspectGenerator.FilterV2
 					case 25:
 					case 26:
 					case 27:
-					case 29:
+					case 28:
 					case 30:
 					case 31:
 					case 32:
 					case 33:
 					case 34:
 					case 35:
-					case 37:
+					case 36:
 					case 38:
 					case 39:
 					case 40:
 					case 41:
 					case 42:
-					case 64:
+					case 43:
 					case 65:
 					case 66:
 					case 67:
@@ -30530,9 +31203,9 @@ namespace AspectGenerator.FilterV2
 					case 89:
 					case 90:
 					case 91:
-					case 95:
+					case 92:
 					case 96:
-					case 98:
+					case 97:
 					case 99:
 					case 100:
 					case 101:
@@ -30544,6 +31217,9 @@ namespace AspectGenerator.FilterV2
 					case 107:
 					case 108:
 						MaterializePart1_DotGram(text, completedAt);
+						break;
+					case 109:
+						MaterializePart2_DotGram(text, completedAt);
 						break;
 				}
 			}
@@ -31037,6 +31713,7 @@ namespace AspectGenerator.FilterV2
 						var captured4At = -1;
 						var captured5At = -1;
 						var captured6At = -1;
+						var captured7At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
 						{
 							var candidate = entries[capturedAt];
@@ -31072,6 +31749,7 @@ namespace AspectGenerator.FilterV2
 								case 42:
 								case 44:
 								case 46:
+								case 48:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured3To < 0)
@@ -31090,6 +31768,10 @@ namespace AspectGenerator.FilterV2
 								case 47:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured6At < 0)
 										captured6At = candidate.Position;
+									break;
+								case 49:
+									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured7At < 0)
+										captured7At = candidate.Position;
 									break;
 							}
 						}
@@ -31111,6 +31793,8 @@ namespace AspectGenerator.FilterV2
 						NameToken? captured5 = captured5At < 0 ? default(NameToken?) : values8[captured5At];
 
 						NameToken? captured6 = captured6At < 0 ? default(NameToken?) : values8[captured6At];
+
+						NameToken? captured7 = captured7At < 0 ? default(NameToken?) : values8[captured7At];
 
 						var chosen = -1;
 						for (var chosenAt = linkHeads[completedAt]; chosenAt >= 0; chosenAt = linkNexts[chosenAt])
@@ -31162,7 +31846,10 @@ namespace AspectGenerator.FilterV2
 								values5[completedAt] = New11_DotGram_KeyCondition(new SourceSpan(completed.Position, completed.Value - completed.Position), captured3!, (NameToken)captured5!);
 								break;
 							case 12:
-								values5[completedAt] = New12_DotGram_KeyCondition(new SourceSpan(completed.Position, completed.Value - completed.Position), (NameToken)captured6!);
+								values5[completedAt] = New12_DotGram_KeyCondition(new SourceSpan(completed.Position, completed.Value - completed.Position), captured3!, (NameToken)captured6!);
+								break;
+							case 13:
+								values5[completedAt] = New13_DotGram_KeyCondition(new SourceSpan(completed.Position, completed.Value - completed.Position), (NameToken)captured7!);
 								break;
 						}
 						break;
@@ -31177,7 +31864,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 48:
+								case 50:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -31207,7 +31894,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 49:
+								case 51:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -31237,7 +31924,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 50:
+								case 52:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -31267,7 +31954,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 51:
+								case 53:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -31297,7 +31984,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 52:
+								case 54:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -31327,7 +32014,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 53:
+								case 55:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -31357,7 +32044,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 54:
+								case 56:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -31387,7 +32074,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 55:
+								case 57:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -31417,7 +32104,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 56:
+								case 58:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -31447,7 +32134,37 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 57:
+								case 59:
+									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
+									{
+										if (captured0To < 0)
+											captured0To = candidate.Value;
+										captured0From = candidate.Position;
+									}
+									break;
+							}
+						}
+
+						#if DEBUG
+						if (captured0From >= 0 && captured0To < captured0From)
+							throw new global::System.InvalidOperationException("DotGram invariant: capture 'k' of rule 'MergedKey' has its end before its start (" + captured0From.ToString() + ".." + captured0To.ToString() + "). This is a generator defect; please report the grammar.");
+						#endif
+						var captured0 = captured0From < 0 ? string.Empty : text.Slice(captured0From, captured0To - captured0From).ToString();
+
+						values8[completedAt] = New_DotGram_MergedKey(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!);
+						break;
+					}
+					case 27:
+					{
+						var captured0From = -1;
+						var captured0To   = -1;
+						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
+						{
+							var candidate = entries[capturedAt];
+
+							switch (candidate.State)
+							{
+								case 60:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -31467,7 +32184,7 @@ namespace AspectGenerator.FilterV2
 						values8[completedAt] = New_DotGram_UnknownKey(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!);
 						break;
 					}
-					case 27:
+					case 28:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -31477,7 +32194,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 58:
+								case 61:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -31497,7 +32214,7 @@ namespace AspectGenerator.FilterV2
 						values8[completedAt] = New_DotGram_CasedKey(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!);
 						break;
 					}
-					case 29:
+					case 30:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -31508,15 +32225,15 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 59:
+								case 62:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 60:
+								case 63:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
-								case 61:
+								case 64:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured2At < 0)
 										captured2At = candidate.Position;
 									break;
@@ -31554,7 +32271,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 30:
+					case 31:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -31565,15 +32282,15 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 62:
+								case 65:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 63:
+								case 66:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
-								case 64:
+								case 67:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured2At < 0)
 										captured2At = candidate.Position;
 									break;
@@ -31611,7 +32328,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 31:
+					case 32:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -31621,11 +32338,11 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 65:
+								case 68:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 66:
+								case 69:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
@@ -31658,7 +32375,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 32:
+					case 33:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -31668,11 +32385,11 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 67:
+								case 70:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 68:
+								case 71:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
@@ -31705,7 +32422,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 33:
+					case 34:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -31715,11 +32432,11 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 69:
+								case 72:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 70:
+								case 73:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
@@ -31752,7 +32469,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 34:
+					case 35:
 					{
 						var captured0At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
@@ -31761,7 +32478,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 71:
+								case 74:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
@@ -31792,7 +32509,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 35:
+					case 36:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -31803,7 +32520,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 72:
+								case 75:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -31811,7 +32528,7 @@ namespace AspectGenerator.FilterV2
 										captured0From = candidate.Position;
 									}
 									break;
-								case 73:
+								case 76:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
@@ -31830,7 +32547,7 @@ namespace AspectGenerator.FilterV2
 						values10[completedAt] = New_DotGram_Reference(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!, captured1!);
 						break;
 					}
-					case 37:
+					case 38:
 					{
 						var captured0At = -1;
 						var captured2At = -1;
@@ -31840,12 +32557,12 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 74:
+								case 77:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 76:
-								case 77:
+								case 79:
+								case 80:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured2At < 0)
 										captured2At = candidate.Position;
 									break;
@@ -31858,14 +32575,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 75)) captured1Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 78)) captured1Count++;
 						}
 						var captured1 = (captured1Count == 0 ? global::System.Array.Empty<WordSyntax>() : new WordSyntax[captured1Count]);
 						var captured1Item = captured1Count;
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 75))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 78))
 							{
 								captured1[--captured1Item] = values11[candidate.Position];
 							}
@@ -31895,7 +32612,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 38:
+					case 39:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -31905,8 +32622,8 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 78:
-								case 79:
+								case 81:
+								case 82:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -31957,7 +32674,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 39:
+					case 40:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -31968,15 +32685,15 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 80:
+								case 83:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 81:
+								case 84:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
-								case 82:
+								case 85:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured2At < 0)
 										captured2At = candidate.Position;
 									break;
@@ -31993,7 +32710,7 @@ namespace AspectGenerator.FilterV2
 						values12[completedAt] = New_DotGram_Signature(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!, captured1, captured2);
 						break;
 					}
-					case 40:
+					case 41:
 					{
 						var captured0At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
@@ -32002,7 +32719,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 83:
+								case 86:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
@@ -32015,7 +32732,7 @@ namespace AspectGenerator.FilterV2
 						values13[completedAt] = New_DotGram_SignatureParameters(captured0!);
 						break;
 					}
-					case 41:
+					case 42:
 					{
 						var captured0At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
@@ -32024,7 +32741,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 84:
+								case 87:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
@@ -32037,12 +32754,12 @@ namespace AspectGenerator.FilterV2
 						values14[completedAt] = New_DotGram_SignatureReturns(captured0!);
 						break;
 					}
-					case 42:
+					case 43:
 					{
 						values5[completedAt] = New_DotGram_ReservedLiteral(new SourceSpan(completed.Position, completed.Value - completed.Position));
 						break;
 					}
-					case 64:
+					case 65:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -32052,7 +32769,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 85:
+								case 88:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -32072,7 +32789,7 @@ namespace AspectGenerator.FilterV2
 						values8[completedAt] = New_DotGram_Lex_ReferenceTarget(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!);
 						break;
 					}
-					case 65:
+					case 66:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -32082,11 +32799,11 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 86:
+								case 89:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 87:
+								case 90:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
@@ -32101,12 +32818,12 @@ namespace AspectGenerator.FilterV2
 						values15[completedAt] = New_DotGram_Lex_NamePattern(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!, captured1);
 						break;
 					}
-					case 66:
+					case 67:
 					{
 						values16[completedAt] = New_DotGram_Lex_Question(new SourceSpan(completed.Position, completed.Value - completed.Position));
 						break;
 					}
-					case 67:
+					case 68:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -32116,11 +32833,11 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 88:
+								case 91:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 89:
+								case 92:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
@@ -32136,14 +32853,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt2 = linkHeads[completedAt]; capturedAt2 >= 0; capturedAt2 = linkNexts[capturedAt2])
 						{
 							var candidate = entries[capturedAt2];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 90)) captured2Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 93)) captured2Count++;
 						}
 						var captured2 = (captured2Count == 0 ? global::System.Array.Empty<NameSegmentSyntax>() : new NameSegmentSyntax[captured2Count]);
 						var captured2Item = captured2Count;
 						for (var capturedAt2 = linkHeads[completedAt]; capturedAt2 >= 0; capturedAt2 = linkNexts[capturedAt2])
 						{
 							var candidate = entries[capturedAt2];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 90))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 93))
 							{
 								captured2[--captured2Item] = values17[candidate.Position];
 							}
@@ -32152,7 +32869,7 @@ namespace AspectGenerator.FilterV2
 						values15[completedAt] = New_DotGram_Lex_Dotted(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0, captured1!, captured2!);
 						break;
 					}
-					case 68:
+					case 69:
 					{
 						var captured0At = -1;
 						var captured1From = -1;
@@ -32163,11 +32880,11 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 91:
+								case 94:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 92:
+								case 95:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured1To < 0)
@@ -32208,7 +32925,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 69:
+					case 70:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -32218,7 +32935,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 93:
+								case 96:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -32238,12 +32955,21 @@ namespace AspectGenerator.FilterV2
 						values9[completedAt] = New_DotGram_Lex_KeywordName(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!);
 						break;
 					}
-					case 70:
+					case 71:
 					{
 						values16[completedAt] = New_DotGram_Lex_Global(new SourceSpan(completed.Position, completed.Value - completed.Position));
 						break;
 					}
-					case 71:
+				}
+			}
+
+			void MaterializePart1_DotGram(global::System.ReadOnlySpan<char> text, int completedAt)
+			{
+				var completed = entries[completedAt];
+
+				switch (completed.RuleIndex)
+				{
+					case 72:
 					{
 						var captured1At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
@@ -32252,7 +32978,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 95:
+								case 98:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
@@ -32263,14 +32989,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt0 = linkHeads[completedAt]; capturedAt0 >= 0; capturedAt0 = linkNexts[capturedAt0])
 						{
 							var candidate = entries[capturedAt0];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 94)) captured0Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 97)) captured0Count++;
 						}
 						var captured0 = (captured0Count == 0 ? global::System.Array.Empty<NamePartSyntax>() : new NamePartSyntax[captured0Count]);
 						var captured0Item = captured0Count;
 						for (var capturedAt0 = linkHeads[completedAt]; capturedAt0 >= 0; capturedAt0 = linkNexts[capturedAt0])
 						{
 							var candidate = entries[capturedAt0];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 94))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 97))
 							{
 								captured0[--captured0Item] = values18[candidate.Position];
 							}
@@ -32300,16 +33026,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-				}
-			}
-
-			void MaterializePart1_DotGram(global::System.ReadOnlySpan<char> text, int completedAt)
-			{
-				var completed = entries[completedAt];
-
-				switch (completed.RuleIndex)
-				{
-					case 72:
+					case 73:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -32321,8 +33038,8 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 96:
-								case 97:
+								case 99:
+								case 100:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -32330,11 +33047,11 @@ namespace AspectGenerator.FilterV2
 										captured0From = candidate.Position;
 									}
 									break;
-								case 98:
+								case 101:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
-								case 99:
+								case 102:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured2At < 0)
 										captured2At = candidate.Position;
 									break;
@@ -32391,7 +33108,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 73:
+					case 74:
 					{
 						var captured0At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
@@ -32400,7 +33117,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 100:
+								case 103:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
@@ -32413,14 +33130,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 101)) captured1Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 104)) captured1Count++;
 						}
 						var captured1 = (captured1Count == 0 ? global::System.Array.Empty<NamePatternSyntax>() : new NamePatternSyntax[captured1Count]);
 						var captured1Item = captured1Count;
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 101))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 104))
 							{
 								captured1[--captured1Item] = values15[candidate.Position];
 							}
@@ -32448,7 +33165,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 74:
+					case 75:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -32458,7 +33175,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 102:
+								case 105:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -32478,7 +33195,7 @@ namespace AspectGenerator.FilterV2
 						values18[completedAt] = New_DotGram_Lex_Quoted(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!);
 						break;
 					}
-					case 75:
+					case 76:
 					{
 						var captured0At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
@@ -32487,7 +33204,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 103:
+								case 106:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
@@ -32500,14 +33217,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 104)) captured1Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 107)) captured1Count++;
 						}
 						var captured1 = (captured1Count == 0 ? global::System.Array.Empty<TypePatternSyntax>() : new TypePatternSyntax[captured1Count]);
 						var captured1Item = captured1Count;
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 104))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 107))
 							{
 								captured1[--captured1Item] = values14[candidate.Position];
 							}
@@ -32535,7 +33252,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 76:
+					case 77:
 					{
 						var captured0At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
@@ -32544,7 +33261,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 105:
+								case 108:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
@@ -32558,14 +33275,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 106)) captured1Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 109)) captured1Count++;
 						}
 						var captured1 = (captured1Count == 0 ? global::System.Array.Empty<TypeSuffixSyntax>() : new TypeSuffixSyntax[captured1Count]);
 						var captured1Item = captured1Count;
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 106))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 109))
 							{
 								captured1[--captured1Item] = values20[candidate.Position];
 							}
@@ -32574,7 +33291,7 @@ namespace AspectGenerator.FilterV2
 						values14[completedAt] = New_DotGram_Lex_TypePattern(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!, captured1!);
 						break;
 					}
-					case 77:
+					case 78:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -32584,7 +33301,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 107:
+								case 110:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -32623,7 +33340,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 78:
+					case 79:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -32635,19 +33352,19 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 108:
+								case 111:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 109:
+								case 112:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
-								case 110:
+								case 113:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured2At < 0)
 										captured2At = candidate.Position;
 									break;
-								case 111:
+								case 114:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured3At < 0)
 										captured3At = candidate.Position;
 									break;
@@ -32690,7 +33407,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 79:
+					case 80:
 					{
 						var captured0At = -1;
 						var captured2At = -1;
@@ -32701,17 +33418,17 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 112:
+								case 115:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 114:
-								case 116:
+								case 117:
+								case 119:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured2At < 0)
 										captured2At = candidate.Position;
 									break;
-								case 115:
-								case 117:
+								case 118:
+								case 120:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured3At < 0)
 										captured3At = candidate.Position;
 									break;
@@ -32724,14 +33441,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 113)) captured1Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 116)) captured1Count++;
 						}
 						var captured1 = (captured1Count == 0 ? global::System.Array.Empty<TypePatternSyntax>() : new TypePatternSyntax[captured1Count]);
 						var captured1Item = captured1Count;
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 113))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 116))
 							{
 								captured1[--captured1Item] = values14[candidate.Position];
 							}
@@ -32765,12 +33482,12 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 80:
+					case 81:
 					{
 						values16[completedAt] = New_DotGram_Lex_Close(new SourceSpan(completed.Position, completed.Value - completed.Position));
 						break;
 					}
-					case 81:
+					case 82:
 					{
 						var captured1At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
@@ -32779,7 +33496,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 119:
+								case 122:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
@@ -32790,14 +33507,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt0 = linkHeads[completedAt]; capturedAt0 >= 0; capturedAt0 = linkNexts[capturedAt0])
 						{
 							var candidate = entries[capturedAt0];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 118)) captured0Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 121)) captured0Count++;
 						}
 						var captured0 = (captured0Count == 0 ? global::System.Array.Empty<NamePartSyntax>() : new NamePartSyntax[captured0Count]);
 						var captured0Item = captured0Count;
 						for (var capturedAt0 = linkHeads[completedAt]; capturedAt0 >= 0; capturedAt0 = linkNexts[capturedAt0])
 						{
 							var candidate = entries[capturedAt0];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 118))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 121))
 							{
 								captured0[--captured0Item] = values18[candidate.Position];
 							}
@@ -32809,14 +33526,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt2 = linkHeads[completedAt]; capturedAt2 >= 0; capturedAt2 = linkNexts[capturedAt2])
 						{
 							var candidate = entries[capturedAt2];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 120)) captured2Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 123)) captured2Count++;
 						}
 						var captured2 = (captured2Count == 0 ? global::System.Array.Empty<NameSegmentSyntax>() : new NameSegmentSyntax[captured2Count]);
 						var captured2Item = captured2Count;
 						for (var capturedAt2 = linkHeads[completedAt]; capturedAt2 >= 0; capturedAt2 = linkNexts[capturedAt2])
 						{
 							var candidate = entries[capturedAt2];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 120))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 123))
 							{
 								captured2[--captured2Item] = values17[candidate.Position];
 							}
@@ -32825,7 +33542,7 @@ namespace AspectGenerator.FilterV2
 						values22[completedAt] = New_DotGram_Lex_NameTail(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!, captured1, captured2!);
 						break;
 					}
-					case 82:
+					case 83:
 					{
 						var captured0At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
@@ -32834,7 +33551,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 121:
+								case 124:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
@@ -32848,14 +33565,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 122)) captured1Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 125)) captured1Count++;
 						}
 						var captured1 = (captured1Count == 0 ? global::System.Array.Empty<TypePatternSyntax>() : new TypePatternSyntax[captured1Count]);
 						var captured1Item = captured1Count;
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 122))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 125))
 							{
 								captured1[--captured1Item] = values14[candidate.Position];
 							}
@@ -32864,7 +33581,7 @@ namespace AspectGenerator.FilterV2
 						values21[completedAt] = New_DotGram_Lex_Tuple(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!, captured1!);
 						break;
 					}
-					case 83:
+					case 84:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -32874,11 +33591,11 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 123:
+								case 126:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 124:
+								case 127:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
@@ -32894,14 +33611,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt2 = linkHeads[completedAt]; capturedAt2 >= 0; capturedAt2 = linkNexts[capturedAt2])
 						{
 							var candidate = entries[capturedAt2];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 125)) captured2Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 128)) captured2Count++;
 						}
 						var captured2 = (captured2Count == 0 ? global::System.Array.Empty<FunctionPointerParameterSyntax>() : new FunctionPointerParameterSyntax[captured2Count]);
 						var captured2Item = captured2Count;
 						for (var capturedAt2 = linkHeads[completedAt]; capturedAt2 >= 0; capturedAt2 = linkNexts[capturedAt2])
 						{
 							var candidate = entries[capturedAt2];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 125))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 128))
 							{
 								captured2[--captured2Item] = values25[candidate.Position];
 							}
@@ -32910,7 +33627,7 @@ namespace AspectGenerator.FilterV2
 						values21[completedAt] = New_DotGram_Lex_FunctionPointer(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0, captured1!, captured2!);
 						break;
 					}
-					case 84:
+					case 85:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -32921,8 +33638,8 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 126:
 								case 129:
+								case 132:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -32930,7 +33647,7 @@ namespace AspectGenerator.FilterV2
 										captured0From = candidate.Position;
 									}
 									break;
-								case 127:
+								case 130:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
@@ -32949,14 +33666,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt2 = linkHeads[completedAt]; capturedAt2 >= 0; capturedAt2 = linkNexts[capturedAt2])
 						{
 							var candidate = entries[capturedAt2];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 128)) captured2Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 131)) captured2Count++;
 						}
 						var captured2 = (captured2Count == 0 ? global::System.Array.Empty<string>() : new string[captured2Count]);
 						var captured2Item = captured2Count;
 						for (var capturedAt2 = linkHeads[completedAt]; capturedAt2 >= 0; capturedAt2 = linkNexts[capturedAt2])
 						{
 							var candidate = entries[capturedAt2];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 128))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 131))
 							{
 								captured2[--captured2Item] = values24[candidate.Position];
 							}
@@ -32984,7 +33701,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 85:
+					case 86:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -32994,7 +33711,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 130:
+								case 133:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -33014,7 +33731,7 @@ namespace AspectGenerator.FilterV2
 						values24[completedAt] = New_DotGram_Lex_ConventionName(captured0!);
 						break;
 					}
-					case 86:
+					case 87:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -33024,12 +33741,12 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 131:
+								case 134:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 132:
-								case 133:
+								case 135:
+								case 136:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
@@ -33063,7 +33780,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 87:
+					case 88:
 					{
 						var chosen = -1;
 						for (var chosenAt = linkHeads[completedAt]; chosenAt >= 0; chosenAt = linkNexts[chosenAt])
@@ -33093,7 +33810,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 88:
+					case 89:
 					{
 						var captured0At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
@@ -33102,9 +33819,9 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 134:
-								case 135:
-								case 136:
+								case 137:
+								case 138:
+								case 139:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
@@ -33139,7 +33856,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 89:
+					case 90:
 					{
 						var captured0At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
@@ -33148,7 +33865,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 137:
+								case 140:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
@@ -33161,14 +33878,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 138)) captured1Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 141)) captured1Count++;
 						}
 						var captured1 = (captured1Count == 0 ? global::System.Array.Empty<ParameterPatternSyntax>() : new ParameterPatternSyntax[captured1Count]);
 						var captured1Item = captured1Count;
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 138))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 141))
 							{
 								captured1[--captured1Item] = values28[candidate.Position];
 							}
@@ -33196,7 +33913,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 90:
+					case 91:
 					{
 						var captured1At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
@@ -33205,7 +33922,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 140:
+								case 143:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
@@ -33216,14 +33933,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt0 = linkHeads[completedAt]; capturedAt0 >= 0; capturedAt0 = linkNexts[capturedAt0])
 						{
 							var candidate = entries[capturedAt0];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 139)) captured0Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 142)) captured0Count++;
 						}
 						var captured0 = (captured0Count == 0 ? global::System.Array.Empty<FilterParameterModifier>() : new FilterParameterModifier[captured0Count]);
 						var captured0Item = captured0Count;
 						for (var capturedAt0 = linkHeads[completedAt]; capturedAt0 >= 0; capturedAt0 = linkNexts[capturedAt0])
 						{
 							var candidate = entries[capturedAt0];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 139))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 142))
 							{
 								captured0[--captured0Item] = values26[candidate.Position];
 							}
@@ -33259,7 +33976,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 91:
+					case 92:
 					{
 						var chosen = -1;
 						for (var chosenAt = linkHeads[completedAt]; chosenAt >= 0; chosenAt = linkNexts[chosenAt])
@@ -33295,45 +34012,6 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 95:
-					{
-						var captured0At = -1;
-						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
-						{
-							var candidate = entries[capturedAt];
-
-							switch (candidate.State)
-							{
-								case 141:
-									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
-										captured0At = candidate.Position;
-									break;
-							}
-						}
-
-						global::System.Diagnostics.Debug.Assert(captured0At >= 0);
-						var captured0 = values5[captured0At];
-
-						var captured1Count = 0;
-						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
-						{
-							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 142)) captured1Count++;
-						}
-						var captured1 = (captured1Count == 0 ? global::System.Array.Empty<FilterExpressionSyntax>() : new FilterExpressionSyntax[captured1Count]);
-						var captured1Item = captured1Count;
-						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
-						{
-							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 142))
-							{
-								captured1[--captured1Item] = values5[candidate.Position];
-							}
-						}
-
-						values5[completedAt] = New_DotGram_Or_With1(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!, captured1!);
-						break;
-					}
 					case 96:
 					{
 						var captured0At = -1;
@@ -33343,7 +34021,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 143:
+								case 144:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
@@ -33357,14 +34035,53 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 144)) captured1Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 145)) captured1Count++;
+						}
+						var captured1 = (captured1Count == 0 ? global::System.Array.Empty<FilterExpressionSyntax>() : new FilterExpressionSyntax[captured1Count]);
+						var captured1Item = captured1Count;
+						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
+						{
+							var candidate = entries[capturedAt1];
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 145))
+							{
+								captured1[--captured1Item] = values5[candidate.Position];
+							}
+						}
+
+						values5[completedAt] = New_DotGram_Or_With1(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!, captured1!);
+						break;
+					}
+					case 97:
+					{
+						var captured0At = -1;
+						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
+						{
+							var candidate = entries[capturedAt];
+
+							switch (candidate.State)
+							{
+								case 146:
+									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
+										captured0At = candidate.Position;
+									break;
+							}
+						}
+
+						global::System.Diagnostics.Debug.Assert(captured0At >= 0);
+						var captured0 = values5[captured0At];
+
+						var captured1Count = 0;
+						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
+						{
+							var candidate = entries[capturedAt1];
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 147)) captured1Count++;
 						}
 						var captured1 = (captured1Count == 0 ? global::System.Array.Empty<OperatorToken>() : new OperatorToken[captured1Count]);
 						var captured1Item = captured1Count;
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 144))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 147))
 							{
 								captured1[--captured1Item] = values6[candidate.Position];
 							}
@@ -33374,14 +34091,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt2 = linkHeads[completedAt]; capturedAt2 >= 0; capturedAt2 = linkNexts[capturedAt2])
 						{
 							var candidate = entries[capturedAt2];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 145)) captured2Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 148)) captured2Count++;
 						}
 						var captured2 = (captured2Count == 0 ? global::System.Array.Empty<FilterExpressionSyntax>() : new FilterExpressionSyntax[captured2Count]);
 						var captured2Item = captured2Count;
 						for (var capturedAt2 = linkHeads[completedAt]; capturedAt2 >= 0; capturedAt2 = linkNexts[capturedAt2])
 						{
 							var candidate = entries[capturedAt2];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 145))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 148))
 							{
 								captured2[--captured2Item] = values5[candidate.Position];
 							}
@@ -33390,7 +34107,7 @@ namespace AspectGenerator.FilterV2
 						values5[completedAt] = New_DotGram_And_With1(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!, captured1!, captured2!);
 						break;
 					}
-					case 98:
+					case 99:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -33400,7 +34117,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 146:
+								case 149:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -33439,7 +34156,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 99:
+					case 100:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -33450,17 +34167,17 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 147:
 								case 150:
+								case 153:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 148:
+								case 151:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
-								case 149:
-								case 151:
+								case 152:
+								case 154:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured2At < 0)
 										captured2At = candidate.Position;
 									break;
@@ -33504,7 +34221,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 100:
+					case 101:
 					{
 						var captured0At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
@@ -33513,7 +34230,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 152:
+								case 155:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
@@ -33526,7 +34243,7 @@ namespace AspectGenerator.FilterV2
 						values5[completedAt] = New_DotGram_Group_With1(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!);
 						break;
 					}
-					case 101:
+					case 102:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -33536,41 +34253,43 @@ namespace AspectGenerator.FilterV2
 						var captured4At = -1;
 						var captured5At = -1;
 						var captured6At = -1;
+						var captured7At = -1;
 						for (var capturedAt = linkHeads[completedAt]; capturedAt >= 0; capturedAt = linkNexts[capturedAt])
 						{
 							var candidate = entries[capturedAt];
 
 							switch (candidate.State)
 							{
-								case 153:
-								case 155:
-								case 157:
-								case 159:
-								case 161:
-								case 163:
-								case 165:
-								case 167:
-								case 168:
-									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
-										captured0At = candidate.Position;
-									break;
-								case 154:
 								case 156:
 								case 158:
 								case 160:
 								case 162:
 								case 164:
 								case 166:
+								case 168:
+								case 170:
+								case 171:
+									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
+										captured0At = candidate.Position;
+									break;
+								case 157:
+								case 159:
+								case 161:
+								case 163:
+								case 165:
+								case 167:
+								case 169:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
-								case 169:
+								case 172:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured2At < 0)
 										captured2At = candidate.Position;
 									break;
-								case 170:
-								case 172:
-								case 174:
+								case 173:
+								case 175:
+								case 177:
+								case 179:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured3To < 0)
@@ -33578,17 +34297,21 @@ namespace AspectGenerator.FilterV2
 										captured3From = candidate.Position;
 									}
 									break;
-								case 171:
+								case 174:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured4At < 0)
 										captured4At = candidate.Position;
 									break;
-								case 173:
+								case 176:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured5At < 0)
 										captured5At = candidate.Position;
 									break;
-								case 175:
+								case 178:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured6At < 0)
 										captured6At = candidate.Position;
+									break;
+								case 180:
+									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured7At < 0)
+										captured7At = candidate.Position;
 									break;
 							}
 						}
@@ -33610,6 +34333,8 @@ namespace AspectGenerator.FilterV2
 						NameToken? captured5 = captured5At < 0 ? default(NameToken?) : values8[captured5At];
 
 						NameToken? captured6 = captured6At < 0 ? default(NameToken?) : values8[captured6At];
+
+						NameToken? captured7 = captured7At < 0 ? default(NameToken?) : values8[captured7At];
 
 						var chosen = -1;
 						for (var chosenAt = linkHeads[completedAt]; chosenAt >= 0; chosenAt = linkNexts[chosenAt])
@@ -33661,12 +34386,15 @@ namespace AspectGenerator.FilterV2
 								values5[completedAt] = New11_DotGram_KeyCondition_With1(new SourceSpan(completed.Position, completed.Value - completed.Position), captured3!, (NameToken)captured5!);
 								break;
 							case 12:
-								values5[completedAt] = New12_DotGram_KeyCondition_With1(new SourceSpan(completed.Position, completed.Value - completed.Position), (NameToken)captured6!);
+								values5[completedAt] = New12_DotGram_KeyCondition_With1(new SourceSpan(completed.Position, completed.Value - completed.Position), captured3!, (NameToken)captured6!);
+								break;
+							case 13:
+								values5[completedAt] = New13_DotGram_KeyCondition_With1(new SourceSpan(completed.Position, completed.Value - completed.Position), (NameToken)captured7!);
 								break;
 						}
 						break;
 					}
-					case 102:
+					case 103:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -33676,7 +34404,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 176:
+								case 181:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -33696,7 +34424,7 @@ namespace AspectGenerator.FilterV2
 						values8[completedAt] = New_DotGram_UnknownKey_With1(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!);
 						break;
 					}
-					case 103:
+					case 104:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -33706,7 +34434,7 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 177:
+								case 182:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -33726,7 +34454,7 @@ namespace AspectGenerator.FilterV2
 						values8[completedAt] = New_DotGram_CasedKey_With1(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!);
 						break;
 					}
-					case 104:
+					case 105:
 					{
 						var captured0At = -1;
 						var captured2At = -1;
@@ -33736,12 +34464,12 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 178:
+								case 183:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 180:
-								case 181:
+								case 185:
+								case 186:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured2At < 0)
 										captured2At = candidate.Position;
 									break;
@@ -33754,14 +34482,14 @@ namespace AspectGenerator.FilterV2
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 179)) captured1Count++;
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 184)) captured1Count++;
 						}
 						var captured1 = (captured1Count == 0 ? global::System.Array.Empty<WordSyntax>() : new WordSyntax[captured1Count]);
 						var captured1Item = captured1Count;
 						for (var capturedAt1 = linkHeads[completedAt]; capturedAt1 >= 0; capturedAt1 = linkNexts[capturedAt1])
 						{
 							var candidate = entries[capturedAt1];
-							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 179))
+							if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && (candidate.State == 184))
 							{
 								captured1[--captured1Item] = values11[candidate.Position];
 							}
@@ -33791,7 +34519,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 105:
+					case 106:
 					{
 						var captured0From = -1;
 						var captured0To   = -1;
@@ -33801,8 +34529,8 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 182:
-								case 183:
+								case 187:
+								case 188:
 									if (candidate.Kind == ParserEntry.Capture && candidate.CallIndex == completedAt)
 									{
 										if (captured0To < 0)
@@ -33853,7 +34581,7 @@ namespace AspectGenerator.FilterV2
 						}
 						break;
 					}
-					case 106:
+					case 107:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -33864,15 +34592,15 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 184:
+								case 189:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 185:
+								case 190:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
-								case 186:
+								case 191:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured2At < 0)
 										captured2At = candidate.Position;
 									break;
@@ -33889,12 +34617,21 @@ namespace AspectGenerator.FilterV2
 						values12[completedAt] = New_DotGram_Signature_With1(new SourceSpan(completed.Position, completed.Value - completed.Position), captured0!, captured1, captured2);
 						break;
 					}
-					case 107:
+					case 108:
 					{
 						values5[completedAt] = New_DotGram_ReservedLiteral_With1(new SourceSpan(completed.Position, completed.Value - completed.Position));
 						break;
 					}
-					case 108:
+				}
+			}
+
+			void MaterializePart2_DotGram(global::System.ReadOnlySpan<char> text, int completedAt)
+			{
+				var completed = entries[completedAt];
+
+				switch (completed.RuleIndex)
+				{
+					case 109:
 					{
 						var captured0At = -1;
 						var captured1At = -1;
@@ -33906,19 +34643,19 @@ namespace AspectGenerator.FilterV2
 
 							switch (candidate.State)
 							{
-								case 187:
+								case 192:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured0At < 0)
 										captured0At = candidate.Position;
 									break;
-								case 188:
+								case 193:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured1At < 0)
 										captured1At = candidate.Position;
 									break;
-								case 189:
+								case 194:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured2At < 0)
 										captured2At = candidate.Position;
 									break;
-								case 190:
+								case 195:
 									if (candidate.Kind == ParserEntry.RuleCapture && candidate.CallIndex == completedAt && captured3At < 0)
 										captured3At = candidate.Position;
 									break;
@@ -34016,39 +34753,37 @@ namespace AspectGenerator.FilterV2
 
 		static readonly byte[] RecognizeClass8_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,0,0,0,1,0,0,1,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
-		static readonly byte[] RecognizeClass9_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
-
-		static readonly byte[] RecognizeClass10_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
+		static readonly byte[] RecognizeClass9_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
 		static readonly char[] RecognizeSet4_DotGram = { '"', '"', '*', '*', '0', '9', '?', 'Z', '\\', '\\', '_', '_', 'a', '{', '\u00AA', '\u00AA', '\u00AD', '\u00AD', '\u00B5', '\u00B5', '\u00BA', '\u00BA', '\u00C0', '\u00D6', '\u00D8', '\u00F6', '\u00F8', '\u02C1', '\u02C6', '\u02D1', '\u02E0', '\u02E4', '\u02EC', '\u02EC', '\u02EE', '\u02EE', '\u0300', '\u0374', '\u0376', '\u0377', '\u037A', '\u037D', '\u037F', '\u037F', '\u0386', '\u0386', '\u0388', '\u038A', '\u038C', '\u038C', '\u038E', '\u03A1', '\u03A3', '\u03F5', '\u03F7', '\u0481', '\u0483', '\u0487', '\u048A', '\u052F', '\u0531', '\u0556', '\u0559', '\u0559', '\u0560', '\u0588', '\u0591', '\u05BD', '\u05BF', '\u05BF', '\u05C1', '\u05C2', '\u05C4', '\u05C5', '\u05C7', '\u05C7', '\u05D0', '\u05EA', '\u05EF', '\u05F2', '\u0600', '\u0605', '\u0610', '\u061A', '\u061C', '\u061C', '\u0620', '\u0669', '\u066E', '\u06D3', '\u06D5', '\u06DD', '\u06DF', '\u06E8', '\u06EA', '\u06FC', '\u06FF', '\u06FF', '\u070F', '\u074A', '\u074D', '\u07B1', '\u07C0', '\u07F5', '\u07FA', '\u07FA', '\u07FD', '\u07FD', '\u0800', '\u082D', '\u0840', '\u085B', '\u0860', '\u086A', '\u0870', '\u0887', '\u0889', '\u088E', '\u0890', '\u0891', '\u0897', '\u0963', '\u0966', '\u096F', '\u0971', '\u0983', '\u0985', '\u098C', '\u098F', '\u0990', '\u0993', '\u09A8', '\u09AA', '\u09B0', '\u09B2', '\u09B2', '\u09B6', '\u09B9', '\u09BC', '\u09C4', '\u09C7', '\u09C8', '\u09CB', '\u09CE', '\u09D7', '\u09D7', '\u09DC', '\u09DD', '\u09DF', '\u09E3', '\u09E6', '\u09F1', '\u09FC', '\u09FC', '\u09FE', '\u09FE', '\u0A01', '\u0A03', '\u0A05', '\u0A0A', '\u0A0F', '\u0A10', '\u0A13', '\u0A28', '\u0A2A', '\u0A30', '\u0A32', '\u0A33', '\u0A35', '\u0A36', '\u0A38', '\u0A39', '\u0A3C', '\u0A3C', '\u0A3E', '\u0A42', '\u0A47', '\u0A48', '\u0A4B', '\u0A4D', '\u0A51', '\u0A51', '\u0A59', '\u0A5C', '\u0A5E', '\u0A5E', '\u0A66', '\u0A75', '\u0A81', '\u0A83', '\u0A85', '\u0A8D', '\u0A8F', '\u0A91', '\u0A93', '\u0AA8', '\u0AAA', '\u0AB0', '\u0AB2', '\u0AB3', '\u0AB5', '\u0AB9', '\u0ABC', '\u0AC5', '\u0AC7', '\u0AC9', '\u0ACB', '\u0ACD', '\u0AD0', '\u0AD0', '\u0AE0', '\u0AE3', '\u0AE6', '\u0AEF', '\u0AF9', '\u0AFF', '\u0B01', '\u0B03', '\u0B05', '\u0B0C', '\u0B0F', '\u0B10', '\u0B13', '\u0B28', '\u0B2A', '\u0B30', '\u0B32', '\u0B33', '\u0B35', '\u0B39', '\u0B3C', '\u0B44', '\u0B47', '\u0B48', '\u0B4B', '\u0B4D', '\u0B55', '\u0B57', '\u0B5C', '\u0B5D', '\u0B5F', '\u0B63', '\u0B66', '\u0B6F', '\u0B71', '\u0B71', '\u0B82', '\u0B83', '\u0B85', '\u0B8A', '\u0B8E', '\u0B90', '\u0B92', '\u0B95', '\u0B99', '\u0B9A', '\u0B9C', '\u0B9C', '\u0B9E', '\u0B9F', '\u0BA3', '\u0BA4', '\u0BA8', '\u0BAA', '\u0BAE', '\u0BB9', '\u0BBE', '\u0BC2', '\u0BC6', '\u0BC8', '\u0BCA', '\u0BCD', '\u0BD0', '\u0BD0', '\u0BD7', '\u0BD7', '\u0BE6', '\u0BEF', '\u0C00', '\u0C0C', '\u0C0E', '\u0C10', '\u0C12', '\u0C28', '\u0C2A', '\u0C39', '\u0C3C', '\u0C44', '\u0C46', '\u0C48', '\u0C4A', '\u0C4D', '\u0C55', '\u0C56', '\u0C58', '\u0C5A', '\u0C5D', '\u0C5D', '\u0C60', '\u0C63', '\u0C66', '\u0C6F', '\u0C80', '\u0C83', '\u0C85', '\u0C8C', '\u0C8E', '\u0C90', '\u0C92', '\u0CA8', '\u0CAA', '\u0CB3', '\u0CB5', '\u0CB9', '\u0CBC', '\u0CC4', '\u0CC6', '\u0CC8', '\u0CCA', '\u0CCD', '\u0CD5', '\u0CD6', '\u0CDD', '\u0CDE', '\u0CE0', '\u0CE3', '\u0CE6', '\u0CEF', '\u0CF1', '\u0CF3', '\u0D00', '\u0D0C', '\u0D0E', '\u0D10', '\u0D12', '\u0D44', '\u0D46', '\u0D48', '\u0D4A', '\u0D4E', '\u0D54', '\u0D57', '\u0D5F', '\u0D63', '\u0D66', '\u0D6F', '\u0D7A', '\u0D7F', '\u0D81', '\u0D83', '\u0D85', '\u0D96', '\u0D9A', '\u0DB1', '\u0DB3', '\u0DBB', '\u0DBD', '\u0DBD', '\u0DC0', '\u0DC6', '\u0DCA', '\u0DCA', '\u0DCF', '\u0DD4', '\u0DD6', '\u0DD6', '\u0DD8', '\u0DDF', '\u0DE6', '\u0DEF', '\u0DF2', '\u0DF3', '\u0E01', '\u0E3A', '\u0E40', '\u0E4E', '\u0E50', '\u0E59', '\u0E81', '\u0E82', '\u0E84', '\u0E84', '\u0E86', '\u0E8A', '\u0E8C', '\u0EA3', '\u0EA5', '\u0EA5', '\u0EA7', '\u0EBD', '\u0EC0', '\u0EC4', '\u0EC6', '\u0EC6', '\u0EC8', '\u0ECE', '\u0ED0', '\u0ED9', '\u0EDC', '\u0EDF', '\u0F00', '\u0F00', '\u0F18', '\u0F19', '\u0F20', '\u0F29', '\u0F35', '\u0F35', '\u0F37', '\u0F37', '\u0F39', '\u0F39', '\u0F3E', '\u0F47', '\u0F49', '\u0F6C', '\u0F71', '\u0F84', '\u0F86', '\u0F97', '\u0F99', '\u0FBC', '\u0FC6', '\u0FC6', '\u1000', '\u1049', '\u1050', '\u109D', '\u10A0', '\u10C5', '\u10C7', '\u10C7', '\u10CD', '\u10CD', '\u10D0', '\u10FA', '\u10FC', '\u1248', '\u124A', '\u124D', '\u1250', '\u1256', '\u1258', '\u1258', '\u125A', '\u125D', '\u1260', '\u1288', '\u128A', '\u128D', '\u1290', '\u12B0', '\u12B2', '\u12B5', '\u12B8', '\u12BE', '\u12C0', '\u12C0', '\u12C2', '\u12C5', '\u12C8', '\u12D6', '\u12D8', '\u1310', '\u1312', '\u1315', '\u1318', '\u135A', '\u135D', '\u135F', '\u1380', '\u138F', '\u13A0', '\u13F5', '\u13F8', '\u13FD', '\u1401', '\u166C', '\u166F', '\u167F', '\u1681', '\u169A', '\u16A0', '\u16EA', '\u16EE', '\u16F8', '\u1700', '\u1715', '\u171F', '\u1734', '\u1740', '\u1753', '\u1760', '\u176C', '\u176E', '\u1770', '\u1772', '\u1773', '\u1780', '\u17D3', '\u17D7', '\u17D7', '\u17DC', '\u17DD', '\u17E0', '\u17E9', '\u180B', '\u1819', '\u1820', '\u1878', '\u1880', '\u18AA', '\u18B0', '\u18F5', '\u1900', '\u191E', '\u1920', '\u192B', '\u1930', '\u193B', '\u1946', '\u196D', '\u1970', '\u1974', '\u1980', '\u19AB', '\u19B0', '\u19C9', '\u19D0', '\u19D9', '\u1A00', '\u1A1B', '\u1A20', '\u1A5E', '\u1A60', '\u1A7C', '\u1A7F', '\u1A89', '\u1A90', '\u1A99', '\u1AA7', '\u1AA7', '\u1AB0', '\u1ABD', '\u1ABF', '\u1ACE', '\u1B00', '\u1B4C', '\u1B50', '\u1B59', '\u1B6B', '\u1B73', '\u1B80', '\u1BF3', '\u1C00', '\u1C37', '\u1C40', '\u1C49', '\u1C4D', '\u1C7D', '\u1C80', '\u1C8A', '\u1C90', '\u1CBA', '\u1CBD', '\u1CBF', '\u1CD0', '\u1CD2', '\u1CD4', '\u1CFA', '\u1D00', '\u1F15', '\u1F18', '\u1F1D', '\u1F20', '\u1F45', '\u1F48', '\u1F4D', '\u1F50', '\u1F57', '\u1F59', '\u1F59', '\u1F5B', '\u1F5B', '\u1F5D', '\u1F5D', '\u1F5F', '\u1F7D', '\u1F80', '\u1FB4', '\u1FB6', '\u1FBC', '\u1FBE', '\u1FBE', '\u1FC2', '\u1FC4', '\u1FC6', '\u1FCC', '\u1FD0', '\u1FD3', '\u1FD6', '\u1FDB', '\u1FE0', '\u1FEC', '\u1FF2', '\u1FF4', '\u1FF6', '\u1FFC', '\u200B', '\u200F', '\u202A', '\u202E', '\u203F', '\u2040', '\u2054', '\u2054', '\u2060', '\u2064', '\u2066', '\u206F', '\u2071', '\u2071', '\u207F', '\u207F', '\u2090', '\u209C', '\u20D0', '\u20DC', '\u20E1', '\u20E1', '\u20E5', '\u20F0', '\u2102', '\u2102', '\u2107', '\u2107', '\u210A', '\u2113', '\u2115', '\u2115', '\u2119', '\u211D', '\u2124', '\u2124', '\u2126', '\u2126', '\u2128', '\u2128', '\u212A', '\u212D', '\u212F', '\u2139', '\u213C', '\u213F', '\u2145', '\u2149', '\u214E', '\u214E', '\u2160', '\u2188', '\u2C00', '\u2CE4', '\u2CEB', '\u2CF3', '\u2D00', '\u2D25', '\u2D27', '\u2D27', '\u2D2D', '\u2D2D', '\u2D30', '\u2D67', '\u2D6F', '\u2D6F', '\u2D7F', '\u2D96', '\u2DA0', '\u2DA6', '\u2DA8', '\u2DAE', '\u2DB0', '\u2DB6', '\u2DB8', '\u2DBE', '\u2DC0', '\u2DC6', '\u2DC8', '\u2DCE', '\u2DD0', '\u2DD6', '\u2DD8', '\u2DDE', '\u2DE0', '\u2DFF', '\u2E2F', '\u2E2F', '\u3005', '\u3007', '\u3021', '\u302F', '\u3031', '\u3035', '\u3038', '\u303C', '\u3041', '\u3096', '\u3099', '\u309A', '\u309D', '\u309F', '\u30A1', '\u30FA', '\u30FC', '\u30FF', '\u3105', '\u312F', '\u3131', '\u318E', '\u31A0', '\u31BF', '\u31F0', '\u31FF', '\u3400', '\u4DBF', '\u4E00', '\uA48C', '\uA4D0', '\uA4FD', '\uA500', '\uA60C', '\uA610', '\uA62B', '\uA640', '\uA66F', '\uA674', '\uA67D', '\uA67F', '\uA6F1', '\uA717', '\uA71F', '\uA722', '\uA788', '\uA78B', '\uA7CD', '\uA7D0', '\uA7D1', '\uA7D3', '\uA7D3', '\uA7D5', '\uA7DC', '\uA7F2', '\uA827', '\uA82C', '\uA82C', '\uA840', '\uA873', '\uA880', '\uA8C5', '\uA8D0', '\uA8D9', '\uA8E0', '\uA8F7', '\uA8FB', '\uA8FB', '\uA8FD', '\uA92D', '\uA930', '\uA953', '\uA960', '\uA97C', '\uA980', '\uA9C0', '\uA9CF', '\uA9D9', '\uA9E0', '\uA9FE', '\uAA00', '\uAA36', '\uAA40', '\uAA4D', '\uAA50', '\uAA59', '\uAA60', '\uAA76', '\uAA7A', '\uAAC2', '\uAADB', '\uAADD', '\uAAE0', '\uAAEF', '\uAAF2', '\uAAF6', '\uAB01', '\uAB06', '\uAB09', '\uAB0E', '\uAB11', '\uAB16', '\uAB20', '\uAB26', '\uAB28', '\uAB2E', '\uAB30', '\uAB5A', '\uAB5C', '\uAB69', '\uAB70', '\uABEA', '\uABEC', '\uABED', '\uABF0', '\uABF9', '\uAC00', '\uD7A3', '\uD7B0', '\uD7C6', '\uD7CB', '\uD7FB', '\uF900', '\uFA6D', '\uFA70', '\uFAD9', '\uFB00', '\uFB06', '\uFB13', '\uFB17', '\uFB1D', '\uFB28', '\uFB2A', '\uFB36', '\uFB38', '\uFB3C', '\uFB3E', '\uFB3E', '\uFB40', '\uFB41', '\uFB43', '\uFB44', '\uFB46', '\uFBB1', '\uFBD3', '\uFD3D', '\uFD50', '\uFD8F', '\uFD92', '\uFDC7', '\uFDF0', '\uFDFB', '\uFE00', '\uFE0F', '\uFE20', '\uFE2F', '\uFE33', '\uFE34', '\uFE4D', '\uFE4F', '\uFE70', '\uFE74', '\uFE76', '\uFEFC', '\uFEFF', '\uFEFF', '\uFF10', '\uFF19', '\uFF21', '\uFF3A', '\uFF3F', '\uFF3F', '\uFF41', '\uFF5A', '\uFF66', '\uFFBE', '\uFFC2', '\uFFC7', '\uFFCA', '\uFFCF', '\uFFD2', '\uFFD7', '\uFFDA', '\uFFDC', '\uFFF9', '\uFFFB' };
 
-		static readonly byte[] RecognizeClass11_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
+		static readonly byte[] RecognizeClass10_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
 		static readonly char[] RecognizeSet5_DotGram = { '"', '"', '(', '(', '*', '*', '0', '9', '?', 'Z', '\\', '\\', '_', '_', 'a', '{', '\u00AA', '\u00AA', '\u00AD', '\u00AD', '\u00B5', '\u00B5', '\u00BA', '\u00BA', '\u00C0', '\u00D6', '\u00D8', '\u00F6', '\u00F8', '\u02C1', '\u02C6', '\u02D1', '\u02E0', '\u02E4', '\u02EC', '\u02EC', '\u02EE', '\u02EE', '\u0300', '\u0374', '\u0376', '\u0377', '\u037A', '\u037D', '\u037F', '\u037F', '\u0386', '\u0386', '\u0388', '\u038A', '\u038C', '\u038C', '\u038E', '\u03A1', '\u03A3', '\u03F5', '\u03F7', '\u0481', '\u0483', '\u0487', '\u048A', '\u052F', '\u0531', '\u0556', '\u0559', '\u0559', '\u0560', '\u0588', '\u0591', '\u05BD', '\u05BF', '\u05BF', '\u05C1', '\u05C2', '\u05C4', '\u05C5', '\u05C7', '\u05C7', '\u05D0', '\u05EA', '\u05EF', '\u05F2', '\u0600', '\u0605', '\u0610', '\u061A', '\u061C', '\u061C', '\u0620', '\u0669', '\u066E', '\u06D3', '\u06D5', '\u06DD', '\u06DF', '\u06E8', '\u06EA', '\u06FC', '\u06FF', '\u06FF', '\u070F', '\u074A', '\u074D', '\u07B1', '\u07C0', '\u07F5', '\u07FA', '\u07FA', '\u07FD', '\u07FD', '\u0800', '\u082D', '\u0840', '\u085B', '\u0860', '\u086A', '\u0870', '\u0887', '\u0889', '\u088E', '\u0890', '\u0891', '\u0897', '\u0963', '\u0966', '\u096F', '\u0971', '\u0983', '\u0985', '\u098C', '\u098F', '\u0990', '\u0993', '\u09A8', '\u09AA', '\u09B0', '\u09B2', '\u09B2', '\u09B6', '\u09B9', '\u09BC', '\u09C4', '\u09C7', '\u09C8', '\u09CB', '\u09CE', '\u09D7', '\u09D7', '\u09DC', '\u09DD', '\u09DF', '\u09E3', '\u09E6', '\u09F1', '\u09FC', '\u09FC', '\u09FE', '\u09FE', '\u0A01', '\u0A03', '\u0A05', '\u0A0A', '\u0A0F', '\u0A10', '\u0A13', '\u0A28', '\u0A2A', '\u0A30', '\u0A32', '\u0A33', '\u0A35', '\u0A36', '\u0A38', '\u0A39', '\u0A3C', '\u0A3C', '\u0A3E', '\u0A42', '\u0A47', '\u0A48', '\u0A4B', '\u0A4D', '\u0A51', '\u0A51', '\u0A59', '\u0A5C', '\u0A5E', '\u0A5E', '\u0A66', '\u0A75', '\u0A81', '\u0A83', '\u0A85', '\u0A8D', '\u0A8F', '\u0A91', '\u0A93', '\u0AA8', '\u0AAA', '\u0AB0', '\u0AB2', '\u0AB3', '\u0AB5', '\u0AB9', '\u0ABC', '\u0AC5', '\u0AC7', '\u0AC9', '\u0ACB', '\u0ACD', '\u0AD0', '\u0AD0', '\u0AE0', '\u0AE3', '\u0AE6', '\u0AEF', '\u0AF9', '\u0AFF', '\u0B01', '\u0B03', '\u0B05', '\u0B0C', '\u0B0F', '\u0B10', '\u0B13', '\u0B28', '\u0B2A', '\u0B30', '\u0B32', '\u0B33', '\u0B35', '\u0B39', '\u0B3C', '\u0B44', '\u0B47', '\u0B48', '\u0B4B', '\u0B4D', '\u0B55', '\u0B57', '\u0B5C', '\u0B5D', '\u0B5F', '\u0B63', '\u0B66', '\u0B6F', '\u0B71', '\u0B71', '\u0B82', '\u0B83', '\u0B85', '\u0B8A', '\u0B8E', '\u0B90', '\u0B92', '\u0B95', '\u0B99', '\u0B9A', '\u0B9C', '\u0B9C', '\u0B9E', '\u0B9F', '\u0BA3', '\u0BA4', '\u0BA8', '\u0BAA', '\u0BAE', '\u0BB9', '\u0BBE', '\u0BC2', '\u0BC6', '\u0BC8', '\u0BCA', '\u0BCD', '\u0BD0', '\u0BD0', '\u0BD7', '\u0BD7', '\u0BE6', '\u0BEF', '\u0C00', '\u0C0C', '\u0C0E', '\u0C10', '\u0C12', '\u0C28', '\u0C2A', '\u0C39', '\u0C3C', '\u0C44', '\u0C46', '\u0C48', '\u0C4A', '\u0C4D', '\u0C55', '\u0C56', '\u0C58', '\u0C5A', '\u0C5D', '\u0C5D', '\u0C60', '\u0C63', '\u0C66', '\u0C6F', '\u0C80', '\u0C83', '\u0C85', '\u0C8C', '\u0C8E', '\u0C90', '\u0C92', '\u0CA8', '\u0CAA', '\u0CB3', '\u0CB5', '\u0CB9', '\u0CBC', '\u0CC4', '\u0CC6', '\u0CC8', '\u0CCA', '\u0CCD', '\u0CD5', '\u0CD6', '\u0CDD', '\u0CDE', '\u0CE0', '\u0CE3', '\u0CE6', '\u0CEF', '\u0CF1', '\u0CF3', '\u0D00', '\u0D0C', '\u0D0E', '\u0D10', '\u0D12', '\u0D44', '\u0D46', '\u0D48', '\u0D4A', '\u0D4E', '\u0D54', '\u0D57', '\u0D5F', '\u0D63', '\u0D66', '\u0D6F', '\u0D7A', '\u0D7F', '\u0D81', '\u0D83', '\u0D85', '\u0D96', '\u0D9A', '\u0DB1', '\u0DB3', '\u0DBB', '\u0DBD', '\u0DBD', '\u0DC0', '\u0DC6', '\u0DCA', '\u0DCA', '\u0DCF', '\u0DD4', '\u0DD6', '\u0DD6', '\u0DD8', '\u0DDF', '\u0DE6', '\u0DEF', '\u0DF2', '\u0DF3', '\u0E01', '\u0E3A', '\u0E40', '\u0E4E', '\u0E50', '\u0E59', '\u0E81', '\u0E82', '\u0E84', '\u0E84', '\u0E86', '\u0E8A', '\u0E8C', '\u0EA3', '\u0EA5', '\u0EA5', '\u0EA7', '\u0EBD', '\u0EC0', '\u0EC4', '\u0EC6', '\u0EC6', '\u0EC8', '\u0ECE', '\u0ED0', '\u0ED9', '\u0EDC', '\u0EDF', '\u0F00', '\u0F00', '\u0F18', '\u0F19', '\u0F20', '\u0F29', '\u0F35', '\u0F35', '\u0F37', '\u0F37', '\u0F39', '\u0F39', '\u0F3E', '\u0F47', '\u0F49', '\u0F6C', '\u0F71', '\u0F84', '\u0F86', '\u0F97', '\u0F99', '\u0FBC', '\u0FC6', '\u0FC6', '\u1000', '\u1049', '\u1050', '\u109D', '\u10A0', '\u10C5', '\u10C7', '\u10C7', '\u10CD', '\u10CD', '\u10D0', '\u10FA', '\u10FC', '\u1248', '\u124A', '\u124D', '\u1250', '\u1256', '\u1258', '\u1258', '\u125A', '\u125D', '\u1260', '\u1288', '\u128A', '\u128D', '\u1290', '\u12B0', '\u12B2', '\u12B5', '\u12B8', '\u12BE', '\u12C0', '\u12C0', '\u12C2', '\u12C5', '\u12C8', '\u12D6', '\u12D8', '\u1310', '\u1312', '\u1315', '\u1318', '\u135A', '\u135D', '\u135F', '\u1380', '\u138F', '\u13A0', '\u13F5', '\u13F8', '\u13FD', '\u1401', '\u166C', '\u166F', '\u167F', '\u1681', '\u169A', '\u16A0', '\u16EA', '\u16EE', '\u16F8', '\u1700', '\u1715', '\u171F', '\u1734', '\u1740', '\u1753', '\u1760', '\u176C', '\u176E', '\u1770', '\u1772', '\u1773', '\u1780', '\u17D3', '\u17D7', '\u17D7', '\u17DC', '\u17DD', '\u17E0', '\u17E9', '\u180B', '\u1819', '\u1820', '\u1878', '\u1880', '\u18AA', '\u18B0', '\u18F5', '\u1900', '\u191E', '\u1920', '\u192B', '\u1930', '\u193B', '\u1946', '\u196D', '\u1970', '\u1974', '\u1980', '\u19AB', '\u19B0', '\u19C9', '\u19D0', '\u19D9', '\u1A00', '\u1A1B', '\u1A20', '\u1A5E', '\u1A60', '\u1A7C', '\u1A7F', '\u1A89', '\u1A90', '\u1A99', '\u1AA7', '\u1AA7', '\u1AB0', '\u1ABD', '\u1ABF', '\u1ACE', '\u1B00', '\u1B4C', '\u1B50', '\u1B59', '\u1B6B', '\u1B73', '\u1B80', '\u1BF3', '\u1C00', '\u1C37', '\u1C40', '\u1C49', '\u1C4D', '\u1C7D', '\u1C80', '\u1C8A', '\u1C90', '\u1CBA', '\u1CBD', '\u1CBF', '\u1CD0', '\u1CD2', '\u1CD4', '\u1CFA', '\u1D00', '\u1F15', '\u1F18', '\u1F1D', '\u1F20', '\u1F45', '\u1F48', '\u1F4D', '\u1F50', '\u1F57', '\u1F59', '\u1F59', '\u1F5B', '\u1F5B', '\u1F5D', '\u1F5D', '\u1F5F', '\u1F7D', '\u1F80', '\u1FB4', '\u1FB6', '\u1FBC', '\u1FBE', '\u1FBE', '\u1FC2', '\u1FC4', '\u1FC6', '\u1FCC', '\u1FD0', '\u1FD3', '\u1FD6', '\u1FDB', '\u1FE0', '\u1FEC', '\u1FF2', '\u1FF4', '\u1FF6', '\u1FFC', '\u200B', '\u200F', '\u202A', '\u202E', '\u203F', '\u2040', '\u2054', '\u2054', '\u2060', '\u2064', '\u2066', '\u206F', '\u2071', '\u2071', '\u207F', '\u207F', '\u2090', '\u209C', '\u20D0', '\u20DC', '\u20E1', '\u20E1', '\u20E5', '\u20F0', '\u2102', '\u2102', '\u2107', '\u2107', '\u210A', '\u2113', '\u2115', '\u2115', '\u2119', '\u211D', '\u2124', '\u2124', '\u2126', '\u2126', '\u2128', '\u2128', '\u212A', '\u212D', '\u212F', '\u2139', '\u213C', '\u213F', '\u2145', '\u2149', '\u214E', '\u214E', '\u2160', '\u2188', '\u2C00', '\u2CE4', '\u2CEB', '\u2CF3', '\u2D00', '\u2D25', '\u2D27', '\u2D27', '\u2D2D', '\u2D2D', '\u2D30', '\u2D67', '\u2D6F', '\u2D6F', '\u2D7F', '\u2D96', '\u2DA0', '\u2DA6', '\u2DA8', '\u2DAE', '\u2DB0', '\u2DB6', '\u2DB8', '\u2DBE', '\u2DC0', '\u2DC6', '\u2DC8', '\u2DCE', '\u2DD0', '\u2DD6', '\u2DD8', '\u2DDE', '\u2DE0', '\u2DFF', '\u2E2F', '\u2E2F', '\u3005', '\u3007', '\u3021', '\u302F', '\u3031', '\u3035', '\u3038', '\u303C', '\u3041', '\u3096', '\u3099', '\u309A', '\u309D', '\u309F', '\u30A1', '\u30FA', '\u30FC', '\u30FF', '\u3105', '\u312F', '\u3131', '\u318E', '\u31A0', '\u31BF', '\u31F0', '\u31FF', '\u3400', '\u4DBF', '\u4E00', '\uA48C', '\uA4D0', '\uA4FD', '\uA500', '\uA60C', '\uA610', '\uA62B', '\uA640', '\uA66F', '\uA674', '\uA67D', '\uA67F', '\uA6F1', '\uA717', '\uA71F', '\uA722', '\uA788', '\uA78B', '\uA7CD', '\uA7D0', '\uA7D1', '\uA7D3', '\uA7D3', '\uA7D5', '\uA7DC', '\uA7F2', '\uA827', '\uA82C', '\uA82C', '\uA840', '\uA873', '\uA880', '\uA8C5', '\uA8D0', '\uA8D9', '\uA8E0', '\uA8F7', '\uA8FB', '\uA8FB', '\uA8FD', '\uA92D', '\uA930', '\uA953', '\uA960', '\uA97C', '\uA980', '\uA9C0', '\uA9CF', '\uA9D9', '\uA9E0', '\uA9FE', '\uAA00', '\uAA36', '\uAA40', '\uAA4D', '\uAA50', '\uAA59', '\uAA60', '\uAA76', '\uAA7A', '\uAAC2', '\uAADB', '\uAADD', '\uAAE0', '\uAAEF', '\uAAF2', '\uAAF6', '\uAB01', '\uAB06', '\uAB09', '\uAB0E', '\uAB11', '\uAB16', '\uAB20', '\uAB26', '\uAB28', '\uAB2E', '\uAB30', '\uAB5A', '\uAB5C', '\uAB69', '\uAB70', '\uABEA', '\uABEC', '\uABED', '\uABF0', '\uABF9', '\uAC00', '\uD7A3', '\uD7B0', '\uD7C6', '\uD7CB', '\uD7FB', '\uF900', '\uFA6D', '\uFA70', '\uFAD9', '\uFB00', '\uFB06', '\uFB13', '\uFB17', '\uFB1D', '\uFB28', '\uFB2A', '\uFB36', '\uFB38', '\uFB3C', '\uFB3E', '\uFB3E', '\uFB40', '\uFB41', '\uFB43', '\uFB44', '\uFB46', '\uFBB1', '\uFBD3', '\uFD3D', '\uFD50', '\uFD8F', '\uFD92', '\uFDC7', '\uFDF0', '\uFDFB', '\uFE00', '\uFE0F', '\uFE20', '\uFE2F', '\uFE33', '\uFE34', '\uFE4D', '\uFE4F', '\uFE70', '\uFE74', '\uFE76', '\uFEFC', '\uFEFF', '\uFEFF', '\uFF10', '\uFF19', '\uFF21', '\uFF3A', '\uFF3F', '\uFF3F', '\uFF41', '\uFF5A', '\uFF66', '\uFFBE', '\uFFC2', '\uFFC7', '\uFFCA', '\uFFCF', '\uFFD2', '\uFFD7', '\uFFDA', '\uFFDC', '\uFFF9', '\uFFFB' };
 
-		static readonly byte[] RecognizeClass12_DotGram = { 0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,1,1,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
+		static readonly byte[] RecognizeClass11_DotGram = { 0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,1,1,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
-		static readonly byte[] RecognizeClass13_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,1,1,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
+		static readonly byte[] RecognizeClass12_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,1,1,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
-		static readonly byte[] RecognizeClass14_DotGram = { 0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
+		static readonly byte[] RecognizeClass13_DotGram = { 0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
-		static readonly byte[] RecognizeClass15_DotGram = { 0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
+		static readonly byte[] RecognizeClass14_DotGram = { 0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
-		static readonly byte[] RecognizeClass16_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
+		static readonly byte[] RecognizeClass15_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
 		static readonly char[] RecognizeSet6_DotGram = { '0', '9', 'A', 'Z', '_', '_', 'a', 'z', '\u00AA', '\u00AA', '\u00AD', '\u00AD', '\u00B5', '\u00B5', '\u00BA', '\u00BA', '\u00C0', '\u00D6', '\u00D8', '\u00F6', '\u00F8', '\u02C1', '\u02C6', '\u02D1', '\u02E0', '\u02E4', '\u02EC', '\u02EC', '\u02EE', '\u02EE', '\u0300', '\u0374', '\u0376', '\u0377', '\u037A', '\u037D', '\u037F', '\u037F', '\u0386', '\u0386', '\u0388', '\u038A', '\u038C', '\u038C', '\u038E', '\u03A1', '\u03A3', '\u03F5', '\u03F7', '\u0481', '\u0483', '\u0487', '\u048A', '\u052F', '\u0531', '\u0556', '\u0559', '\u0559', '\u0560', '\u0588', '\u0591', '\u05BD', '\u05BF', '\u05BF', '\u05C1', '\u05C2', '\u05C4', '\u05C5', '\u05C7', '\u05C7', '\u05D0', '\u05EA', '\u05EF', '\u05F2', '\u0600', '\u0605', '\u0610', '\u061A', '\u061C', '\u061C', '\u0620', '\u0669', '\u066E', '\u06D3', '\u06D5', '\u06DD', '\u06DF', '\u06E8', '\u06EA', '\u06FC', '\u06FF', '\u06FF', '\u070F', '\u074A', '\u074D', '\u07B1', '\u07C0', '\u07F5', '\u07FA', '\u07FA', '\u07FD', '\u07FD', '\u0800', '\u082D', '\u0840', '\u085B', '\u0860', '\u086A', '\u0870', '\u0887', '\u0889', '\u088E', '\u0890', '\u0891', '\u0897', '\u0963', '\u0966', '\u096F', '\u0971', '\u0983', '\u0985', '\u098C', '\u098F', '\u0990', '\u0993', '\u09A8', '\u09AA', '\u09B0', '\u09B2', '\u09B2', '\u09B6', '\u09B9', '\u09BC', '\u09C4', '\u09C7', '\u09C8', '\u09CB', '\u09CE', '\u09D7', '\u09D7', '\u09DC', '\u09DD', '\u09DF', '\u09E3', '\u09E6', '\u09F1', '\u09FC', '\u09FC', '\u09FE', '\u09FE', '\u0A01', '\u0A03', '\u0A05', '\u0A0A', '\u0A0F', '\u0A10', '\u0A13', '\u0A28', '\u0A2A', '\u0A30', '\u0A32', '\u0A33', '\u0A35', '\u0A36', '\u0A38', '\u0A39', '\u0A3C', '\u0A3C', '\u0A3E', '\u0A42', '\u0A47', '\u0A48', '\u0A4B', '\u0A4D', '\u0A51', '\u0A51', '\u0A59', '\u0A5C', '\u0A5E', '\u0A5E', '\u0A66', '\u0A75', '\u0A81', '\u0A83', '\u0A85', '\u0A8D', '\u0A8F', '\u0A91', '\u0A93', '\u0AA8', '\u0AAA', '\u0AB0', '\u0AB2', '\u0AB3', '\u0AB5', '\u0AB9', '\u0ABC', '\u0AC5', '\u0AC7', '\u0AC9', '\u0ACB', '\u0ACD', '\u0AD0', '\u0AD0', '\u0AE0', '\u0AE3', '\u0AE6', '\u0AEF', '\u0AF9', '\u0AFF', '\u0B01', '\u0B03', '\u0B05', '\u0B0C', '\u0B0F', '\u0B10', '\u0B13', '\u0B28', '\u0B2A', '\u0B30', '\u0B32', '\u0B33', '\u0B35', '\u0B39', '\u0B3C', '\u0B44', '\u0B47', '\u0B48', '\u0B4B', '\u0B4D', '\u0B55', '\u0B57', '\u0B5C', '\u0B5D', '\u0B5F', '\u0B63', '\u0B66', '\u0B6F', '\u0B71', '\u0B71', '\u0B82', '\u0B83', '\u0B85', '\u0B8A', '\u0B8E', '\u0B90', '\u0B92', '\u0B95', '\u0B99', '\u0B9A', '\u0B9C', '\u0B9C', '\u0B9E', '\u0B9F', '\u0BA3', '\u0BA4', '\u0BA8', '\u0BAA', '\u0BAE', '\u0BB9', '\u0BBE', '\u0BC2', '\u0BC6', '\u0BC8', '\u0BCA', '\u0BCD', '\u0BD0', '\u0BD0', '\u0BD7', '\u0BD7', '\u0BE6', '\u0BEF', '\u0C00', '\u0C0C', '\u0C0E', '\u0C10', '\u0C12', '\u0C28', '\u0C2A', '\u0C39', '\u0C3C', '\u0C44', '\u0C46', '\u0C48', '\u0C4A', '\u0C4D', '\u0C55', '\u0C56', '\u0C58', '\u0C5A', '\u0C5D', '\u0C5D', '\u0C60', '\u0C63', '\u0C66', '\u0C6F', '\u0C80', '\u0C83', '\u0C85', '\u0C8C', '\u0C8E', '\u0C90', '\u0C92', '\u0CA8', '\u0CAA', '\u0CB3', '\u0CB5', '\u0CB9', '\u0CBC', '\u0CC4', '\u0CC6', '\u0CC8', '\u0CCA', '\u0CCD', '\u0CD5', '\u0CD6', '\u0CDD', '\u0CDE', '\u0CE0', '\u0CE3', '\u0CE6', '\u0CEF', '\u0CF1', '\u0CF3', '\u0D00', '\u0D0C', '\u0D0E', '\u0D10', '\u0D12', '\u0D44', '\u0D46', '\u0D48', '\u0D4A', '\u0D4E', '\u0D54', '\u0D57', '\u0D5F', '\u0D63', '\u0D66', '\u0D6F', '\u0D7A', '\u0D7F', '\u0D81', '\u0D83', '\u0D85', '\u0D96', '\u0D9A', '\u0DB1', '\u0DB3', '\u0DBB', '\u0DBD', '\u0DBD', '\u0DC0', '\u0DC6', '\u0DCA', '\u0DCA', '\u0DCF', '\u0DD4', '\u0DD6', '\u0DD6', '\u0DD8', '\u0DDF', '\u0DE6', '\u0DEF', '\u0DF2', '\u0DF3', '\u0E01', '\u0E3A', '\u0E40', '\u0E4E', '\u0E50', '\u0E59', '\u0E81', '\u0E82', '\u0E84', '\u0E84', '\u0E86', '\u0E8A', '\u0E8C', '\u0EA3', '\u0EA5', '\u0EA5', '\u0EA7', '\u0EBD', '\u0EC0', '\u0EC4', '\u0EC6', '\u0EC6', '\u0EC8', '\u0ECE', '\u0ED0', '\u0ED9', '\u0EDC', '\u0EDF', '\u0F00', '\u0F00', '\u0F18', '\u0F19', '\u0F20', '\u0F29', '\u0F35', '\u0F35', '\u0F37', '\u0F37', '\u0F39', '\u0F39', '\u0F3E', '\u0F47', '\u0F49', '\u0F6C', '\u0F71', '\u0F84', '\u0F86', '\u0F97', '\u0F99', '\u0FBC', '\u0FC6', '\u0FC6', '\u1000', '\u1049', '\u1050', '\u109D', '\u10A0', '\u10C5', '\u10C7', '\u10C7', '\u10CD', '\u10CD', '\u10D0', '\u10FA', '\u10FC', '\u1248', '\u124A', '\u124D', '\u1250', '\u1256', '\u1258', '\u1258', '\u125A', '\u125D', '\u1260', '\u1288', '\u128A', '\u128D', '\u1290', '\u12B0', '\u12B2', '\u12B5', '\u12B8', '\u12BE', '\u12C0', '\u12C0', '\u12C2', '\u12C5', '\u12C8', '\u12D6', '\u12D8', '\u1310', '\u1312', '\u1315', '\u1318', '\u135A', '\u135D', '\u135F', '\u1380', '\u138F', '\u13A0', '\u13F5', '\u13F8', '\u13FD', '\u1401', '\u166C', '\u166F', '\u167F', '\u1681', '\u169A', '\u16A0', '\u16EA', '\u16EE', '\u16F8', '\u1700', '\u1715', '\u171F', '\u1734', '\u1740', '\u1753', '\u1760', '\u176C', '\u176E', '\u1770', '\u1772', '\u1773', '\u1780', '\u17D3', '\u17D7', '\u17D7', '\u17DC', '\u17DD', '\u17E0', '\u17E9', '\u180B', '\u1819', '\u1820', '\u1878', '\u1880', '\u18AA', '\u18B0', '\u18F5', '\u1900', '\u191E', '\u1920', '\u192B', '\u1930', '\u193B', '\u1946', '\u196D', '\u1970', '\u1974', '\u1980', '\u19AB', '\u19B0', '\u19C9', '\u19D0', '\u19D9', '\u1A00', '\u1A1B', '\u1A20', '\u1A5E', '\u1A60', '\u1A7C', '\u1A7F', '\u1A89', '\u1A90', '\u1A99', '\u1AA7', '\u1AA7', '\u1AB0', '\u1ABD', '\u1ABF', '\u1ACE', '\u1B00', '\u1B4C', '\u1B50', '\u1B59', '\u1B6B', '\u1B73', '\u1B80', '\u1BF3', '\u1C00', '\u1C37', '\u1C40', '\u1C49', '\u1C4D', '\u1C7D', '\u1C80', '\u1C8A', '\u1C90', '\u1CBA', '\u1CBD', '\u1CBF', '\u1CD0', '\u1CD2', '\u1CD4', '\u1CFA', '\u1D00', '\u1F15', '\u1F18', '\u1F1D', '\u1F20', '\u1F45', '\u1F48', '\u1F4D', '\u1F50', '\u1F57', '\u1F59', '\u1F59', '\u1F5B', '\u1F5B', '\u1F5D', '\u1F5D', '\u1F5F', '\u1F7D', '\u1F80', '\u1FB4', '\u1FB6', '\u1FBC', '\u1FBE', '\u1FBE', '\u1FC2', '\u1FC4', '\u1FC6', '\u1FCC', '\u1FD0', '\u1FD3', '\u1FD6', '\u1FDB', '\u1FE0', '\u1FEC', '\u1FF2', '\u1FF4', '\u1FF6', '\u1FFC', '\u200B', '\u200F', '\u202A', '\u202E', '\u203F', '\u2040', '\u2054', '\u2054', '\u2060', '\u2064', '\u2066', '\u206F', '\u2071', '\u2071', '\u207F', '\u207F', '\u2090', '\u209C', '\u20D0', '\u20DC', '\u20E1', '\u20E1', '\u20E5', '\u20F0', '\u2102', '\u2102', '\u2107', '\u2107', '\u210A', '\u2113', '\u2115', '\u2115', '\u2119', '\u211D', '\u2124', '\u2124', '\u2126', '\u2126', '\u2128', '\u2128', '\u212A', '\u212D', '\u212F', '\u2139', '\u213C', '\u213F', '\u2145', '\u2149', '\u214E', '\u214E', '\u2160', '\u2188', '\u2C00', '\u2CE4', '\u2CEB', '\u2CF3', '\u2D00', '\u2D25', '\u2D27', '\u2D27', '\u2D2D', '\u2D2D', '\u2D30', '\u2D67', '\u2D6F', '\u2D6F', '\u2D7F', '\u2D96', '\u2DA0', '\u2DA6', '\u2DA8', '\u2DAE', '\u2DB0', '\u2DB6', '\u2DB8', '\u2DBE', '\u2DC0', '\u2DC6', '\u2DC8', '\u2DCE', '\u2DD0', '\u2DD6', '\u2DD8', '\u2DDE', '\u2DE0', '\u2DFF', '\u2E2F', '\u2E2F', '\u3005', '\u3007', '\u3021', '\u302F', '\u3031', '\u3035', '\u3038', '\u303C', '\u3041', '\u3096', '\u3099', '\u309A', '\u309D', '\u309F', '\u30A1', '\u30FA', '\u30FC', '\u30FF', '\u3105', '\u312F', '\u3131', '\u318E', '\u31A0', '\u31BF', '\u31F0', '\u31FF', '\u3400', '\u4DBF', '\u4E00', '\uA48C', '\uA4D0', '\uA4FD', '\uA500', '\uA60C', '\uA610', '\uA62B', '\uA640', '\uA66F', '\uA674', '\uA67D', '\uA67F', '\uA6F1', '\uA717', '\uA71F', '\uA722', '\uA788', '\uA78B', '\uA7CD', '\uA7D0', '\uA7D1', '\uA7D3', '\uA7D3', '\uA7D5', '\uA7DC', '\uA7F2', '\uA827', '\uA82C', '\uA82C', '\uA840', '\uA873', '\uA880', '\uA8C5', '\uA8D0', '\uA8D9', '\uA8E0', '\uA8F7', '\uA8FB', '\uA8FB', '\uA8FD', '\uA92D', '\uA930', '\uA953', '\uA960', '\uA97C', '\uA980', '\uA9C0', '\uA9CF', '\uA9D9', '\uA9E0', '\uA9FE', '\uAA00', '\uAA36', '\uAA40', '\uAA4D', '\uAA50', '\uAA59', '\uAA60', '\uAA76', '\uAA7A', '\uAAC2', '\uAADB', '\uAADD', '\uAAE0', '\uAAEF', '\uAAF2', '\uAAF6', '\uAB01', '\uAB06', '\uAB09', '\uAB0E', '\uAB11', '\uAB16', '\uAB20', '\uAB26', '\uAB28', '\uAB2E', '\uAB30', '\uAB5A', '\uAB5C', '\uAB69', '\uAB70', '\uABEA', '\uABEC', '\uABED', '\uABF0', '\uABF9', '\uAC00', '\uD7A3', '\uD7B0', '\uD7C6', '\uD7CB', '\uD7FB', '\uF900', '\uFA6D', '\uFA70', '\uFAD9', '\uFB00', '\uFB06', '\uFB13', '\uFB17', '\uFB1D', '\uFB28', '\uFB2A', '\uFB36', '\uFB38', '\uFB3C', '\uFB3E', '\uFB3E', '\uFB40', '\uFB41', '\uFB43', '\uFB44', '\uFB46', '\uFBB1', '\uFBD3', '\uFD3D', '\uFD50', '\uFD8F', '\uFD92', '\uFDC7', '\uFDF0', '\uFDFB', '\uFE00', '\uFE0F', '\uFE20', '\uFE2F', '\uFE33', '\uFE34', '\uFE4D', '\uFE4F', '\uFE70', '\uFE74', '\uFE76', '\uFEFC', '\uFEFF', '\uFEFF', '\uFF10', '\uFF19', '\uFF21', '\uFF3A', '\uFF3F', '\uFF3F', '\uFF41', '\uFF5A', '\uFF66', '\uFFBE', '\uFFC2', '\uFFC7', '\uFFCA', '\uFFCF', '\uFFD2', '\uFFD7', '\uFFDA', '\uFFDC', '\uFFF9', '\uFFFB' };
 
-		static readonly byte[] RecognizeClass17_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
+		static readonly byte[] RecognizeClass16_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
-		static readonly byte[] RecognizeClass18_DotGram = { 0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
+		static readonly byte[] RecognizeClass17_DotGram = { 0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
-		static readonly byte[] RecognizeClass19_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
+		static readonly byte[] RecognizeClass18_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
-		static readonly byte[] RecognizeClass20_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
+		static readonly byte[] RecognizeClass19_DotGram = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
 		static readonly char[] RecognizeSet7_DotGram = { '\t', '\n', '\r', '\r', ' ', ' ', '"', '#', '*', '*', '0', '9', '?', 'Z', '\\', '\\', '_', '_', 'a', '{', '\u00AA', '\u00AA', '\u00AD', '\u00AD', '\u00B5', '\u00B5', '\u00BA', '\u00BA', '\u00C0', '\u00D6', '\u00D8', '\u00F6', '\u00F8', '\u02C1', '\u02C6', '\u02D1', '\u02E0', '\u02E4', '\u02EC', '\u02EC', '\u02EE', '\u02EE', '\u0300', '\u0374', '\u0376', '\u0377', '\u037A', '\u037D', '\u037F', '\u037F', '\u0386', '\u0386', '\u0388', '\u038A', '\u038C', '\u038C', '\u038E', '\u03A1', '\u03A3', '\u03F5', '\u03F7', '\u0481', '\u0483', '\u0487', '\u048A', '\u052F', '\u0531', '\u0556', '\u0559', '\u0559', '\u0560', '\u0588', '\u0591', '\u05BD', '\u05BF', '\u05BF', '\u05C1', '\u05C2', '\u05C4', '\u05C5', '\u05C7', '\u05C7', '\u05D0', '\u05EA', '\u05EF', '\u05F2', '\u0600', '\u0605', '\u0610', '\u061A', '\u061C', '\u061C', '\u0620', '\u0669', '\u066E', '\u06D3', '\u06D5', '\u06DD', '\u06DF', '\u06E8', '\u06EA', '\u06FC', '\u06FF', '\u06FF', '\u070F', '\u074A', '\u074D', '\u07B1', '\u07C0', '\u07F5', '\u07FA', '\u07FA', '\u07FD', '\u07FD', '\u0800', '\u082D', '\u0840', '\u085B', '\u0860', '\u086A', '\u0870', '\u0887', '\u0889', '\u088E', '\u0890', '\u0891', '\u0897', '\u0963', '\u0966', '\u096F', '\u0971', '\u0983', '\u0985', '\u098C', '\u098F', '\u0990', '\u0993', '\u09A8', '\u09AA', '\u09B0', '\u09B2', '\u09B2', '\u09B6', '\u09B9', '\u09BC', '\u09C4', '\u09C7', '\u09C8', '\u09CB', '\u09CE', '\u09D7', '\u09D7', '\u09DC', '\u09DD', '\u09DF', '\u09E3', '\u09E6', '\u09F1', '\u09FC', '\u09FC', '\u09FE', '\u09FE', '\u0A01', '\u0A03', '\u0A05', '\u0A0A', '\u0A0F', '\u0A10', '\u0A13', '\u0A28', '\u0A2A', '\u0A30', '\u0A32', '\u0A33', '\u0A35', '\u0A36', '\u0A38', '\u0A39', '\u0A3C', '\u0A3C', '\u0A3E', '\u0A42', '\u0A47', '\u0A48', '\u0A4B', '\u0A4D', '\u0A51', '\u0A51', '\u0A59', '\u0A5C', '\u0A5E', '\u0A5E', '\u0A66', '\u0A75', '\u0A81', '\u0A83', '\u0A85', '\u0A8D', '\u0A8F', '\u0A91', '\u0A93', '\u0AA8', '\u0AAA', '\u0AB0', '\u0AB2', '\u0AB3', '\u0AB5', '\u0AB9', '\u0ABC', '\u0AC5', '\u0AC7', '\u0AC9', '\u0ACB', '\u0ACD', '\u0AD0', '\u0AD0', '\u0AE0', '\u0AE3', '\u0AE6', '\u0AEF', '\u0AF9', '\u0AFF', '\u0B01', '\u0B03', '\u0B05', '\u0B0C', '\u0B0F', '\u0B10', '\u0B13', '\u0B28', '\u0B2A', '\u0B30', '\u0B32', '\u0B33', '\u0B35', '\u0B39', '\u0B3C', '\u0B44', '\u0B47', '\u0B48', '\u0B4B', '\u0B4D', '\u0B55', '\u0B57', '\u0B5C', '\u0B5D', '\u0B5F', '\u0B63', '\u0B66', '\u0B6F', '\u0B71', '\u0B71', '\u0B82', '\u0B83', '\u0B85', '\u0B8A', '\u0B8E', '\u0B90', '\u0B92', '\u0B95', '\u0B99', '\u0B9A', '\u0B9C', '\u0B9C', '\u0B9E', '\u0B9F', '\u0BA3', '\u0BA4', '\u0BA8', '\u0BAA', '\u0BAE', '\u0BB9', '\u0BBE', '\u0BC2', '\u0BC6', '\u0BC8', '\u0BCA', '\u0BCD', '\u0BD0', '\u0BD0', '\u0BD7', '\u0BD7', '\u0BE6', '\u0BEF', '\u0C00', '\u0C0C', '\u0C0E', '\u0C10', '\u0C12', '\u0C28', '\u0C2A', '\u0C39', '\u0C3C', '\u0C44', '\u0C46', '\u0C48', '\u0C4A', '\u0C4D', '\u0C55', '\u0C56', '\u0C58', '\u0C5A', '\u0C5D', '\u0C5D', '\u0C60', '\u0C63', '\u0C66', '\u0C6F', '\u0C80', '\u0C83', '\u0C85', '\u0C8C', '\u0C8E', '\u0C90', '\u0C92', '\u0CA8', '\u0CAA', '\u0CB3', '\u0CB5', '\u0CB9', '\u0CBC', '\u0CC4', '\u0CC6', '\u0CC8', '\u0CCA', '\u0CCD', '\u0CD5', '\u0CD6', '\u0CDD', '\u0CDE', '\u0CE0', '\u0CE3', '\u0CE6', '\u0CEF', '\u0CF1', '\u0CF3', '\u0D00', '\u0D0C', '\u0D0E', '\u0D10', '\u0D12', '\u0D44', '\u0D46', '\u0D48', '\u0D4A', '\u0D4E', '\u0D54', '\u0D57', '\u0D5F', '\u0D63', '\u0D66', '\u0D6F', '\u0D7A', '\u0D7F', '\u0D81', '\u0D83', '\u0D85', '\u0D96', '\u0D9A', '\u0DB1', '\u0DB3', '\u0DBB', '\u0DBD', '\u0DBD', '\u0DC0', '\u0DC6', '\u0DCA', '\u0DCA', '\u0DCF', '\u0DD4', '\u0DD6', '\u0DD6', '\u0DD8', '\u0DDF', '\u0DE6', '\u0DEF', '\u0DF2', '\u0DF3', '\u0E01', '\u0E3A', '\u0E40', '\u0E4E', '\u0E50', '\u0E59', '\u0E81', '\u0E82', '\u0E84', '\u0E84', '\u0E86', '\u0E8A', '\u0E8C', '\u0EA3', '\u0EA5', '\u0EA5', '\u0EA7', '\u0EBD', '\u0EC0', '\u0EC4', '\u0EC6', '\u0EC6', '\u0EC8', '\u0ECE', '\u0ED0', '\u0ED9', '\u0EDC', '\u0EDF', '\u0F00', '\u0F00', '\u0F18', '\u0F19', '\u0F20', '\u0F29', '\u0F35', '\u0F35', '\u0F37', '\u0F37', '\u0F39', '\u0F39', '\u0F3E', '\u0F47', '\u0F49', '\u0F6C', '\u0F71', '\u0F84', '\u0F86', '\u0F97', '\u0F99', '\u0FBC', '\u0FC6', '\u0FC6', '\u1000', '\u1049', '\u1050', '\u109D', '\u10A0', '\u10C5', '\u10C7', '\u10C7', '\u10CD', '\u10CD', '\u10D0', '\u10FA', '\u10FC', '\u1248', '\u124A', '\u124D', '\u1250', '\u1256', '\u1258', '\u1258', '\u125A', '\u125D', '\u1260', '\u1288', '\u128A', '\u128D', '\u1290', '\u12B0', '\u12B2', '\u12B5', '\u12B8', '\u12BE', '\u12C0', '\u12C0', '\u12C2', '\u12C5', '\u12C8', '\u12D6', '\u12D8', '\u1310', '\u1312', '\u1315', '\u1318', '\u135A', '\u135D', '\u135F', '\u1380', '\u138F', '\u13A0', '\u13F5', '\u13F8', '\u13FD', '\u1401', '\u166C', '\u166F', '\u167F', '\u1681', '\u169A', '\u16A0', '\u16EA', '\u16EE', '\u16F8', '\u1700', '\u1715', '\u171F', '\u1734', '\u1740', '\u1753', '\u1760', '\u176C', '\u176E', '\u1770', '\u1772', '\u1773', '\u1780', '\u17D3', '\u17D7', '\u17D7', '\u17DC', '\u17DD', '\u17E0', '\u17E9', '\u180B', '\u1819', '\u1820', '\u1878', '\u1880', '\u18AA', '\u18B0', '\u18F5', '\u1900', '\u191E', '\u1920', '\u192B', '\u1930', '\u193B', '\u1946', '\u196D', '\u1970', '\u1974', '\u1980', '\u19AB', '\u19B0', '\u19C9', '\u19D0', '\u19D9', '\u1A00', '\u1A1B', '\u1A20', '\u1A5E', '\u1A60', '\u1A7C', '\u1A7F', '\u1A89', '\u1A90', '\u1A99', '\u1AA7', '\u1AA7', '\u1AB0', '\u1ABD', '\u1ABF', '\u1ACE', '\u1B00', '\u1B4C', '\u1B50', '\u1B59', '\u1B6B', '\u1B73', '\u1B80', '\u1BF3', '\u1C00', '\u1C37', '\u1C40', '\u1C49', '\u1C4D', '\u1C7D', '\u1C80', '\u1C8A', '\u1C90', '\u1CBA', '\u1CBD', '\u1CBF', '\u1CD0', '\u1CD2', '\u1CD4', '\u1CFA', '\u1D00', '\u1F15', '\u1F18', '\u1F1D', '\u1F20', '\u1F45', '\u1F48', '\u1F4D', '\u1F50', '\u1F57', '\u1F59', '\u1F59', '\u1F5B', '\u1F5B', '\u1F5D', '\u1F5D', '\u1F5F', '\u1F7D', '\u1F80', '\u1FB4', '\u1FB6', '\u1FBC', '\u1FBE', '\u1FBE', '\u1FC2', '\u1FC4', '\u1FC6', '\u1FCC', '\u1FD0', '\u1FD3', '\u1FD6', '\u1FDB', '\u1FE0', '\u1FEC', '\u1FF2', '\u1FF4', '\u1FF6', '\u1FFC', '\u200B', '\u200F', '\u202A', '\u202E', '\u203F', '\u2040', '\u2054', '\u2054', '\u2060', '\u2064', '\u2066', '\u206F', '\u2071', '\u2071', '\u207F', '\u207F', '\u2090', '\u209C', '\u20D0', '\u20DC', '\u20E1', '\u20E1', '\u20E5', '\u20F0', '\u2102', '\u2102', '\u2107', '\u2107', '\u210A', '\u2113', '\u2115', '\u2115', '\u2119', '\u211D', '\u2124', '\u2124', '\u2126', '\u2126', '\u2128', '\u2128', '\u212A', '\u212D', '\u212F', '\u2139', '\u213C', '\u213F', '\u2145', '\u2149', '\u214E', '\u214E', '\u2160', '\u2188', '\u2C00', '\u2CE4', '\u2CEB', '\u2CF3', '\u2D00', '\u2D25', '\u2D27', '\u2D27', '\u2D2D', '\u2D2D', '\u2D30', '\u2D67', '\u2D6F', '\u2D6F', '\u2D7F', '\u2D96', '\u2DA0', '\u2DA6', '\u2DA8', '\u2DAE', '\u2DB0', '\u2DB6', '\u2DB8', '\u2DBE', '\u2DC0', '\u2DC6', '\u2DC8', '\u2DCE', '\u2DD0', '\u2DD6', '\u2DD8', '\u2DDE', '\u2DE0', '\u2DFF', '\u2E2F', '\u2E2F', '\u3005', '\u3007', '\u3021', '\u302F', '\u3031', '\u3035', '\u3038', '\u303C', '\u3041', '\u3096', '\u3099', '\u309A', '\u309D', '\u309F', '\u30A1', '\u30FA', '\u30FC', '\u30FF', '\u3105', '\u312F', '\u3131', '\u318E', '\u31A0', '\u31BF', '\u31F0', '\u31FF', '\u3400', '\u4DBF', '\u4E00', '\uA48C', '\uA4D0', '\uA4FD', '\uA500', '\uA60C', '\uA610', '\uA62B', '\uA640', '\uA66F', '\uA674', '\uA67D', '\uA67F', '\uA6F1', '\uA717', '\uA71F', '\uA722', '\uA788', '\uA78B', '\uA7CD', '\uA7D0', '\uA7D1', '\uA7D3', '\uA7D3', '\uA7D5', '\uA7DC', '\uA7F2', '\uA827', '\uA82C', '\uA82C', '\uA840', '\uA873', '\uA880', '\uA8C5', '\uA8D0', '\uA8D9', '\uA8E0', '\uA8F7', '\uA8FB', '\uA8FB', '\uA8FD', '\uA92D', '\uA930', '\uA953', '\uA960', '\uA97C', '\uA980', '\uA9C0', '\uA9CF', '\uA9D9', '\uA9E0', '\uA9FE', '\uAA00', '\uAA36', '\uAA40', '\uAA4D', '\uAA50', '\uAA59', '\uAA60', '\uAA76', '\uAA7A', '\uAAC2', '\uAADB', '\uAADD', '\uAAE0', '\uAAEF', '\uAAF2', '\uAAF6', '\uAB01', '\uAB06', '\uAB09', '\uAB0E', '\uAB11', '\uAB16', '\uAB20', '\uAB26', '\uAB28', '\uAB2E', '\uAB30', '\uAB5A', '\uAB5C', '\uAB69', '\uAB70', '\uABEA', '\uABEC', '\uABED', '\uABF0', '\uABF9', '\uAC00', '\uD7A3', '\uD7B0', '\uD7C6', '\uD7CB', '\uD7FB', '\uF900', '\uFA6D', '\uFA70', '\uFAD9', '\uFB00', '\uFB06', '\uFB13', '\uFB17', '\uFB1D', '\uFB28', '\uFB2A', '\uFB36', '\uFB38', '\uFB3C', '\uFB3E', '\uFB3E', '\uFB40', '\uFB41', '\uFB43', '\uFB44', '\uFB46', '\uFBB1', '\uFBD3', '\uFD3D', '\uFD50', '\uFD8F', '\uFD92', '\uFDC7', '\uFDF0', '\uFDFB', '\uFE00', '\uFE0F', '\uFE20', '\uFE2F', '\uFE33', '\uFE34', '\uFE4D', '\uFE4F', '\uFE70', '\uFE74', '\uFE76', '\uFEFC', '\uFEFF', '\uFEFF', '\uFF10', '\uFF19', '\uFF21', '\uFF3A', '\uFF3F', '\uFF3F', '\uFF41', '\uFF5A', '\uFF66', '\uFFBE', '\uFFC2', '\uFFC7', '\uFFCA', '\uFFCF', '\uFFD2', '\uFFD7', '\uFFDA', '\uFFDC', '\uFFF9', '\uFFFB' };
 
-		static readonly byte[] RecognizeClass21_DotGram = { 0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,1,1,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
+		static readonly byte[] RecognizeClass20_DotGram = { 0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,1,1,0,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };
 
 		static readonly char[] RecognizeSet8_DotGram = { '\t', '\n', '\r', '\r', ' ', ' ', '#', '#', 'A', 'Z', '_', '_', 'a', 'z', '\u00AA', '\u00AA', '\u00B5', '\u00B5', '\u00BA', '\u00BA', '\u00C0', '\u00D6', '\u00D8', '\u00F6', '\u00F8', '\u02C1', '\u02C6', '\u02D1', '\u02E0', '\u02E4', '\u02EC', '\u02EC', '\u02EE', '\u02EE', '\u0370', '\u0374', '\u0376', '\u0377', '\u037A', '\u037D', '\u037F', '\u037F', '\u0386', '\u0386', '\u0388', '\u038A', '\u038C', '\u038C', '\u038E', '\u03A1', '\u03A3', '\u03F5', '\u03F7', '\u0481', '\u048A', '\u052F', '\u0531', '\u0556', '\u0559', '\u0559', '\u0560', '\u0588', '\u05D0', '\u05EA', '\u05EF', '\u05F2', '\u0620', '\u064A', '\u066E', '\u066F', '\u0671', '\u06D3', '\u06D5', '\u06D5', '\u06E5', '\u06E6', '\u06EE', '\u06EF', '\u06FA', '\u06FC', '\u06FF', '\u06FF', '\u0710', '\u0710', '\u0712', '\u072F', '\u074D', '\u07A5', '\u07B1', '\u07B1', '\u07CA', '\u07EA', '\u07F4', '\u07F5', '\u07FA', '\u07FA', '\u0800', '\u0815', '\u081A', '\u081A', '\u0824', '\u0824', '\u0828', '\u0828', '\u0840', '\u0858', '\u0860', '\u086A', '\u0870', '\u0887', '\u0889', '\u088E', '\u08A0', '\u08C9', '\u0904', '\u0939', '\u093D', '\u093D', '\u0950', '\u0950', '\u0958', '\u0961', '\u0971', '\u0980', '\u0985', '\u098C', '\u098F', '\u0990', '\u0993', '\u09A8', '\u09AA', '\u09B0', '\u09B2', '\u09B2', '\u09B6', '\u09B9', '\u09BD', '\u09BD', '\u09CE', '\u09CE', '\u09DC', '\u09DD', '\u09DF', '\u09E1', '\u09F0', '\u09F1', '\u09FC', '\u09FC', '\u0A05', '\u0A0A', '\u0A0F', '\u0A10', '\u0A13', '\u0A28', '\u0A2A', '\u0A30', '\u0A32', '\u0A33', '\u0A35', '\u0A36', '\u0A38', '\u0A39', '\u0A59', '\u0A5C', '\u0A5E', '\u0A5E', '\u0A72', '\u0A74', '\u0A85', '\u0A8D', '\u0A8F', '\u0A91', '\u0A93', '\u0AA8', '\u0AAA', '\u0AB0', '\u0AB2', '\u0AB3', '\u0AB5', '\u0AB9', '\u0ABD', '\u0ABD', '\u0AD0', '\u0AD0', '\u0AE0', '\u0AE1', '\u0AF9', '\u0AF9', '\u0B05', '\u0B0C', '\u0B0F', '\u0B10', '\u0B13', '\u0B28', '\u0B2A', '\u0B30', '\u0B32', '\u0B33', '\u0B35', '\u0B39', '\u0B3D', '\u0B3D', '\u0B5C', '\u0B5D', '\u0B5F', '\u0B61', '\u0B71', '\u0B71', '\u0B83', '\u0B83', '\u0B85', '\u0B8A', '\u0B8E', '\u0B90', '\u0B92', '\u0B95', '\u0B99', '\u0B9A', '\u0B9C', '\u0B9C', '\u0B9E', '\u0B9F', '\u0BA3', '\u0BA4', '\u0BA8', '\u0BAA', '\u0BAE', '\u0BB9', '\u0BD0', '\u0BD0', '\u0C05', '\u0C0C', '\u0C0E', '\u0C10', '\u0C12', '\u0C28', '\u0C2A', '\u0C39', '\u0C3D', '\u0C3D', '\u0C58', '\u0C5A', '\u0C5D', '\u0C5D', '\u0C60', '\u0C61', '\u0C80', '\u0C80', '\u0C85', '\u0C8C', '\u0C8E', '\u0C90', '\u0C92', '\u0CA8', '\u0CAA', '\u0CB3', '\u0CB5', '\u0CB9', '\u0CBD', '\u0CBD', '\u0CDD', '\u0CDE', '\u0CE0', '\u0CE1', '\u0CF1', '\u0CF2', '\u0D04', '\u0D0C', '\u0D0E', '\u0D10', '\u0D12', '\u0D3A', '\u0D3D', '\u0D3D', '\u0D4E', '\u0D4E', '\u0D54', '\u0D56', '\u0D5F', '\u0D61', '\u0D7A', '\u0D7F', '\u0D85', '\u0D96', '\u0D9A', '\u0DB1', '\u0DB3', '\u0DBB', '\u0DBD', '\u0DBD', '\u0DC0', '\u0DC6', '\u0E01', '\u0E30', '\u0E32', '\u0E33', '\u0E40', '\u0E46', '\u0E81', '\u0E82', '\u0E84', '\u0E84', '\u0E86', '\u0E8A', '\u0E8C', '\u0EA3', '\u0EA5', '\u0EA5', '\u0EA7', '\u0EB0', '\u0EB2', '\u0EB3', '\u0EBD', '\u0EBD', '\u0EC0', '\u0EC4', '\u0EC6', '\u0EC6', '\u0EDC', '\u0EDF', '\u0F00', '\u0F00', '\u0F40', '\u0F47', '\u0F49', '\u0F6C', '\u0F88', '\u0F8C', '\u1000', '\u102A', '\u103F', '\u103F', '\u1050', '\u1055', '\u105A', '\u105D', '\u1061', '\u1061', '\u1065', '\u1066', '\u106E', '\u1070', '\u1075', '\u1081', '\u108E', '\u108E', '\u10A0', '\u10C5', '\u10C7', '\u10C7', '\u10CD', '\u10CD', '\u10D0', '\u10FA', '\u10FC', '\u1248', '\u124A', '\u124D', '\u1250', '\u1256', '\u1258', '\u1258', '\u125A', '\u125D', '\u1260', '\u1288', '\u128A', '\u128D', '\u1290', '\u12B0', '\u12B2', '\u12B5', '\u12B8', '\u12BE', '\u12C0', '\u12C0', '\u12C2', '\u12C5', '\u12C8', '\u12D6', '\u12D8', '\u1310', '\u1312', '\u1315', '\u1318', '\u135A', '\u1380', '\u138F', '\u13A0', '\u13F5', '\u13F8', '\u13FD', '\u1401', '\u166C', '\u166F', '\u167F', '\u1681', '\u169A', '\u16A0', '\u16EA', '\u16EE', '\u16F8', '\u1700', '\u1711', '\u171F', '\u1731', '\u1740', '\u1751', '\u1760', '\u176C', '\u176E', '\u1770', '\u1780', '\u17B3', '\u17D7', '\u17D7', '\u17DC', '\u17DC', '\u1820', '\u1878', '\u1880', '\u1884', '\u1887', '\u18A8', '\u18AA', '\u18AA', '\u18B0', '\u18F5', '\u1900', '\u191E', '\u1950', '\u196D', '\u1970', '\u1974', '\u1980', '\u19AB', '\u19B0', '\u19C9', '\u1A00', '\u1A16', '\u1A20', '\u1A54', '\u1AA7', '\u1AA7', '\u1B05', '\u1B33', '\u1B45', '\u1B4C', '\u1B83', '\u1BA0', '\u1BAE', '\u1BAF', '\u1BBA', '\u1BE5', '\u1C00', '\u1C23', '\u1C4D', '\u1C4F', '\u1C5A', '\u1C7D', '\u1C80', '\u1C8A', '\u1C90', '\u1CBA', '\u1CBD', '\u1CBF', '\u1CE9', '\u1CEC', '\u1CEE', '\u1CF3', '\u1CF5', '\u1CF6', '\u1CFA', '\u1CFA', '\u1D00', '\u1DBF', '\u1E00', '\u1F15', '\u1F18', '\u1F1D', '\u1F20', '\u1F45', '\u1F48', '\u1F4D', '\u1F50', '\u1F57', '\u1F59', '\u1F59', '\u1F5B', '\u1F5B', '\u1F5D', '\u1F5D', '\u1F5F', '\u1F7D', '\u1F80', '\u1FB4', '\u1FB6', '\u1FBC', '\u1FBE', '\u1FBE', '\u1FC2', '\u1FC4', '\u1FC6', '\u1FCC', '\u1FD0', '\u1FD3', '\u1FD6', '\u1FDB', '\u1FE0', '\u1FEC', '\u1FF2', '\u1FF4', '\u1FF6', '\u1FFC', '\u2071', '\u2071', '\u207F', '\u207F', '\u2090', '\u209C', '\u2102', '\u2102', '\u2107', '\u2107', '\u210A', '\u2113', '\u2115', '\u2115', '\u2119', '\u211D', '\u2124', '\u2124', '\u2126', '\u2126', '\u2128', '\u2128', '\u212A', '\u212D', '\u212F', '\u2139', '\u213C', '\u213F', '\u2145', '\u2149', '\u214E', '\u214E', '\u2160', '\u2188', '\u2C00', '\u2CE4', '\u2CEB', '\u2CEE', '\u2CF2', '\u2CF3', '\u2D00', '\u2D25', '\u2D27', '\u2D27', '\u2D2D', '\u2D2D', '\u2D30', '\u2D67', '\u2D6F', '\u2D6F', '\u2D80', '\u2D96', '\u2DA0', '\u2DA6', '\u2DA8', '\u2DAE', '\u2DB0', '\u2DB6', '\u2DB8', '\u2DBE', '\u2DC0', '\u2DC6', '\u2DC8', '\u2DCE', '\u2DD0', '\u2DD6', '\u2DD8', '\u2DDE', '\u2E2F', '\u2E2F', '\u3005', '\u3007', '\u3021', '\u3029', '\u3031', '\u3035', '\u3038', '\u303C', '\u3041', '\u3096', '\u309D', '\u309F', '\u30A1', '\u30FA', '\u30FC', '\u30FF', '\u3105', '\u312F', '\u3131', '\u318E', '\u31A0', '\u31BF', '\u31F0', '\u31FF', '\u3400', '\u4DBF', '\u4E00', '\uA48C', '\uA4D0', '\uA4FD', '\uA500', '\uA60C', '\uA610', '\uA61F', '\uA62A', '\uA62B', '\uA640', '\uA66E', '\uA67F', '\uA69D', '\uA6A0', '\uA6EF', '\uA717', '\uA71F', '\uA722', '\uA788', '\uA78B', '\uA7CD', '\uA7D0', '\uA7D1', '\uA7D3', '\uA7D3', '\uA7D5', '\uA7DC', '\uA7F2', '\uA801', '\uA803', '\uA805', '\uA807', '\uA80A', '\uA80C', '\uA822', '\uA840', '\uA873', '\uA882', '\uA8B3', '\uA8F2', '\uA8F7', '\uA8FB', '\uA8FB', '\uA8FD', '\uA8FE', '\uA90A', '\uA925', '\uA930', '\uA946', '\uA960', '\uA97C', '\uA984', '\uA9B2', '\uA9CF', '\uA9CF', '\uA9E0', '\uA9E4', '\uA9E6', '\uA9EF', '\uA9FA', '\uA9FE', '\uAA00', '\uAA28', '\uAA40', '\uAA42', '\uAA44', '\uAA4B', '\uAA60', '\uAA76', '\uAA7A', '\uAA7A', '\uAA7E', '\uAAAF', '\uAAB1', '\uAAB1', '\uAAB5', '\uAAB6', '\uAAB9', '\uAABD', '\uAAC0', '\uAAC0', '\uAAC2', '\uAAC2', '\uAADB', '\uAADD', '\uAAE0', '\uAAEA', '\uAAF2', '\uAAF4', '\uAB01', '\uAB06', '\uAB09', '\uAB0E', '\uAB11', '\uAB16', '\uAB20', '\uAB26', '\uAB28', '\uAB2E', '\uAB30', '\uAB5A', '\uAB5C', '\uAB69', '\uAB70', '\uABE2', '\uAC00', '\uD7A3', '\uD7B0', '\uD7C6', '\uD7CB', '\uD7FB', '\uF900', '\uFA6D', '\uFA70', '\uFAD9', '\uFB00', '\uFB06', '\uFB13', '\uFB17', '\uFB1D', '\uFB1D', '\uFB1F', '\uFB28', '\uFB2A', '\uFB36', '\uFB38', '\uFB3C', '\uFB3E', '\uFB3E', '\uFB40', '\uFB41', '\uFB43', '\uFB44', '\uFB46', '\uFBB1', '\uFBD3', '\uFD3D', '\uFD50', '\uFD8F', '\uFD92', '\uFDC7', '\uFDF0', '\uFDFB', '\uFE70', '\uFE74', '\uFE76', '\uFEFC', '\uFF21', '\uFF3A', '\uFF41', '\uFF5A', '\uFF66', '\uFFBE', '\uFFC2', '\uFFC7', '\uFFCA', '\uFFCF', '\uFFD2', '\uFFD7', '\uFFDA', '\uFFDC' };
 
@@ -35094,7 +35829,7 @@ namespace AspectGenerator.FilterV2
 
 		static string[] ExpectedDecoded_DotGram(int id)
 		{
-			var data = "ACEGIKMOQSUWY\u005B\u005D\u005FaAaCaEaGaIaKaMaOaQaUaWaYa\u005Ba\u005Da\u005FbAbDbGbJbMbPbSbVbYb\u005Cb\u005FcBcEcHcKcNcQcTcWcZc\u005Dd@dCdFdIdLdOeBeEeHeKeNeQeTeWeZfKfNfQfTfWfZgMgPgSgVgYg\u005Cg\u005FhBhEhHhKhNhQhTiSiViYi\u005Ci\u005FjBjEkNkQkTkWkZk\u005Dl@lClFlIlLlOlRoLoOoRoUoXo\u005Bo\u005EpApDpGpJpMpPpSpVpYp\u005Cp\u005FqBqEqHqKqNqQqTqWqZq\u005Dr@rCrFrIrTBABBBCBDBEBFBGBHBIBJBKBLBMBNBOBPBQBRBSBTBUBVBWBXDYPXBZB\u005BB\u005CB\u005DB\u005EB\u005FBa@BaABaBBaCBaDBaEBaFBaGBaHBaIBaJBaKBaLBaMBaNBaOBaPBaQBaRBaSBaTBaUBaVBaWBaXBaYJaRaXaQaYaTaSaVaWaUBaZBa\u005BBa\u005CBa\u005DBa\u005EBa\u005FBb@BbAIa\u005Bb@a\u005Fa\u005Da\u005Ca\u005EaZbABbBBbCBbDBbEBbFJbGbHbIbJbKbLbMbNbOBbPBbQBbRBbSBbTBbUBbVBbWBbXBbYBbZBb\u005BBb\u005CPbZbUbYbXaXbTaQb\u005CbVbSb\u005BaTaSbWaUBb\u005DBb\u005EBb\u005FBc@BcABcBUbYbUbXbZaXbTaQb\u005CbVbSb\u005BaTaSbWaUb\u005Db\u005Eb\u005Fc@cABcCBcDBcEBcFBcGBcHBcIBcJBcKBcLBcMBcNaOPRZ\u005EbRbCaEaFaJaNaOaPaGaHaKaLaRaYaVaWbZbUbYbXaXbTaQb\u005CbVbSb\u005BaTaSbWaUb\u005Db\u005Eb\u005Fc@cAbBbAcMcLcKcNBcOBcPBcQBcRBcSBcTBcUBcVBcWBcXBcYBcZBc\u005BBc\u005CBc\u005DBc\u005EBc\u005FBd@BdABdBBdCBdDBdEBdFBdGBdHBdIBdJBdKBdLBdMFcMcLcKaOcNBdN"u8;
+			var data = "ACEGIKMOQSUWY\u005B\u005D\u005FaAaCaEaGaIaKaMaOaQaUaWaYa\u005Ba\u005Da\u005FbAbDbGbJbMbPbSbVbYb\u005Cb\u005FcBcEcHcKcNcQcTcWcZc\u005Dd@dCdFdYd\u005Cd\u005FeBeEeHeKeNeQfBfEfHfKfNfQfTfWfZgOgRgUgXg\u005Bg\u005EhAhDhGhJhMhPhShViUiXi\u005Bi\u005EjAjDjGkPkSkVkYk\u005Ck\u005FlBlElHlKlNlQlToNoQoToWoZo\u005Dp@pCpFpIpLpOpRpUpXp\u005Bp\u005EqAqDqGqJqMqPqSqVqYq\u005Cq\u005FrBrErHrKrVBABBBCBDBEBFBGBHBIBJBKBLBMBNBOBPBQBRBSBTBUBVBWBXDYPXBZB\u005BB\u005CB\u005DB\u005EB\u005FBa@BaABaBBaCBaDBaEBaFBaGBaHBaIBaJBaKBaLBaMBaNBaOBaPBaQBaRBaSBaTBaUBaVJaOaUaNaVaQaPaSaTaRBaWBaXBaYBaZBa\u005BBa\u005CBa\u005DBa\u005EIaXa\u005Da\u005CaZaYa\u005BaWa\u005EBa\u005FBb@BbABbBBbCBbDBbEBbFKbGbHbIbJbKbLbMbNbObPBbQBbRBbSBbTBbUBbVBbWBbXBbYBbZBb\u005BBb\u005CBb\u005DPb\u005BbVbZbYaUbUaNb\u005DbWbTb\u005CaQaPbXaRBb\u005EBb\u005FBc@BcABcBBcCUbZbVbYb\u005BaUbUaNb\u005DbWbTb\u005CaQaPbXaRb\u005Eb\u005Fc@cAcBBcDBcEBcFBcGBcHBcIBcJBcKBcLBcMBcNBcOaOPRZ\u005EbSb@aEaFaJaKaLaMaGaHbBbCaOaVaSaTb\u005BbVbZbYaUbUaNb\u005DbWbTb\u005CaQaPbXaRb\u005Eb\u005Fc@cAcBa\u005Fa\u005EcNcMcLcOBcPBcQBcRBcSBcTBcUBcVBcWBcXBcYBcZBc\u005BBc\u005CBc\u005DBc\u005EBc\u005FBd@BdABdBBdCBdDBdEBdFBdGBdHBdIBdJBdKBdLBdMBdNFcNcMcLaLcOBdO"u8;
 			var built = ExpectedBuilt_DotGram ?? global::System.Threading.Interlocked.CompareExchange(ref ExpectedBuilt_DotGram, new string[]?[140], null) ?? ExpectedBuilt_DotGram!;
 			var items = ExpectedItems_DotGram ?? global::System.Threading.Interlocked.CompareExchange(ref ExpectedItems_DotGram, new string[]
 				{
@@ -35140,9 +35875,6 @@ namespace AspectGenerator.FilterV2
 					"\"inherits\"",
 					"['t' | 'a' | 'i']",
 					"\"method\"",
-					"\"implements\"",
-					"\"overrides\"",
-					"['m' | 'i' | 'o']",
 					"\"returns\"",
 					"\"params\"",
 					"\"param\"",
@@ -35166,6 +35898,9 @@ namespace AspectGenerator.FilterV2
 					"\"within\"",
 					"\"assembly\"",
 					"['w' | 'a']",
+					"\"implements\"",
+					"\"overrides\"",
+					"['i' | 'o']",
 					"?!':'",
 					"Identifier",
 					"NameKey",
@@ -35177,6 +35912,7 @@ namespace AspectGenerator.FilterV2
 					"PropertyKey",
 					"LegacyKey",
 					"ReservedKey",
+					"MergedKey",
 					"['a' | '(']",
 					"'.'",
 					"\"aspect\"",

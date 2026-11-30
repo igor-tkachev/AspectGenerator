@@ -65,6 +65,7 @@ public string[]? TargetFilter { get; set; }
 - Only **calls** (`M(...)`, `x.M(...)`) are intercepted; constructors, property accessors and operators are not.
 - The target is the method a call **binds to at compile time**. `derived.BeginTransaction()` on a type that does not override it targets the base method; `handler.Handle(cmd)` through an interface targets the interface member. There is no run-time discovery of implementations.
 - A filter on a type covers the methods **declared in that type**, not those of nested or derived types.
+- **Virtual, abstract and interface methods.** An aspect applied to a method covers the calls bound to that method, wherever the body that runs is: the interceptor makes an ordinary virtual call. `[Log]` on the virtual `DataProviderBase.InitCommand` intercepts `provider.InitCommand(…)` where `provider` is a `DataProviderBase` (the Oracle override runs inside it), but not `oracleProvider.InitCommand(…)` where `oracleProvider` is an `OracleDataProvider`: that call binds to the override. `[Log]` on the override in `OracleDataProvider` does not intercept a call through `IDataProvider`, which binds to the interface member. For the method in all its forms, select it with a filter: `inherits: IDataProvider.InitCommand` takes the interface member, the base method and every override, however the call is written; `inherits: DataProviderBase.InitCommand` the base method and its overrides, but not a call through the interface (see [Keys](#keys)).
 - A method declared only by another source generator is not visible to AspectGenerator; a `partial` method declared by the user and implemented by a generator is.
 - The methods the compiler generates for records (`ToString`, `Equals`, `GetHashCode`, `PrintMembers`, `Deconstruct`) can be selected too (the word `generated`). Only explicit calls are intercepted: positional deconstruction (`var (a, b) = person`) calls `Deconstruct` without invocation syntax and is never intercepted.
 
@@ -97,7 +98,7 @@ atom     = key ":" ( value | "any" | level "." property ) | word | signature | l
 ```
 
 - `and`, `or`, `not` have C#'s precedence (`not` > `and` > `or`).
-- **After `or`, a bare name takes the key on its left.** A bare name is a name pattern alone, with no words, no parameter list and no `: return type`. As a whole operand of `or` right after a key condition it is another value of that key: `type: *Service or *Job` is `type: *Service or type: *Job`, and `returns: int or string` is `returns: int or returns: string` (which, like any filter on returns, stays inside the project). The key carries on along the chain, `type: A or B or C` is three types, and it never crosses parentheses, a line or an item: `(type: A or B) and public` is `(type: A or type: B) and public`. The keys that lend are `namespace:`, `type:`, `attribute:`, `inherits:`, `implements:`, `returns:` and `param:`; after `params:` or a property key a bare name is an error (`AG0220`), and after `any` the line is an error (`AG0234`: `any` stands alone). A namespace has no type arguments, so `namespace: Acme.** or List<int>.Add` is an error (`AG0224`); for the method write `method: List<int>.Add`. A set says the same as the chain: `type: {*Service,*Job}`.
+- **After `or`, a bare name takes the key on its left.** A bare name is a name pattern alone, with no words, no parameter list and no `: return type`. As a whole operand of `or` right after a key condition it is another value of that key: `type: *Service or *Job` is `type: *Service or type: *Job`, and `returns: int or string` is `returns: int or returns: string` (which, like any filter on returns, stays inside the project). The key carries on along the chain, `type: A or B or C` is three types, and it never crosses parentheses, a line or an item: `(type: A or B) and public` is `(type: A or type: B) and public`. The keys that lend are `namespace:`, `type:`, `attribute:`, `inherits:`, `returns:` and `param:`; after `params:` or a property key a bare name is an error (`AG0220`), and after `any` the line is an error (`AG0234`: `any` stands alone). A namespace has no type arguments, so `namespace: Acme.** or List<int>.Add` is an error (`AG0224`); for the method write `method: List<int>.Add`. A set says the same as the chain: `type: {*Service,*Job}`.
 - **Everywhere else a bare name is a compact signature, that is a method name**: first in a chain (`Save* or type: X`), after `method:` (`method: Save* or Get*`), after an operand with no key condition other than `method:` in it (`public and Save* or Get* and static`), and after `and` (`returns: Task and *Async`, `type: A or public and B`). So a name meant as a method after a key needs its key: `type: *DataProvider or InitCommand` selects the methods of types named `InitCommand`; for the method write `type: *DataProvider or method: InitCommand`.
 - **Precedence.** `and` binds tighter than `or`, so `type: A or type: B and public` is `type: A or (type: B and public)`. A bare name takes the key only as a whole operand after a single condition, so a bare name that heads an operand of `or` (the operand itself, or the first of its `and` chain, behind `not` or in parentheses) after an operand that holds a key condition is an error (`AG0220`) whenever it cannot take the key, and the message shows both readings: `type: A or B and public`, `type: A or not B`, `type: A or (B)`, `public and type: A or B`, `public and type: A or B and static`, `(type: A) or B`, `(type: A or B) or C`, `not type: A or B and public`. Write the parentheses where you mean them, `(type: A or B) and public`, or the key, `type: A or (type: B and public)`.
 - `not` stands only before a single condition: `not public`, `not method: Get*`. `not (a or b)` is an error; write `not a and not b`. A run of words or a compact signature is several conditions, so `not public static` and `not public Save*()` are errors too. Write what is meant: `not public and not static` (neither), or `not public or not static` (not both).
@@ -144,7 +145,7 @@ not public static
 
 ### Tokens and white space
 
-- **Keywords** are lowercase and case-sensitive: `and`, `or`, `not`, `any`, `aspect`, `assembly`, the keys (`namespace`, `type`, `method`, `returns`, `params`, `param`, `attribute`, `inherits`, `implements`, and the property names of the next section), the words, the reserved words, and the parameter modifiers `ref`, `out`, `in`, `this`, `params`. A name equal to a keyword is written with `@`: `type: *.@static`, `method: @any`. C# type aliases (`int`, `string`, …) are not keywords; they are rooted type names.
+- **Keywords** are lowercase and case-sensitive: `and`, `or`, `not`, `any`, `aspect`, `assembly`, the keys (`namespace`, `type`, `method`, `returns`, `params`, `param`, `attribute`, `inherits`, and the property names of the next section), the reserved keys `implements` and `overrides`, the words, the reserved words, and the parameter modifiers `ref`, `out`, `in`, `this`, `params`. A name equal to a keyword is written with `@`: `type: *.@static`, `method: @any`. C# type aliases (`int`, `string`, …) are not keywords; they are rooted type names.
 - **Key or signature.** A lowercase identifier directly followed by `:` is a key; an unknown one is an error (`methd: Save*`). Anything else before `:` is a compact signature (`Save: Task`, `Save(int): Task`). A method whose name is lowercase is written `@save: Task` or `save(): Task`. An identifier that equals a key except for case (`Method:`, `NAMESPACE:`) is an error with the lowercase spelling, because keys were case-insensitive in 1.1; a method really named `Method` is written `@Method: Save*` or `Method(): Save*`.
 - **White space** (spaces, tabs) may stand between any two tokens (`namespace : Shop.**`, `Save (int)`), but never inside a pattern at its top level: `publik Save` is two conditions, not a name with a space.
 - **Line breaks** stand only between the tokens of an expression: before `and`/`or` continuing a line, or anywhere inside an expression's `(…)`. They are not allowed inside a pattern — in `<…>`, a parameter list `(…)`, `{…}` or a compact signature.
@@ -175,7 +176,6 @@ Every condition is about one **property** of a method. The keys and words map to
 | `param` | `param:` |
 | `attribute` | `attribute:` |
 | `inherits` | `inherits:` |
-| `implements` | `implements:` |
 | `accessibility` | `public`, `internal`, `protected`, `private`, `protected internal`, `private protected` |
 | `static` | `static`, `instance` (`instance` = `not static`) |
 | `async` | `async` |
@@ -542,16 +542,30 @@ method: Get<*> and returns: "System.Int32*"
 | `params:` | `(` list `)`: `()`, `(..)`, `(int, ..)`, `(.., CancellationToken)`, `(_, out bool)`, `(this string)` | whole parameter list |
 | `param:` | parameter pattern | some parameter |
 | `attribute:` | type pattern; as in C#, `X` matches the attribute class `X` or `XAttribute` | an attribute on the method or a containing type, as the compiler reports it (below) |
-| `inherits:` | type pattern | the containing type is, derives from or implements it |
-| `implements:` | method pattern | the method is, implements or overrides a matching member (below) |
+| `inherits:` | type pattern, or `Type.Method` | the containing type is, derives from or implements it; for `Type.Method`, also: the method is, implements or overrides it (below) |
 
-`implements:` takes a method pattern and is true of a method that is a matching member itself (any method, virtual or not), implements a matching interface member as its own declaring type maps the interface, or overrides a matching member. An override counts for the interface members its overridden chain implements, and a constructed call's type arguments apply; a base method that only a derived type uses to implement an interface does not count.
+`inherits:` is `type:` and `method:` through inheritance. `type: X` is the type itself, `inherits: X` the type, the types derived from it and the types that implement it; `method: X.M` is the method itself, `inherits: X.M` the method, its implementations and its overrides.
+
+- **A type** (`inherits: IDataProvider`, `inherits: IHandler<*>`): every method declared in a type that is, derives from or implements a matching type, transitively, classes and interfaces alike. The type is the one that declares the bound method: `derived.Load()` that binds to `Base.Load` is judged by `Base`.
+- **A method path**, a dotted name of two segments or more besides `**` (`inherits: IDataProvider.InitCommand`, `inherits: IHandler<*>.Handle`): besides the above, a method that is a matching member itself (any method, virtual or not), implements a matching interface member as its own declaring type maps the interface, or overrides a matching member. An override counts for the interface members its overridden chain implements, and a constructed call's type arguments apply; a base method that only a derived type uses to implement an interface does not count. Unlike `inherits: X and method: M`, it leaves out the overloads of `M` and the methods named `M` that implement or override nothing.
+- A name of one segment is always a type: `inherits: *Service` selects the methods of service types, never a method named `GetService`. Each alternative of a whole name counts on its own: `inherits: {IRun.Run, IJob}` is the member `IRun.Run` or the type `IJob`. A path with wildcards in both segments reads both ways: `inherits: *.I*` also selects methods that implement or override a member whose name begins with `I` (`Initialize`, `InitCommand`); write `inherits: I*` for the types.
+- Both forms are one property: on a type, `inherits:` replaces what the assembly says about `inherits` whatever its form; to keep both, write `assembly.inherits and inherits: …`.
+
+`implements:` and `overrides:` are no keys: `inherits:` with a method path says what they would. They are errors (`AG0221`) that write the condition with `inherits:`.
 
 ```target-filter
 inherits: *.IDisposable
 ```
 
 ```target-filter
+inherits: IHandler<*>.Handle
+```
+
+```target-filter
+inherits: DataProviderBase.InitCommand and override
+```
+
+```target-filter error=AG0221
 implements: IHandler<*>.Handle
 ```
 
@@ -607,7 +621,7 @@ Save(int): Task
 
 ### Reserved
 
-The keys `within:`, `assembly:` and `overrides:`, the words `iterator`, `unsafe`, `partial`, `readonly` and `exposed`, and `/…/` literals are reserved for later versions and are an error now (`implements:` already covers overrides). `signature:` is a 1.1 key: it is reported as 1.1 syntax with the v2 spelling, and stays reserved.
+The keys `within:` and `assembly:`, the words `iterator`, `unsafe`, `partial`, `readonly` and `exposed`, and `/…/` literals are reserved for later versions and are an error now. `implements:` and `overrides:` are reserved as well: they are reported with the `inherits:` condition that says the same. `signature:` is a 1.1 key: it is reported as 1.1 syntax with the v2 spelling, and stays reserved.
 
 ```target-filter error=AG0221
 within: Shop

@@ -202,7 +202,8 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 			"IEquatable<Person>", "Leaf", "IEnumerable<*>", "ICollection<int>", "List<*>", "Box<*>",
 		];
 
-		static readonly string[] _implements =
+		// Method paths: `inherits:` with a dotted name of two segments or more names a member as well.
+		static readonly string[] _inheritedMembers =
 		[
 			"IJob.Run", "IJob.*", "Base.Virtual", "Base.*", "Object.ToString", "*.ToString", "Base.Abstract", "IEquatable<*>.Equals",
 			"Derived.Virtual", "*", "Object.*", "ICollection<int>.Add", "ICollection<*>.Add", "IJob.Log", "Base.Name",
@@ -218,7 +219,7 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 
 		static readonly string[] _properties =
 		[
-			"location", "method", "returns", "params", "param", "attribute", "inherits", "implements", "accessibility", "static",
+			"location", "method", "returns", "params", "param", "attribute", "inherits", "accessibility", "static",
 			"async", "virtuality", "extern", "extension", "origin", "generated",
 		];
 
@@ -226,7 +227,7 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 		[
 			"method: Get?", "type: Task<>", "not (public or internal)", "foo: bar", "Method: Save*", "params: int", "publik Save",
 			"method: Save*; static", "contains: Save", "method: Sa\\ve", "assembly.method", "method: assembly.returns",
-			"overrides: Base.Save", "method: Save**", "type: *.static", "unsafe", "within: Acme", "params: (int, ...)",
+			"overrides: Base.Save", "implements: IJob.Run", "method: Save**", "type: *.static", "unsafe", "within: Acme", "params: (int, ...)",
 		];
 
 		Node RandomAtom()
@@ -244,7 +245,7 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 				< 65 => "param: " + Pick(_params),
 				< 70 => "attribute: " + Pick(_attributes),
 				< 74 => "inherits: " + Pick(_inherits),
-				< 78 => "implements: " + Pick(_implements),
+				< 78 => "inherits: " + Pick(_inheritedMembers),
 				< 88 => Pick(_signatures),
 				< 92 => "aspect." + Pick(_properties),
 				< 95 => Pick(_properties) + ": aspect." + Pick(_properties),
@@ -275,7 +276,7 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 		static readonly (string Key, string[] Values)[] _keyed =
 		[
 			("namespace", _namespaces), ("type", _types), ("returns", _returns), ("param", _params), ("attribute", _attributes),
-			("inherits", _inherits), ("implements", _implements), ("method", _methods), ("params", _paramLists),
+			("inherits", _inherits), ("inherits", _inheritedMembers), ("method", _methods), ("params", _paramLists),
 		];
 
 		/// <summary>

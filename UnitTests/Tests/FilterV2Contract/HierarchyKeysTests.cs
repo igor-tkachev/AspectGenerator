@@ -12,8 +12,8 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace AspectGenerator.Tests.FilterV2Contract
 {
 	/// <summary>
-	/// The names of the hierarchy keys, in one place: what a name decides is open, so every expectation that depends on one
-	/// is written through these, and a change of a name is a change here.
+	/// The name of the hierarchy key and of the keys it took the place of, in one place: every expectation that depends
+	/// on a name is written through these, and a change of a name is a change here.
 	/// </summary>
 	static class HierarchyKeys
 	{
@@ -25,30 +25,14 @@ namespace AspectGenerator.Tests.FilterV2Contract
 		{
 			return Inherits + ": " + pattern;
 		}
-
-		public static string ImplementsFilter(string pattern)
-		{
-			return Implements + ": " + pattern;
-		}
-
-		public static string OverridesFilter(string pattern)
-		{
-			return Overrides + ": " + pattern;
-		}
-
-		/// <summary>Whether <c>implements:</c> covers a method that overrides what a matching member implements: it does where <c>overrides:</c> is no key.</summary>
-		public static bool ImplementsCoversOverrides(bool overridesIsKey)
-		{
-			return !overridesIsKey;
-		}
 	}
 
 	/// <summary>
-	/// The hierarchy keys at the level of a block, under both values of the choice whether <c>overrides:</c> is a key of
-	/// its own. The facts of the real symbols come from a compilation; the row lists say what each key matches and what it
-	/// does not: the base method that only a derived type uses to implement an interface does not count for the base.
-	/// The rows of <c>TypeRelationTests</c> hold the other cases of each key (inherits over a class, a chain and an
-	/// interface; implements over an interface member, an override chain, a constructed call and the method itself).
+	/// <c>inherits:</c> at the level of a block, in both its forms. The facts of the real symbols come from a
+	/// compilation; the row lists say what each form matches and what it does not: the base method that only a derived
+	/// type uses to implement an interface does not count for the interface. The rows of <c>TypeRelationTests</c> hold the
+	/// other cases (a type over a class, a chain and an interface; a method path over an interface member, an override
+	/// chain, a constructed call and the method itself).
 	/// </summary>
 	[TestClass]
 	public class HierarchyKeysTests
@@ -82,15 +66,21 @@ namespace AspectGenerator.Tests.FilterV2Contract
 					public void Run() { }
 				}
 
+				public class Locator
+				{
+					public void GetService() { }
+				}
+
 				public static class Calls
 				{
-					public static void Go(Job job, Plan plan, Both both, Pinger pinger)
+					public static void Go(Job job, Plan plan, Both both, Pinger pinger, Locator locator)
 					{
 						job.Run();
 						plan.Run();
 						both.Run();
 						pinger.Ping();
 						plan.Ping();
+						locator.GetService();
 					}
 				}
 			}
@@ -98,16 +88,16 @@ namespace AspectGenerator.Tests.FilterV2Contract
 
 		static readonly Lazy<ProbeCompilation> _probe = new(() => new ProbeCompilation(Source));
 
-		static void Check(bool overridesIsKey, IEnumerable<(string Filter, string Call, Tri Expected)> rows)
+		static void Check(IEnumerable<(string Filter, string Call, Tri Expected)> rows)
 		{
 			var failures = new List<string>();
 
 			foreach (var (filter, call, expected) in rows)
 			{
-				var actual = FilterProbe.Answer(filter, _probe.Value.Call(call), MatchPhase.Call, overridesIsKey);
+				var actual = FilterProbe.Answer(filter, _probe.Value.Call(call), MatchPhase.Call);
 
 				if (actual != expected)
-					failures.Add($"overrides is a key: {overridesIsKey}; '{filter}' on {call}: {actual}, expected {expected}");
+					failures.Add($"'{filter}' on {call}: {actual}, expected {expected}");
 			}
 
 			Assert.AreEqual(0, failures.Count, string.Join(Environment.NewLine, failures));
@@ -116,86 +106,105 @@ namespace AspectGenerator.Tests.FilterV2Contract
 		[TestMethod]
 		public void ABaseMethodThatOnlyADerivedTypeUsesToImplementDoesNotCountTest()
 		{
-			// The same under both values: Plan.Run is the bound method, and Plan does not implement IRun.
-			foreach (var overridesIsKey in new[] { false, true })
-			{
-				Check(overridesIsKey,
-				[
-					(HierarchyKeys.ImplementsFilter("IRun.Run"), "job.Run()",     F),
-					(HierarchyKeys.ImplementsFilter("IRun.Run"), "plan.Run()",    F),
-					(HierarchyKeys.ImplementsFilter("IRun.Run"), "both.Run()",    T),
-					(HierarchyKeys.InheritsFilter("IRun"),       "job.Run()",     F),
-					(HierarchyKeys.InheritsFilter("IRun"),       "both.Run()",    T),
-					(HierarchyKeys.InheritsFilter("Plan"),       "job.Run()",     T),
-
-					// An override implements through its own declaring type; the base method it replaces does not.
-					(HierarchyKeys.ImplementsFilter("IPing.Ping"), "pinger.Ping()", T),
-					(HierarchyKeys.ImplementsFilter("IPing.Ping"), "plan.Ping()",   F),
-					(HierarchyKeys.InheritsFilter("IPing"),        "pinger.Ping()", T),
-					(HierarchyKeys.InheritsFilter("IPing"),        "plan.Ping()",   F),
-				]);
-			}
-		}
-
-		[TestMethod]
-		public void OverridesDependsOnTheChoiceOfTheKeyTest()
-		{
-			// Where it is a key it matches the method that overrides a matching member, and `implements:` leaves overriding alone.
-			Check(true,
+			// Plan.Run is the bound method, and Plan does not implement IRun.
+			Check(
 			[
-				(HierarchyKeys.OverridesFilter("Plan.Ping"),   "pinger.Ping()", T),
-				(HierarchyKeys.OverridesFilter("Plan.Ping"),   "plan.Ping()",   T),
-				(HierarchyKeys.OverridesFilter("Plan.Run"),    "job.Run()",     T),
-				(HierarchyKeys.OverridesFilter("IPing.Ping"),  "pinger.Ping()", F),
-				(HierarchyKeys.ImplementsFilter("Plan.Ping"),  "pinger.Ping()", F),
-			]);
+				(HierarchyKeys.InheritsFilter("IRun.Run"), "job.Run()",     F),
+				(HierarchyKeys.InheritsFilter("IRun.Run"), "plan.Run()",    F),
+				(HierarchyKeys.InheritsFilter("IRun.Run"), "both.Run()",    T),
+				(HierarchyKeys.InheritsFilter("IRun"),     "job.Run()",     F),
+				(HierarchyKeys.InheritsFilter("IRun"),     "both.Run()",    T),
+				(HierarchyKeys.InheritsFilter("Plan"),     "job.Run()",     T),
 
-			// Where it is not, `implements:` covers it and the other key is unknown.
-			Check(false,
-			[
-				(HierarchyKeys.ImplementsFilter("Plan.Ping"),  "pinger.Ping()", T),
-				(HierarchyKeys.ImplementsFilter("Plan.Ping"),  "plan.Ping()",   T),
-				(HierarchyKeys.ImplementsFilter("IPing.Ping"), "pinger.Ping()", T),
+				// An override implements through its own declaring type; the base method it replaces does not.
+				(HierarchyKeys.InheritsFilter("IPing.Ping"), "pinger.Ping()", T),
+				(HierarchyKeys.InheritsFilter("IPing.Ping"), "plan.Ping()",   F),
+				(HierarchyKeys.InheritsFilter("IPing"),      "pinger.Ping()", T),
+				(HierarchyKeys.InheritsFilter("IPing"),      "plan.Ping()",   F),
 			]);
 		}
 
 		[TestMethod]
-		public void TheKeysAreReadAndRefusedAsTheChoiceSaysTest()
+		public void AMethodPathTakesTheMethodItsOverridesAndItsImplementationsTest()
 		{
-			foreach (var overridesIsKey in new[] { false, true })
+			Check(
+			[
+				(HierarchyKeys.InheritsFilter("Plan.Ping"),                  "pinger.Ping()", T),
+				(HierarchyKeys.InheritsFilter("Plan.Ping"),                  "plan.Ping()",   T),
+				(HierarchyKeys.InheritsFilter("Plan.Run"),                   "job.Run()",     T),
+				(HierarchyKeys.InheritsFilter("Plan.Run"),                   "both.Run()",    F),
+				(HierarchyKeys.InheritsFilter("IPing.Ping"),                 "pinger.Ping()", T),
+
+				// With the word: the overrides alone, not the body they override.
+				(HierarchyKeys.InheritsFilter("Plan.Ping") + " and override", "pinger.Ping()", T),
+				(HierarchyKeys.InheritsFilter("Plan.Ping") + " and override", "plan.Ping()",   F),
+
+				// Each alternative of the whole name is a path of its own.
+				(HierarchyKeys.InheritsFilter("{IRun.Run, IPing.Ping}"),    "both.Run()",    T),
+				(HierarchyKeys.InheritsFilter("{IRun.Run, IPing.Ping}"),    "pinger.Ping()", T),
+				(HierarchyKeys.InheritsFilter("{IRun.Run, IPing.Ping}"),    "plan.Ping()",   F),
+			]);
+		}
+
+		[TestMethod]
+		public void ANameOfOneSegmentIsATypeOnlyTest()
+		{
+			Check(
+			[
+				// A type pattern: `*Service` names no method, so `GetService` of a type that is no service is not taken.
+				(HierarchyKeys.InheritsFilter("*Service"),    "locator.GetService()", F),
+				(HierarchyKeys.InheritsFilter("Ping"),        "pinger.Ping()",        F),
+				(HierarchyKeys.InheritsFilter("**.Ping"),     "pinger.Ping()",        F),
+
+				// Two segments name a method as well.
+				(HierarchyKeys.InheritsFilter("*.GetService"), "locator.GetService()", T),
+				(HierarchyKeys.InheritsFilter("*.Ping"),       "pinger.Ping()",        T),
+			]);
+		}
+
+		[TestMethod]
+		public void TheMergedKeysAreRefusedWithTheConditionToWriteTest()
+		{
+			foreach (var filter in new[] { HierarchyKeys.InheritsFilter("Base"), HierarchyKeys.InheritsFilter("IHandler<*>.Handle"), HierarchyKeys.InheritsFilter("Base.Save and public") })
 			{
-				foreach (var filter in new[] { HierarchyKeys.InheritsFilter("Base"), HierarchyKeys.ImplementsFilter("IHandler<*>.Handle"), HierarchyKeys.ImplementsFilter("Base.Save and public") })
-				{
-					var reading = FilterV2Reader.Read(filter, overridesIsKey);
+				var reading = FilterV2Reader.Read(filter);
 
-					Assert.AreEqual(0, reading.Diagnostics.Length, $"{filter}, overrides is a key: {overridesIsKey}: {string.Join("; ", reading.Diagnostics)}");
+				Assert.AreEqual(0, reading.Diagnostics.Length, $"{filter}: {string.Join("; ", reading.Diagnostics)}");
 
-					var block = FilterBlockBuilder.Build(CascadeLevel.Assembly, [filter], overridesIsKey: overridesIsKey);
+				var block = FilterBlockBuilder.Build(CascadeLevel.Assembly, [filter]);
 
-					Assert.AreEqual(0, block.Diagnostics.Length, $"{filter}, overrides is a key: {overridesIsKey}");
-				}
-
-				var overrides = FilterV2Reader.Read(HierarchyKeys.OverridesFilter("Base.Save"), overridesIsKey);
-				var built     = FilterBlockBuilder.Build(CascadeLevel.Assembly, [HierarchyKeys.OverridesFilter("Base.Save")], overridesIsKey: overridesIsKey);
-
-				if (overridesIsKey)
-				{
-					Assert.AreEqual(0, overrides.Diagnostics.Length);
-					Assert.AreEqual(0, built.Diagnostics.Length);
-				}
-				else
-				{
-					// An unknown key, and the message names the key that covers it.
-					Assert.AreEqual(FilterV2DiagnosticID.UnknownOrReserved, overrides.Diagnostics.Single().Id);
-					StringAssert.Contains(overrides.Diagnostics.Single().Message, $"'{HierarchyKeys.Implements}:'");
-					Assert.AreEqual(AspectDiagnosticID.FilterUnknownKeyOrWord, built.Diagnostics.Single().Id);
-				}
-
-				// The reference to the property of the key follows the same choice: a valid reference only where it is a key.
-				var reference = FilterV2Reader.Read(HierarchyKeys.Overrides + ": assembly." + HierarchyKeys.Overrides, overridesIsKey);
-
-				Assert.AreEqual(overridesIsKey, reference.Diagnostics.Length == 0, string.Join("; ", reference.Diagnostics));
+				Assert.AreEqual(0, block.Diagnostics.Length, filter);
 			}
+
+			foreach (var (filter, hint) in new[]
+			{
+				(HierarchyKeys.Implements + ": IHandler<*>.Handle", "'inherits: IHandler<*>.Handle'"),
+				(HierarchyKeys.Overrides  + ": Base.Save",          "'inherits: Base.Save and override'"),
+				(HierarchyKeys.Implements + ": Handle",             "'inherits: *.Handle'"),
+				(HierarchyKeys.Implements + ": any",                "'inherits: any'"),
+			})
+			{
+				var reading = FilterV2Reader.Read(filter);
+
+				Assert.AreEqual(FilterV2DiagnosticID.UnknownOrReserved, reading.Diagnostics.Single().Id, filter);
+				StringAssert.Contains(reading.Diagnostics.Single().Message, hint, filter);
+
+				var built = FilterBlockBuilder.Build(CascadeLevel.Assembly, [filter]);
+
+				Assert.AreEqual(AspectDiagnosticID.FilterUnknownKeyOrWord, built.Diagnostics.Single().Id, filter);
+			}
+
+			// A reference names the one key as well.
+			foreach (var word in new[] { HierarchyKeys.Implements, HierarchyKeys.Overrides })
+			{
+				var reference = FilterV2Reader.Read(HierarchyKeys.Inherits + ": assembly." + word);
+
+				Assert.AreEqual(FilterV2DiagnosticID.InvalidReference, reference.Diagnostics.Single().Id, word);
+				StringAssert.Contains(reference.Diagnostics.Single().Message, "'assembly.inherits'", word);
+			}
+
+			// The words stay reserved: a name spelt so is written with `@`.
+			Assert.AreEqual(0, FilterV2Reader.Read("method: @implements or @overrides").Diagnostics.Length);
 		}
 	}
 }

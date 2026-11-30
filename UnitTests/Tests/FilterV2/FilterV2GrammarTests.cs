@@ -294,42 +294,39 @@ namespace AspectGenerator.Tests.FilterV2
 			Reads("attribute: Obsolete", "Attribute: Obsolete");
 			Reads("inherits: DataConnection", "Inherits: DataConnection");
 			Reads("method: Save*", "Method: Save*");
-			Reads("implements: ICommandHandler<*>.Handle", "Implements: ICommandHandler<*>.Handle");
+			Reads("inherits: ICommandHandler<*>.Handle", "Inherits: ICommandHandler<*>.Handle");
 			Reads("returns: Task<*>", "Returns: Task<*>");
 			Reads("params: (int, ..)", "Params: (int, ..)");
 			Reads("param: CancellationToken", "Param: CancellationToken");
 		}
 
 		[TestMethod]
-		public void OverridesIsNoKeyOfItsOwnTest()
+		public void ImplementsAndOverridesAreNowInheritsTest()
 		{
-			// Today's policy: `implements:` covers overriding, and `overrides:` is an unknown key that says so.
-			// The switch is a constant: read it as a value, so that the assertion is about its value today.
-			Assert.AreEqual(false, typeof(FilterV2Language).GetField(nameof(FilterV2Language.OverridesIsKey))!.GetValue(null));
+			// `inherits:` took the place of both keys: each is an error that writes the condition with it.
+			var implements = Reports("implements: ICommandHandler<*>.Handle", FilterV2DiagnosticID.UnknownOrReserved, "implements: ICommandHandler<*>.Handle", "!UnknownKey");
 
-			var reading = Read("overrides: Base.Save");
+			StringAssert.Contains(implements.Message, "'inherits: ICommandHandler<*>.Handle'");
 
-			Assert.AreEqual("Overrides: Base.Save", FilterV2Print.Item(reading.Item!));
-			Assert.AreEqual(FilterV2DiagnosticID.UnknownOrReserved, reading.Diagnostics.Single().Id);
-			StringAssert.Contains(reading.Diagnostics.Single().Message, "'implements:'");
-			Assert.AreEqual("overrides", Text("overrides: Base.Save", reading.Diagnostics.Single().Span));
-			Assert.AreEqual(FilterV2DiagnosticID.InvalidReference, Read("implements: assembly.overrides").Diagnostics.Single().Id);
+			var overrides = Reports("overrides: Base.Save  # the overrides", FilterV2DiagnosticID.UnknownOrReserved, "overrides: Base.Save", "!UnknownKey");
+
+			StringAssert.Contains(overrides.Message, "'inherits: Base.Save and override'");
+
+			// A method name alone is a type to `inherits:`, so the hint gives it a type part.
+			StringAssert.Contains(Reports("implements: Handle", FilterV2DiagnosticID.UnknownOrReserved, "implements: Handle").Message, "'inherits: *.Handle'");
+
+			// In a line with more, the error stands on its condition, and the line reads on.
+			Reports("public and implements: IRun.Run", FilterV2DiagnosticID.UnknownOrReserved, "implements: IRun.Run");
+			Reports("Implements: IRun.Run", FilterV2DiagnosticID.Legacy, "Implements");
+
+			Assert.AreEqual(FilterV2DiagnosticID.InvalidReference, Read("inherits: assembly.implements").Diagnostics.Single().Id);
 			Assert.AreEqual(FilterV2DiagnosticID.InvalidReference, Read("assembly.overrides").Diagnostics.Single().Id);
+			StringAssert.Contains(Read("assembly.overrides").Diagnostics.Single().Message, "'assembly.inherits'");
 
-			// The word stays a keyword: a name equal to it needs `@`.
+			// The words stay keywords: a name equal to one needs `@`.
 			Reports("type: *.overrides", FilterV2DiagnosticID.SyntaxError, "overrides");
-		}
-
-		[TestMethod]
-		public void OverridesAsAKeyOfItsOwnTest()
-		{
-			// The alternative policy: `overrides:` is a key of its own, and its references are valid.
-			var reading = FilterV2Reader.Read("overrides: Base.Save", overridesIsKey: true);
-
-			Assert.AreEqual("Overrides: Base.Save", FilterV2Print.Item(reading.Item!));
-			Assert.AreEqual(0, reading.Diagnostics.Length, string.Join("; ", reading.Diagnostics));
-			Assert.AreEqual(0, FilterV2Reader.Read("overrides: assembly.overrides", overridesIsKey: true).Diagnostics.Length);
-			Assert.AreEqual(FilterV2DiagnosticID.InvalidReference, FilterV2Reader.Read("implements: assembly.overrides", overridesIsKey: true).Diagnostics.Single().Id);
+			Reports("type: *.implements", FilterV2DiagnosticID.SyntaxError, "implements");
+			Reads("method: @implements", "Method: implements");
 		}
 
 		[TestMethod]

@@ -13,7 +13,7 @@ namespace AspectGenerator.FilterV2
 	{
 		static readonly HashSet<string> _keyRules = new(StringComparer.Ordinal)
 		{
-			"NameKey", "TypeKey", "MethodKey", "ReturnsKey", "ParamsKey", "ParamKey", "PropertyKey", "LegacyKey", "ReservedKey", "UnknownKey", "CasedKey",
+			"NameKey", "TypeKey", "MethodKey", "ReturnsKey", "ParamsKey", "ParamKey", "PropertyKey", "LegacyKey", "ReservedKey", "MergedKey", "UnknownKey", "CasedKey",
 			"KeyCondition", "Identifier", "Lex.Identifier",
 		};
 
