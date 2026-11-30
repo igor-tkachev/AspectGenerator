@@ -177,6 +177,33 @@
   and{[sig a], [sig b]}
 [operators] Save* or Get*
   or{[sig Save*], [sig Get*]}
+[or-key] type: *Service or *Job
+  or{Type: *Service, Type: *Job}
+[or-key] type: A or B or C
+  or{Type: A, Type: B, Type: C}
+[or-key] returns: int or string
+  or{Returns: int, Returns: string}
+[or-key] method: Save* or Get*
+  or{Method: Save*, [sig Get*]}
+[or-key] type: A or method: B or C
+  or{Type: A, Method: B, [sig C]}
+[or-key] - type: A or B
+  - or{Type: A, Type: B}
+[or-key] (type: A or B) and public
+  and{(or{Type: A, Type: B}), [Public]}
+[or-key] type: A or B and public
+  or{Type: A, and{!Syntax, [Public]}}
+  AG0220 11+1 After 'or', a bare name takes the key on its left only as a whole operand: put the parentheses where you mean them, '(type: A or B) and public', or write the key, 'type: A or (type: B and public)'; for a method write 'method: B'.
+[or-key] public and type: A or B
+  or{and{[Public], Type: A}, !Syntax}
+  AG0220 22+1 After 'or', a bare name takes the key of a single condition on its left, and 'public and type: A' is not one: put the parentheses where you mean them, 'public and (type: A or B)', or write the key, 'public and type: A or type: B'; for a method write 'method: B'.
+[or-key] params: (int) or B
+  or{Params: (int), !Syntax}
+  AG0220 17+1 'B' cannot be a value of 'params:', which takes a parameter list ('(int, ..)'): after 'or', a bare name takes the key on its left only where the key takes a name. For a method write 'method: B'.
+[or-key] type: any or B
+  or{Type: any, [sig B]}
+[or-key] type: A\n  or B
+  or{Type: A, Type: B}
 [minus] - method: *Internal*
   - Method: *Internal*
 [minus] - public

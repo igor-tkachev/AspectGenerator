@@ -225,17 +225,26 @@ namespace AspectGenerator.FilterV2
 	/// <summary><c>key: value</c>.</summary>
 	internal sealed class KeyConditionSyntax : FilterExpressionSyntax
 	{
-		public KeyConditionSyntax(TextSpan span, FilterKey key, TextSpan keySpan, FilterValueSyntax value)
+		public KeyConditionSyntax(TextSpan span, FilterKey key, TextSpan keySpan, FilterValueSyntax value, bool isLent = false)
 			: base(span)
 		{
 			Key     = key;
 			KeySpan = keySpan;
 			Value   = value;
+			IsLent  = isLent;
 		}
 
 		public FilterKey         Key     { get; }
+
+		/// <summary>Where the key is written: for a lent key, before the condition it was lent by.</summary>
 		public TextSpan          KeySpan { get; }
 		public FilterValueSyntax Value   { get; }
+
+		/// <summary>
+		/// The key is not written before the value: a bare name after <c>or</c> took it from the condition on its left
+		/// (<c>type: *Service or *Job</c>), and the condition spans the name only.
+		/// </summary>
+		public bool              IsLent  { get; }
 
 		public override IEnumerable<FilterSyntaxNode> Children => new FilterSyntaxNode[] { Value };
 	}

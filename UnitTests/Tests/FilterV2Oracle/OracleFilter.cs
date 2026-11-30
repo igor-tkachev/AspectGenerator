@@ -603,7 +603,73 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 				items.Add(And());
 			}
 
-			return items.Count == 1 ? items[0] : new OOr(items);
+			if (items.Count == 1)
+				return items[0];
+
+			LendKeys(items);
+
+			return new OOr(items);
+		}
+
+		/// <summary>The conditions that are key conditions, with their key as written.</summary>
+		readonly Dictionary<OExpr,string> _keyed = new(ReferenceEqualityComparer.Instance);
+
+		/// <summary>The bare names (a signature with a name only, no words), with their text.</summary>
+		readonly Dictionary<OExpr,string> _bare = new(ReferenceEqualityComparer.Instance);
+
+		static readonly HashSet<string> _lendingKeys = ["namespace", "type", "attribute", "inherits", "implements", "returns", "param"];
+
+		/// <summary>
+		/// A bare name that is a whole operand after a single key condition takes its key (<c>type: A or B</c>); after an
+		/// operand that holds a key condition but is no single condition, and inside the operand after a key that would
+		/// lend, it is an error.
+		/// </summary>
+		void LendKeys(List<OExpr> items)
+		{
+			for (var i = 1; i < items.Count; i++)
+			{
+				var left    = items[i - 1];
+				var keyed   = _keyed.TryGetValue(left, out var key);
+				var lending = keyed && key != "method" && _lendingKeys.Contains(key!) && left is not OAny;
+
+				if (_bare.TryGetValue(items[i], out var name))
+				{
+					if (keyed)
+					{
+						if (key == "method" || left is OAny && _lendingKeys.Contains(key!))
+							continue;
+
+						if (!_lendingKeys.Contains(key!))
+							throw Error($"'{name}' cannot be a value of '{key}:'.");
+
+						var lent = new OParser(key + ": " + name).Line().Expr;
+
+						_keyed[lent] = key!;
+						items[i]     = lent;
+					}
+					else if (left.Descendants().Any(d => _keyed.TryGetValue(d, out var k) && k != "method"))
+					{
+						throw Error($"'{name}' after an operand that is no single condition but holds a key.");
+					}
+
+					continue;
+				}
+
+				if (lending && HasBareInside(items[i]))
+					throw Error("A bare name inside an operand after a key that would lend it.");
+			}
+		}
+
+		bool HasBareInside(OExpr expr)
+		{
+			return expr switch
+			{
+				OAnd { IsRun: false } and => and.Items.Any(HasBareInside),
+				ONot not                  => HasBareInside(not.Inner),
+				OGroup group              => HasBareInside(group.Inner),
+				OOr or                    => HasBareInside(or.Items[0]),
+				_                         => _bare.ContainsKey(expr),
+			};
 		}
 
 		OExpr And()
@@ -701,7 +767,11 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 
 						_p = q + 1;
 
-						return KeyValue(ident);
+						var condition = KeyValue(ident);
+
+						_keyed[condition] = ident;
+
+						return condition;
 					}
 
 					if (isKey && (_keys.ContainsKey(ident.ToLowerInvariant()) || _wordOnlyKeys.Contains(ident.ToLowerInvariant())))
@@ -738,7 +808,12 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 					throw Error($"Unexpected '{C}'.");
 				}
 
+				var words = items.Count;
+
 				items.AddRange(Signature());
+
+				if (words == 0 && items is [OCondition { Text: var method }])
+					_bare[items[0]] = method["method: ".Length..];
 
 				// A signature ends the run.
 				SkipSpace();

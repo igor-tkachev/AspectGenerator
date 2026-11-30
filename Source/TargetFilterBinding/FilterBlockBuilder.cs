@@ -238,13 +238,16 @@ namespace AspectGenerator.TargetFilterBinding
 		/// <summary>Where a condition was written, and the text of its item.</summary>
 		readonly struct Origin
 		{
-			public Origin(int item, string text, TextSpan span, TextSpan valueSpan)
+			public Origin(int item, string text, TextSpan span, TextSpan valueSpan, string? written = null)
 			{
 				Item      = item;
 				Text      = text;
 				Span      = span;
 				ValueSpan = valueSpan;
+				_written  = written;
 			}
+
+			readonly string? _written;
 
 			public int      Item      { get; }
 			public string   Text      { get; }
@@ -253,7 +256,8 @@ namespace AspectGenerator.TargetFilterBinding
 			/// <summary>The value of a key condition (<c>any</c>, a reference); the condition itself otherwise.</summary>
 			public TextSpan ValueSpan { get; }
 
-			public string Written => Text.Substring(Span.Start, Span.Length);
+			/// <summary>The condition as written; with its key for a bare name that took the key on its left (<c>type: *Job</c>).</summary>
+			public string Written => _written ?? Text.Substring(Span.Start, Span.Length);
 		}
 
 		/// <summary>A condition on a fact: asks its matcher and gives the cascade a yes or a no.</summary>
@@ -269,6 +273,9 @@ namespace AspectGenerator.TargetFilterBinding
 		{
 			readonly Dictionary<CascadeCondition<FilterTarget>, Origin>         _origins = [];
 			readonly Dictionary<CascadeCondition<FilterTarget>, BindingAnchors> _anchors = [];
+
+			/// <summary>The key and the value of a key condition whose value a bare name after <c>or</c> can stand for.</summary>
+			readonly Dictionary<CascadeCondition<FilterTarget>, (string Key, string Value)> _bareValues = [];
 
 			public readonly List<FilterBlockDiagnostic> Diagnostics = [];
 			public readonly List<ReadLine>              Lines       = [];
@@ -451,7 +458,7 @@ namespace AspectGenerator.TargetFilterBinding
 
 							Diagnostics.Add(new FilterBlockDiagnostic(CascadeDiagnosticIds.RepeatedInclude, item, span,
 								$"A filter includes each property once: {shared} is included by '{a}' and again by '{b}'. " +
-								$"Write them as one line: '{Operand(first, false)} or {Operand(part, false)}' (either) or '{Operand(first, true)} and {Operand(part, true)}' (both)."));
+								$"Write them as one line: '{Either(first, part)}' (either) or '{Operand(first, true)} and {Operand(part, true)}' (both)."));
 						}
 
 						line.Dropped = true;
@@ -480,6 +487,18 @@ namespace AspectGenerator.TargetFilterBinding
 					default:
 						return _origins.TryGetValue(condition, out var origin) ? origin.Written : condition.ToString()!;
 				}
+			}
+
+			/// <summary>
+			/// <c>a or b</c>; two conditions of one key as <c>type: A or B</c>, where the second value is a bare name that
+			/// takes the key of the first.
+			/// </summary>
+			string Either(CascadeCondition<FilterTarget> first, CascadeCondition<FilterTarget> second)
+			{
+				if (_bareValues.TryGetValue(first, out var a) && _bareValues.TryGetValue(second, out var b) && a.Key == b.Key)
+					return Describe(first) + " or " + b.Value;
+
+				return Operand(first, false) + " or " + Operand(second, false);
 			}
 
 			/// <summary>A condition as an operand of <c>and</c> or of <c>or</c>: in parentheses where it would read otherwise.</summary>
@@ -637,6 +656,35 @@ namespace AspectGenerator.TargetFilterBinding
 			{
 				var property = ToCascade(FilterV2Language.Property(condition.Key));
 
+				// A bare name that took the key on its left is written with that key wherever the condition is shown.
+				var written = condition.IsLent
+					? _text.Substring(condition.KeySpan.Start, condition.KeySpan.Length) + ": " + _text.Substring(condition.Span.Start, condition.Span.Length)
+					: null;
+
+				var result = KeyTest(condition, property, written);
+
+				if (result is CascadeTest<FilterTarget> && IsBare(condition.Value))
+					_bareValues[result] = (_text.Substring(condition.KeySpan.Start, condition.KeySpan.Length), _text.Substring(condition.Value.Span.Start, condition.Value.Span.Length));
+
+				return result;
+			}
+
+			/// <summary>A value that, written after <c>or</c> without its key, is a bare name: a name pattern, or a named type alone.</summary>
+			static bool IsBare(FilterValueSyntax value)
+			{
+				return value switch
+				{
+					NamePatternSyntax name                                      => name.Error is null,
+					TypePatternSyntax type                                      => type.Suffixes.IsEmpty && type.Core is NamedTypeSyntax { Name.Error: null },
+					ReturnsPatternSyntax { RefKind: FilterRefKind.Any } returns => IsBare(returns.Type),
+					ParameterPatternSyntax { Kind: ParameterPatternKind.Typed, Modifiers.IsEmpty: true, Type: { } type }
+					                                                            => IsBare(type),
+					_                                                           => false,
+				};
+			}
+
+			CascadeCondition<FilterTarget>? KeyTest(KeyConditionSyntax condition, CascadeProperty property, string? written)
+			{
 				switch (condition.Value)
 				{
 					case AnyValueSyntax any:
@@ -658,7 +706,7 @@ namespace AspectGenerator.TargetFilterBinding
 					{
 						var pattern = PatternCompiler.CompileName(name, PatternCompiler.Anchoring.Rooted);
 
-						return Test(property, FactProperty.Location, condition.Span, BindingAnchors.OfNamespace(name),
+						return Test(property, FactProperty.Location, condition.Span, BindingAnchors.OfNamespace(name), written,
 							t => pattern.Match(new SegmentPath(t.Facts.Namespace), t.Phase));
 					}
 
@@ -666,7 +714,7 @@ namespace AspectGenerator.TargetFilterBinding
 					{
 						var pattern = PatternCompiler.CompileType(type);
 
-						return Test(property, FactProperty.Location, condition.Span, BindingAnchors.OfType(type),
+						return Test(property, FactProperty.Location, condition.Span, BindingAnchors.OfType(type), written,
 							t => pattern.Match(t.Facts.ContainingType, t.Phase));
 					}
 
@@ -677,7 +725,7 @@ namespace AspectGenerator.TargetFilterBinding
 					{
 						var pattern = PatternCompiler.CompileReturns(returns);
 
-						return Test(property, FactProperty.Returns, condition.Span, null,
+						return Test(property, FactProperty.Returns, condition.Span, null, written,
 							t => pattern.Match(t.Facts.ReturnType, t.Facts.ReturnRef, t.Phase));
 					}
 
@@ -694,7 +742,7 @@ namespace AspectGenerator.TargetFilterBinding
 
 						var pattern = PatternCompiler.CompileParameter(parameter, modifierMatching);
 
-						return Test(property, FactProperty.Param, condition.Span, null, t =>
+						return Test(property, FactProperty.Param, condition.Span, null, written, t =>
 						{
 							var best = Tri.False;
 
@@ -714,7 +762,7 @@ namespace AspectGenerator.TargetFilterBinding
 					{
 						var pattern = PatternCompiler.CompileType(type);
 
-						return Test(property, FactProperty.Attribute, condition.Span, null, t =>
+						return Test(property, FactProperty.Attribute, condition.Span, null, written, t =>
 						{
 							foreach (var attribute in t.Facts.Attributes)
 								if (pattern.MatchAttribute(attribute))
@@ -728,7 +776,7 @@ namespace AspectGenerator.TargetFilterBinding
 					{
 						var pattern = PatternCompiler.CompileType(type);
 
-						return Test(property, FactProperty.Inherits, condition.Span, null, t =>
+						return Test(property, FactProperty.Inherits, condition.Span, null, written, t =>
 						{
 							var best = Tri.False;
 
@@ -752,7 +800,7 @@ namespace AspectGenerator.TargetFilterBinding
 						// covers the members the method overrides too (the first of which is the method).
 						if (overridesIsKey)
 						{
-							return Test(property, FactProperty.Implements | FactProperty.Method, condition.Span, null, t =>
+							return Test(property, FactProperty.Implements | FactProperty.Method, condition.Span, null, written, t =>
 							{
 								var itself = pattern.Match(new SegmentPath(t.Facts.ContainingType.Segments, t.Facts.Method), t.Phase);
 
@@ -760,7 +808,7 @@ namespace AspectGenerator.TargetFilterBinding
 							});
 						}
 
-						return Test(property, FactProperty.Implements | FactProperty.Overrides, condition.Span, null, t =>
+						return Test(property, FactProperty.Implements | FactProperty.Overrides, condition.Span, null, written, t =>
 						{
 							var implemented = MatchAny(pattern, t.Facts.ImplementedMembers, t.Phase);
 
@@ -772,7 +820,7 @@ namespace AspectGenerator.TargetFilterBinding
 					{
 						var pattern = PatternCompiler.CompileName(name, PatternCompiler.Anchoring.Trailing, isMethodPath: true);
 
-						return Test(property, FactProperty.Overrides, condition.Span, null,
+						return Test(property, FactProperty.Overrides, condition.Span, null, written,
 							t => MatchAny(pattern, t.Facts.OverrideChain, t.Phase));
 					}
 
@@ -899,9 +947,15 @@ namespace AspectGenerator.TargetFilterBinding
 
 			CascadeCondition<FilterTarget> Test(CascadeProperty property, FactProperty facts, TextSpan span, BindingAnchors? anchors, Func<FilterTarget, Tri> match)
 			{
-				var condition = new CascadeTest<FilterTarget>(property, _text.Substring(span.Start, span.Length), new Leaf(match).Test);
+				return Test(property, facts, span, anchors, null, match);
+			}
 
-				_origins[condition] = new Origin(_item, _text, span, span);
+			/// <summary>A test written as <paramref name="written"/> where that is not the text of its span.</summary>
+			CascadeCondition<FilterTarget> Test(CascadeProperty property, FactProperty facts, TextSpan span, BindingAnchors? anchors, string? written, Func<FilterTarget, Tri> match)
+			{
+				var condition = new CascadeTest<FilterTarget>(property, written ?? _text.Substring(span.Start, span.Length), new Leaf(match).Test);
+
+				_origins[condition] = new Origin(_item, _text, span, span, written);
 
 				if (anchors is not null)
 					_anchors[condition] = anchors;

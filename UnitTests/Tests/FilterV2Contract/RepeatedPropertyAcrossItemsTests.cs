@@ -62,10 +62,10 @@ namespace AspectGenerator.Tests
 		{
 			foreach (var (items, second, hint) in new[]
 			{
-				("\"method: Save\", \"method: Load\"",           "method: Load", "Write them as one line: 'method: Save or method: Load' (either) or 'method: Save and method: Load' (both)."),
+				("\"method: Save\", \"method: Load\"",           "method: Load", "Write them as one line: 'method: Save or Load' (either) or 'method: Save and method: Load' (both)."),
 				("\"public\", \"static\", \"public\"",           "public",       "'public or public'"),
-				("\"type: Calls\", \"method: Save\", \"type: Calls\"", "type: Calls", "'type: Calls or type: Calls'"),
-				("\"returns: void\", \"returns: int\"",          "returns: int", "'returns: void or returns: int'"),
+				("\"type: Calls\", \"method: Save\", \"type: Calls\"", "type: Calls", "'type: Calls or Calls'"),
+				("\"returns: void\", \"returns: int\"",          "returns: int", "'returns: void or int'"),
 			})
 			{
 				var source = RepeatedPropertySource.Replace("[ITEMS]", "new[] { " + items + " }", StringComparison.Ordinal);

@@ -266,8 +266,47 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 				< 5 => new Binary("or", Expr(depth - 1), Expr(depth - 1)),
 				5   => new Paren(Expr(depth - 1)),
 				6   => new Not(RandomAtom()),
+				7   => Keyed(depth),
 				_   => RandomAtom(),
 			};
+		}
+
+		/// <summary>The keys with the values they take, for chains of bare names after a key.</summary>
+		static readonly (string Key, string[] Values)[] _keyed =
+		[
+			("namespace", _namespaces), ("type", _types), ("returns", _returns), ("param", _params), ("attribute", _attributes),
+			("inherits", _inherits), ("implements", _implements), ("method", _methods), ("params", _paramLists),
+		];
+
+		/// <summary>
+		/// A key condition followed by bare names after <c>or</c>, which take its key, and the shapes around it where they
+		/// cannot: inside an <c>and</c> or under <c>not</c> after the key, after an operand that holds the key, in parentheses.
+		/// </summary>
+		Node Keyed(int depth)
+		{
+			var (key, values) = Pick(_keyed);
+
+			Node chain = new Atom(key + ": " + Pick(values));
+
+			for (var i = 1 + Next(2); i > 0; i--)
+				chain = new Binary("or", chain, new Atom(Bare(key, values)));
+
+			return Next(8) switch
+			{
+				0 => new Binary("and", chain, Expr(depth - 1)),
+				1 => new Binary("and", Expr(depth - 1), chain),
+				2 => new Paren(chain),
+				3 => new Binary("or", new Paren(chain), new Atom(Bare(key, values))),
+				4 => new Binary("or", chain, new Not(new Atom(Bare(key, values)))),
+				5 => new Binary("or", chain, new Paren(new Atom(Bare(key, values)))),
+				_ => chain,
+			};
+		}
+
+		string Bare(string key, string[] values)
+		{
+			// A namespace takes no type arguments, which many method names have.
+			return key == "namespace" || key != "params" && Next(2) == 0 ? Pick(values) : Pick(_methods);
 		}
 
 		public Filter Next()

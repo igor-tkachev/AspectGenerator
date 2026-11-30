@@ -157,7 +157,7 @@ namespace AspectGenerator.Tests
 			var selected    = Migrated(LogOnAssembly("method: Save\nmethod: Load"), SaveLoadDeclarations, SaveLoadCalls, out diagnostics);
 
 			Assert.AreEqual("", selected, diagnostics);
-			StringAssert.Contains(diagnostics, "Write them as one line: 'method: Save or method: Load'");
+			StringAssert.Contains(diagnostics, "Write them as one line: 'method: Save or Load'");
 
 			AssertMigrated("method: Save* or Get*", SaveLoadDeclarations, SaveLoadCalls, "Shop.Save()", "Shop.SaveAll()", "Shop.Get()");
 		}

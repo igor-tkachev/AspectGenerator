@@ -84,7 +84,7 @@ namespace AspectGenerator.Tests.TargetFilterBinding
 			var block = FilterBlockBuilder.Build(CascadeLevel.Type, ["method: Save*\nmethod: Get*"]);
 
 			StringAssert.Contains(block.Diagnostics.Single().Message, "'method' is included by 'method: Save*' and again by 'method: Get*'");
-			StringAssert.Contains(block.Diagnostics.Single().Message, "'method: Save* or method: Get*' (either)");
+			StringAssert.Contains(block.Diagnostics.Single().Message, "'method: Save* or Get*' (either)");
 			StringAssert.Contains(block.Diagnostics.Single().Message, "'method: Save* and method: Get*' (both)");
 
 			// A part that is an `or` goes into an `and` in parentheses, and what the rewrite joins is read on one line.

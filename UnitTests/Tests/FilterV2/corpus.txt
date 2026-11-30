@@ -90,6 +90,18 @@ operators	(public or internal) and static	Line@0+31 [Group@0+20 Words@1+7 Words@
 operators	method: Save* and (public or internal) and not static	Line@0+53 [Condition@0+13 Group@18+20 Words@19+7 Words@29+8 Not@43+10 Words@47+6] !{}
 operators	a and b	Line@0+7 [Signature@0+2 Signature@6+1] !{}	Line@0+7 [Signature@0+1 Signature@6+1] !{}	a compact signature ends at its last character; the space before the operator belongs to the line
 operators	Save* or Get*	Line@0+13 [Signature@0+6 Signature@9+4] !{}	Line@0+13 [Signature@0+5 Signature@9+4] !{}	a compact signature ends at its last character; the space before the operator belongs to the line
+or-key	type: *Service or *Job	Line@0+22 [Condition@0+14 Condition@18+4] !{}
+or-key	type: A or B or C	Line@0+17 [Condition@0+7 Condition@11+1 Condition@16+1] !{}
+or-key	returns: int or string	Line@0+22 [Condition@0+12 Condition@16+6] !{}
+or-key	method: Save* or Get*	Line@0+21 [Condition@0+13 Signature@17+4] !{}
+or-key	type: A or method: B or C	Line@0+25 [Condition@0+7 Condition@11+9 Signature@24+1] !{}
+or-key	- type: A or B	Line@0+14 [Condition@2+7 Condition@13+1] !{}
+or-key	(type: A or B) and public	Line@0+25 [Group@0+14 Condition@1+7 Condition@12+1 Words@19+6] !{}
+or-key	type: A or B and public	Line@0+23 [Condition@0+7 Words@17+6] !{Line}
+or-key	public and type: A or B	Line@0+23 [Words@0+7 Condition@11+7] !{Line}
+or-key	params: (int) or B	Line@0+18 [Condition@0+13] !{Line}
+or-key	type: any or B	Line@0+14 [Condition@0+9 AnyValue@6+3 Signature@13+1] !{}
+or-key	type: A\n  or B	Line@0+14 [Condition@0+7 Condition@13+1] !{}
 minus	- method: *Internal*	Line@0+20 [Condition@2+18] !{}
 minus	- public	Line@0+8 [Words@2+6] !{}
 minus	- method: X or public	Line@0+21 [Condition@2+9 Words@15+6] !{}

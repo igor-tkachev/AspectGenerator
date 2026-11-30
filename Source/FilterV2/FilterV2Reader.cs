@@ -117,7 +117,8 @@ namespace AspectGenerator.FilterV2
 						FilterSyntaxErrorKind.Syntax, TextSpan.FromBounds(position, text.Length), $"Syntax error: {match.Error}"))));
 				}
 
-				item = match.Value!;
+				// A bare name after `or` takes the key on its left: the tree the grammar reads holds it as a method name.
+				item = FilterV2KeyLending.Apply(match.Value!, text, overridesIsKey);
 			}
 			catch (InsufficientExecutionStackException)
 			{
