@@ -24,7 +24,7 @@
 | `AG0209` | invalid AspectGenerator diagnostic severity value | Choose Off, Hidden, Info, Warning or Error. |
 | `AG0220` | target filter syntax error (also `not (…)`, `Task<>`, a bare name after `or` that could take the key on its left only across precedence: `type: A or B and public`) | Fix the text at the reported characters; the message names the expected input or the rewrite. |
 | `AG0221` | unknown or reserved key or word, or a wrong kind of value | Use a key or word from the target filters guide; a name equal to a keyword is written with `@`. |
-| `AG0224` | invalid target filter pattern (`**` inside a segment, `..` twice, `?` outside a type, empty `{}`) | Correct the pattern; `?` means nullable and `*` is the wildcard. |
+| `AG0224` | invalid target filter pattern (`**` inside a segment, `..` twice, `?` outside a type, empty `{}`, type arguments in a namespace) | Correct the pattern; `?` means nullable and `*` is the wildcard. |
 | `AG0225` | 1.1 filter syntax, or a property included twice in one filter | Use the 1.2 spelling the message shows; write `method: Save* or Get*` instead of two `method:` lines. |
 | `AG0227` | target filter nested too deeply, or a pattern with too many wildcards or alternatives | Simplify the filter or split it. |
 | `AG0231` | a `string[]` item of a filter begins with `and` or `or` | Put the operator on the line it continues, in the same item. |

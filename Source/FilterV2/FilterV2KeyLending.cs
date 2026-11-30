@@ -10,25 +10,30 @@ namespace AspectGenerator.FilterV2
 	/// A bare name after <c>or</c> takes the key of the condition on its left: <c>type: *Service or *Job</c> is
 	/// <c>type: *Service or type: *Job</c>. The grammar reads such a name as a compact signature, a method name; this pass
 	/// over the tree of an item gives it the key, or refuses it where the key could only be meant across the precedence of
-	/// <c>and</c> over <c>or</c>.
+	/// <c>and</c> over <c>or</c> or across parentheses.
+	/// <para>
+	/// For every operand of an <c>or</c> chain but the first, the leftmost leaf of the operand (the operand itself, or the
+	/// first operand of its <c>and</c> chain, through <c>not</c> and parentheses) decides, where it is a bare name: a name
+	/// pattern with no words, no parameter list and no return type.
+	/// </para>
 	/// <list type="bullet">
-	/// <item>A bare name (a name pattern with no words, no parameter list and no return type) that is a whole operand of
-	/// <c>or</c> after a single key condition takes its key, when the key's value can be a name: <c>namespace:</c>,
-	/// <c>type:</c>, <c>attribute:</c>, <c>inherits:</c>, <c>implements:</c>, <c>returns:</c>, <c>param:</c> (and
-	/// <c>overrides:</c> where it is a key). Its value is read as the key reads it, so <c>returns: int or string</c> reads
-	/// <c>string</c> as a type. The key carries on along the chain: <c>type: A or B or C</c>.</item>
-	/// <item>After <c>method:</c>, after <c>any</c>, as the first operand, and after an operand with no key condition in it
-	/// at all, the name stays a method name.</item>
-	/// <item>After a key whose value cannot be a name (<c>params:</c>, the properties written with words), after an operand
-	/// that is no single condition but holds a key condition (<c>public and type: A or B</c>, <c>(type: A) or B</c>), and
-	/// inside an operand after a key that would lend (<c>type: A or B and public</c>, <c>type: A or not B</c>,
-	/// <c>type: A or (B)</c>), the name is a syntax error that says where the parentheses or the key go.</item>
+	/// <item>Where the operand on its left holds no key condition other than <c>method:</c>, it is a method name.</item>
+	/// <item>Where it is the whole operand, and the operand on its left is a single key condition (or a bare name that took
+	/// a key) whose key takes a name, it takes the key: <c>namespace:</c>, <c>type:</c>, <c>attribute:</c>,
+	/// <c>inherits:</c>, <c>implements:</c>, <c>returns:</c>, <c>param:</c> (and <c>overrides:</c> where it is a key). Its
+	/// value is read as the key reads it, so <c>returns: int or string</c> reads <c>string</c> as a type, and the key
+	/// carries on along the chain: <c>type: A or B or C</c>.</item>
+	/// <item>Anywhere else it is a syntax error that says where the parentheses or the key go: after a key whose value
+	/// cannot be a name (<c>params: (int) or B</c>), after an operand that holds a key condition but is no single
+	/// condition (<c>public and type: A or B</c>), and heading an operand that is more than the name
+	/// (<c>type: A or B and public</c>, <c>type: A or not B</c>, <c>(type: A) or B and public</c>).</item>
 	/// </list>
-	/// A key never crosses parentheses, lines or items: a group is a chain of its own.
+	/// A bare name that does not head its operand (<c>type: A or public and B</c>) is a method name, as after any
+	/// <c>and</c>. A key never crosses parentheses, lines or items: a group is a chain of its own.
 	/// </summary>
 	internal static class FilterV2KeyLending
 	{
-		public static FilterItemSyntax Apply(FilterItemSyntax item, string text, bool overridesIsKey)
+		public static FilterItemSyntax Apply(FilterItemSyntax item, string text, bool overridesIsKey, bool hints = true)
 		{
 			var lines   = default(ImmutableArray<FilterLineSyntax>.Builder);
 			var changed = false;
@@ -36,7 +41,9 @@ namespace AspectGenerator.FilterV2
 			for (var i = 0; i < item.Lines.Length; i++)
 			{
 				var line       = item.Lines[i];
-				var expression = Apply(line.Expression, text, overridesIsKey);
+				var expression = hints && line.Expression is ErrorExpressionSyntax bad
+					? Hint(line, bad, text, overridesIsKey)
+					: Apply(line.Expression, text, overridesIsKey);
 
 				if (!ReferenceEquals(expression, line.Expression))
 				{
@@ -57,6 +64,74 @@ namespace AspectGenerator.FilterV2
 			return changed ? new FilterItemSyntax(item.Span, item.LeadingOperator, lines!.MoveToImmutable()) : item;
 		}
 
+		/// <summary>
+		/// A line the grammar could not read, where what follows the last <c>or</c> before the error reads as a value of the
+		/// key on its left but is no bare name (<c>returns: int or int[]</c>, <c>param: int or ref int</c>): the error
+		/// says that the key is lent to a name only, and how to write the value.
+		/// </summary>
+		static FilterExpressionSyntax Hint(FilterLineSyntax line, ErrorExpressionSyntax bad, string text, bool overridesIsKey)
+		{
+			if (bad.Error.Kind != FilterSyntaxErrorKind.Syntax || !bad.ErrorParts.IsEmpty)
+				return bad;
+
+			var failure = bad.Error.Span.Start;
+			var or      = -1;
+			var depth   = 0;
+
+			for (var i = line.Span.Start; i < failure; i++)
+			{
+				var ch = text[i];
+
+				if (ch == '"')
+				{
+					for (i++; i < failure && text[i] != '"'; i++)
+						if (text[i] == '\\')
+							i++;
+				}
+				else if (ch is '(' or '[' or '{' or '<')
+				{
+					depth++;
+				}
+				else if (ch is ')' or ']' or '}' or '>')
+				{
+					depth--;
+				}
+				else if (depth == 0 && ch == 'o' && i + 2 < text.Length && text[i + 1] == 'r' && char.IsWhiteSpace(text[i + 2]) && i > line.Span.Start && char.IsWhiteSpace(text[i - 1]))
+				{
+					or = i;
+				}
+			}
+
+			if (or < 0)
+				return bad;
+
+			var left = text.Substring(line.Span.Start, or - line.Span.Start).TrimStart();
+			var rest = text.Substring(or + 2, bad.Error.Span.End - or - 2).Trim();
+
+			if (left.StartsWith("-", StringComparison.Ordinal))
+				left = left.Substring(1);
+
+			var reading = FilterV2Reader.Read(left, overridesIsKey, hints: false);
+
+			if (reading.HasErrors || reading.Item is not { Lines: [{ Expression: var expression }] })
+				return bad;
+
+			if (expression is OrExpressionSyntax chain)
+				expression = chain.Operands[chain.Operands.Length - 1];
+
+			if (expression is not KeyConditionSyntax { Key: var key } lender || key == FilterKey.Method || !Lends(key) || (key == FilterKey.Overrides && !overridesIsKey))
+				return bad;
+
+			var keyed = left.Substring(lender.KeySpan.Start, lender.KeySpan.Length) + ": " + rest;
+			var value = FilterV2Reader.Read(keyed, overridesIsKey, hints: false);
+
+			if (value.HasErrors || value.Item is not { Lines: [{ Minus: null, Expression: KeyConditionSyntax }] })
+				return bad;
+
+			return new ErrorExpressionSyntax(new FilterSyntaxError(bad.Error.Kind, bad.Error.Span,
+				$"{bad.Error.Message} After 'or', a bare name takes the key on its left only as a name: for this value write the key, '{Clip(keyed)}'."));
+		}
+
 		/// <summary>What the operands of the <c>or</c> chains of one line decided, and the facts the decisions read.</summary>
 		sealed class Pass(string text, bool overridesIsKey)
 		{
@@ -66,92 +141,67 @@ namespace AspectGenerator.FilterV2
 			/// <summary>The last key condition other than <c>method:</c> in an expression, in text order.</summary>
 			public readonly Dictionary<FilterSyntaxNode, KeyConditionSyntax> LastKey = [];
 
-			/// <summary>The names an operand after a lending key was searched for already.</summary>
-			readonly HashSet<FilterSyntaxNode> _searched = [];
-
+			/// <summary>
+			/// For each operand but the first: the leftmost leaf of the operand, if it is a bare name, decides. After an
+			/// operand with no key condition but <c>method:</c> in it, it is a method name; as the whole operand after a
+			/// single condition with a key that takes a name, it takes the key; anywhere else it is refused.
+			/// </summary>
 			public void Chain(OrExpressionSyntax or)
 			{
 				for (var i = 1; i < or.Operands.Length; i++)
 				{
 					var left    = or.Operands[i - 1];
 					var operand = or.Operands[i];
-					var lender  = left as KeyConditionSyntax ?? (Replacements.TryGetValue(left, out var lent) ? lent as KeyConditionSyntax : null);
+					var leaf    = Leftmost(operand);
 
-					if (Bare(operand) is { } name)
-					{
-						if (Replacements.ContainsKey(operand))
-							continue;
-
-						if (lender is not null)
-						{
-							if (lender.Key == FilterKey.Method || lender.Key == FilterKey.Overrides && !overridesIsKey)
-								continue;
-
-							// `any` lends nothing: it stands alone, and the block refuses it beside another condition.
-							if (!Lends(lender.Key))
-								Replacements[operand] = Refuse(name, NotLendable(lender, name));
-							else if (lender.Value is AnyValueSyntax)
-								continue;
-							else if (name.Error is { Kind: FilterSyntaxErrorKind.QuestionOutsideType } question)
-								Replacements[operand] = Nullable(lender, name, question);
-							else
-								Replacements[operand] = Lend(lender, name);
-						}
-						else if (LastKey.TryGetValue(left, out var inside))
-						{
-							Replacements[operand] = Refuse(name, Composite(or, i, left, inside, name));
-						}
-
+					if (Bare(leaf) is not { } name || Replacements.ContainsKey(leaf))
 						continue;
-					}
 
-					if (lender is not null && lender.Key != FilterKey.Method && lender.Value is not AnyValueSyntax && Lends(lender.Key) &&
-						(lender.Key != FilterKey.Overrides || overridesIsKey))
-						Search(or, i, lender, operand);
+					var lender = Keyed(left);
+					var inside = lender is { Key: not FilterKey.Method } ? lender : LastKey.TryGetValue(left, out var last) ? last : null;
+
+					// A key that is no key here is reported as such, and lends nothing.
+					if (inside is null || (inside.Key == FilterKey.Overrides && !overridesIsKey))
+						continue;
+
+					if (ReferenceEquals(leaf, operand) && ReferenceEquals(lender, inside))
+					{
+						if (!Lends(inside.Key))
+							Replacements[leaf] = Refuse(name, NotLendable(inside, name));
+						else if (name.Error is { Kind: FilterSyntaxErrorKind.QuestionOutsideType } question)
+							Replacements[leaf] = Nullable(inside, name, question);
+						else
+							Replacements[leaf] = Lend(inside, name);
+					}
+					else if (ReferenceEquals(leaf, operand))
+					{
+						Replacements[leaf] = Refuse(name, Composite(or, i, inside, name));
+					}
+					else
+					{
+						Replacements[leaf] = Refuse(name, Inside(or, i, inside, name));
+					}
 				}
 			}
 
-			/// <summary>
-			/// The bare names inside an operand after a key that would lend: the operands of an <c>and</c>, the operand of
-			/// <c>not</c>, the expression in parentheses, and the first operand of a chain in them (whose later operands
-			/// take what their own left gives).
-			/// </summary>
-			void Search(OrExpressionSyntax or, int index, KeyConditionSyntax lender, FilterExpressionSyntax operand)
+			/// <summary>The condition an operand is, where it is a single key condition: as written, or a bare name that took a key.</summary>
+			KeyConditionSyntax? Keyed(FilterExpressionSyntax operand)
 			{
-				var stack = new Stack<FilterExpressionSyntax>();
+				return operand as KeyConditionSyntax ?? (Replacements.TryGetValue(operand, out var lent) ? lent as KeyConditionSyntax : null);
+			}
 
-				stack.Push(operand);
-
-				while (stack.Count > 0)
+			/// <summary>The leftmost leaf of an operand: through the first operand of a chain, <c>not</c> and parentheses.</summary>
+			static FilterExpressionSyntax Leftmost(FilterExpressionSyntax operand)
+			{
+				while (true)
 				{
-					var node = stack.Pop();
-
-					if (!_searched.Add(node))
-						continue;
-
-					switch (node)
+					switch (operand)
 					{
-						case AndExpressionSyntax and:
-							for (var i = and.Operands.Length - 1; i >= 0; i--)
-								stack.Push(and.Operands[i]);
-
-							break;
-
-						case NotExpressionSyntax not:
-							stack.Push(not.Operand);
-							break;
-
-						case GroupExpressionSyntax group:
-							stack.Push(group.Expression);
-							break;
-
-						case OrExpressionSyntax inner:
-							stack.Push(inner.Operands[0]);
-							break;
-
-						case WordRunSyntax when Bare(node) is { } name && !Replacements.ContainsKey(node):
-							Replacements[node] = Refuse(name, Inside(or, index, lender, operand, node, name));
-							break;
+						case AndExpressionSyntax   and:   operand = and.Operands[0]; break;
+						case OrExpressionSyntax    or:    operand = or.Operands[0];  break;
+						case NotExpressionSyntax   not:   operand = not.Operand;     break;
+						case GroupExpressionSyntax group: operand = group.Expression; break;
+						default:                          return operand;
 					}
 				}
 			}
@@ -196,67 +246,76 @@ namespace AspectGenerator.FilterV2
 			string NotLendable(KeyConditionSyntax lender, NamePatternSyntax name)
 			{
 				var key   = Text(lender.KeySpan);
-				var value = Text(name.Span);
+				var value = Clip(Text(name.Span));
 				var takes = lender.Key == FilterKey.Params ? "takes a parameter list ('(int, ..)')" : "takes only 'any' or a reference";
 
 				return $"'{value}' cannot be a value of '{key}:', which {takes}: after 'or', a bare name takes the key on its left only where the key takes a name. For a method write 'method: {value}'.";
 			}
 
 			/// <summary>The left operand is no single condition, but holds a key condition: <c>public and type: A or B</c>.</summary>
-			string Composite(OrExpressionSyntax or, int index, FilterExpressionSyntax left, KeyConditionSyntax inside, NamePatternSyntax name)
+			string Composite(OrExpressionSyntax or, int index, KeyConditionSyntax inside, NamePatternSyntax name)
 			{
-				var value   = Text(name.Span);
-				var chain   = Text(TextSpan.FromBounds(or.Operands[0].Span.Start, left.Span.End));
-				var keyed   = Text(inside.KeySpan) + ": " + value;
-				var head    = $"After 'or', a bare name takes the key of a single condition on its left, and '{Text(left.Span)}' is not one";
+				var left   = or.Operands[index - 1];
+				var value  = Clip(Text(name.Span));
+				var before = Before(or, index);
+				var keyed  = Text(inside.KeySpan) + ": " + value;
+				var head   = $"After 'or', a bare name takes the key of a single condition on its left, and '{Clip(Text(left.Span))}' is not one";
 
 				string? parentheses = null;
 
 				if (left is GroupExpressionSyntax group && EndsKeyed(group.Expression))
 				{
-					parentheses = $"drop the parentheses, '{Prefix(or, index)}{Text(group.Expression.Span)} or {value}'";
+					parentheses = $"drop the parentheses, '{before}{Clip(Text(group.Expression.Span))} or {value}'";
 				}
 				else if (left is AndExpressionSyntax and && EndsKeyed(and.Operands[and.Operands.Length - 1]))
 				{
 					var last = and.Operands[and.Operands.Length - 1];
 
-					parentheses = $"put the parentheses where you mean them, '{Text(TextSpan.FromBounds(or.Operands[0].Span.Start, last.Span.Start))}({Text(last.Span)} or {value})'";
+					parentheses = $"put the parentheses where you mean them, '{before}{Clip(Text(TextSpan.FromBounds(and.Span.Start, last.Span.Start)))}({Clip(Text(last.Span))} or {value})'";
 				}
+
+				var chain = before + Clip(Text(left.Span));
 
 				return parentheses is null
 					? $"{head}: write the key, '{chain} or {keyed}'; for a method write 'method: {value}'."
 					: $"{head}: {parentheses}, or write the key, '{chain} or {keyed}'; for a method write 'method: {value}'.";
 			}
 
-			/// <summary>A bare name inside the operand after a key that would lend: <c>type: A or B and public</c>.</summary>
-			string Inside(OrExpressionSyntax or, int index, KeyConditionSyntax lender, FilterExpressionSyntax operand, FilterSyntaxNode node, NamePatternSyntax name)
+			/// <summary>A bare name that heads the operand after a key condition but is not all of it: <c>type: A or B and public</c>.</summary>
+			string Inside(OrExpressionSyntax or, int index, KeyConditionSyntax inside, NamePatternSyntax name)
 			{
-				var value  = Text(name.Span);
-				var before = Text(TextSpan.FromBounds(or.Operands[0].Span.Start, or.Operands[index - 1].Span.End));
-				var keyed  = Text(lender.KeySpan) + ": " + value;
-				var head   = "After 'or', a bare name takes the key on its left only as a whole operand";
+				var operand = or.Operands[index];
+				var value   = Clip(Text(name.Span));
+				var chain   = Before(or, index) + Clip(Text(or.Operands[index - 1].Span));
+				var keyed   = Text(inside.KeySpan) + ": " + value;
+				var head    = "After 'or', a bare name takes the key on its left only as a whole operand";
 
-				if (operand is AndExpressionSyntax and && ReferenceEquals(and.Operands[0], node))
+				if (operand is AndExpressionSyntax and && Bare(and.Operands[0]) == name)
 				{
-					var rest = Text(TextSpan.FromBounds(and.Operands[1].Span.Start, and.Span.End));
+					var rest = Clip(Text(TextSpan.FromBounds(and.Operands[1].Span.Start, and.Span.End)));
 
-					return $"{head}: put the parentheses where you mean them, '({before} or {value}) and {rest}', or write the key, '{before} or ({keyed} and {rest})'; for a method write 'method: {value}'.";
+					return $"{head}: put the parentheses where you mean them, '({chain} or {value}) and {rest}', or write the key, '{chain} or ({keyed} and {rest})'; for a method write 'method: {value}'.";
 				}
 
-				if (operand is GroupExpressionSyntax { Expression: var only } && ReferenceEquals(only, node))
-					return $"{head}: drop the parentheses, '{before} or {value}', or write the key, '{before} or ({keyed})'; for a method write 'method: {value}'.";
+				if (operand is GroupExpressionSyntax { Expression: var only } && Bare(only) == name)
+					return $"{head}: drop the parentheses, '{chain} or {value}', or write the key, '{chain} or ({keyed})'; for a method write 'method: {value}'.";
 
 				var written = Text(operand.Span);
 				var at      = name.Span.Start - operand.Span.Start;
-				var withKey = written.Substring(0, at) + keyed + written.Substring(at + name.Span.Length);
+				var withKey = Clip(written.Substring(0, at) + keyed + written.Substring(at + name.Span.Length));
 
-				return $"{head}, and '{value}' stands inside '{written}': write the key, '{before} or {withKey}'; for a method write 'method: {value}'.";
+				return $"{head}, and '{value}' stands inside '{Clip(written)}': write the key, '{chain} or {withKey}'; for a method write 'method: {value}'.";
 			}
 
-			/// <summary>The chain before the left operand of operand <paramref name="index"/>, with the <c>or</c> after it.</summary>
-			string Prefix(OrExpressionSyntax or, int index)
+			/// <summary>The chain before the left operand of operand <paramref name="index"/>, with the <c>or</c> after it; elided where it is long.</summary>
+			string Before(OrExpressionSyntax or, int index)
 			{
-				return Text(TextSpan.FromBounds(or.Operands[0].Span.Start, or.Operands[index - 1].Span.Start));
+				if (index == 1)
+					return "";
+
+				var span = TextSpan.FromBounds(or.Operands[0].Span.Start, or.Operands[index - 1].Span.Start);
+
+				return span.Length <= QuoteLength ? Text(span) : "… or ";
 			}
 
 			/// <summary>An expression that is, or whose chain ends with, a single key condition that lends.</summary>
@@ -265,9 +324,7 @@ namespace AspectGenerator.FilterV2
 				if (expression is OrExpressionSyntax or)
 					expression = or.Operands[or.Operands.Length - 1];
 
-				var condition = expression as KeyConditionSyntax ?? (Replacements.TryGetValue(expression, out var lent) ? lent as KeyConditionSyntax : null);
-
-				return condition is not null && condition.Key != FilterKey.Method && Lends(condition.Key);
+				return Keyed(expression) is { Key: not FilterKey.Method } condition && Lends(condition.Key);
 			}
 
 			static FilterExpressionSyntax Refuse(NamePatternSyntax name, string message)
@@ -279,6 +336,14 @@ namespace AspectGenerator.FilterV2
 			{
 				return text.Substring(span.Start, span.Length);
 			}
+		}
+
+		/// <summary>How much of the filter a message quotes at one place: a message stays short however long the filter.</summary>
+		const int QuoteLength = 80;
+
+		static string Clip(string quoted)
+		{
+			return quoted.Length <= QuoteLength ? quoted : quoted.Substring(0, QuoteLength / 2) + " … " + quoted.Substring(quoted.Length - QuoteLength / 2);
 		}
 
 		static FilterExpressionSyntax Apply(FilterExpressionSyntax root, string text, bool overridesIsKey)

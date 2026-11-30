@@ -33,7 +33,7 @@ The language of target filters is described in [Target filters](Target-filters).
 | --- | --- | --- |
 | `AG0220` | error | syntax error, with the expected input; `not (…)`; `Task<>`; a bare name after `or` that could take the key on its left only across precedence or parentheses (`type: A or B and public`) |
 | `AG0221` | error | unknown or reserved key or word, wrong kind of value |
-| `AG0224` | error | invalid pattern (`**` inside a segment, `..` twice, `?` outside a type, empty `{}`) |
+| `AG0224` | error | invalid pattern (`**` inside a segment, `..` twice, `?` outside a type, empty `{}`, type arguments in a namespace) |
 | `AG0225` | error | 1.1 syntax, with the v2 spelling; a property included twice in one filter, with the rewrite |
 | `AG0227` | error | nested too deeply; a pattern with more than 256 wildcards and alternatives, or type arguments nested deeper than 32 |
 | `AG0231` | error | a `string[]` item begins with `and` or `or` |

@@ -46,6 +46,8 @@ namespace AspectGenerator.FilterV2
 		TypesInName,
 		/// <summary>A backslash in quoted text before anything but <c>"</c> or <c>\</c>.</summary>
 		InvalidEscape,
+		/// <summary>Type arguments in the value of <c>namespace:</c>: <c>namespace: List&lt;int&gt;</c>.</summary>
+		TypeArgumentsInNamespace,
 		/// <summary>A form of the 1.1 language; the error gives the version 2 spelling.</summary>
 		Legacy,
 		/// <summary>A reading nested deeper than the parser can follow.</summary>

@@ -37,6 +37,7 @@ namespace AspectGenerator.FilterV2
 				FilterSyntaxErrorKind.EmptyAlternatives   => InvalidPattern,
 				FilterSyntaxErrorKind.TypesInName         => InvalidPattern,
 				FilterSyntaxErrorKind.InvalidEscape       => InvalidPattern,
+				FilterSyntaxErrorKind.TypeArgumentsInNamespace => InvalidPattern,
 				FilterSyntaxErrorKind.Legacy              => Legacy,
 				FilterSyntaxErrorKind.NestedTooDeeply     => NestedTooDeeply,
 				FilterSyntaxErrorKind.LeadingOperator     => LeadingOperator,
@@ -99,7 +100,8 @@ namespace AspectGenerator.FilterV2
 		}
 
 		/// <summary>Reads with <c>overrides:</c> a key of its own or not, whatever <see cref="FilterV2Language.OverridesIsKey"/> says.</summary>
-		internal static FilterItemReading Read(string text, bool overridesIsKey)
+		/// <param name="hints">Whether a line the grammar refuses is read again for a hint on a value after <c>or</c>.</param>
+		internal static FilterItemReading Read(string text, bool overridesIsKey, bool hints = true)
 		{
 			FilterItemSyntax item;
 
@@ -118,7 +120,7 @@ namespace AspectGenerator.FilterV2
 				}
 
 				// A bare name after `or` takes the key on its left: the tree the grammar reads holds it as a method name.
-				item = FilterV2KeyLending.Apply(match.Value!, text, overridesIsKey);
+				item = FilterV2KeyLending.Apply(match.Value!, text, overridesIsKey, hints);
 			}
 			catch (InsufficientExecutionStackException)
 			{
@@ -180,6 +182,9 @@ namespace AspectGenerator.FilterV2
 
 					case KeyConditionSyntax condition:
 						CheckKey(condition, overridesIsKey, errors);
+
+						if (condition is { Key: FilterKey.Namespace, Value: NamePatternSyntax ns })
+							CheckNamespace(ns, text, errors);
 
 						if (condition.Value is AnyValueSyntax any && (underNot || line.IsSubtraction))
 							errors.Add(new FilterSyntaxError(FilterSyntaxErrorKind.InvalidAny, any.Span, line.IsSubtraction
@@ -247,6 +252,36 @@ namespace AspectGenerator.FilterV2
 			for (var i = 1; i < type.Suffixes.Length; i++)
 				if (type.Suffixes[i].IsNullable && type.Suffixes[i - 1].IsNullable)
 					errors.Add(new FilterSyntaxError(FilterSyntaxErrorKind.QuestionOutsideType, type.Suffixes[i].Span, "'?' stands once after a type: a nullable type is not made nullable again."));
+		}
+
+		/// <summary>
+		/// <c>namespace: List&lt;int&gt;.Add</c>: a namespace has no type arguments, so the condition could never hold. A method
+		/// name after <c>namespace: … or</c> takes the key, and this is where it shows.
+		/// </summary>
+		static void CheckNamespace(NamePatternSyntax name, string text, List<FilterSyntaxError> errors)
+		{
+			var stack = new Stack<NamePatternSyntax>();
+
+			stack.Push(name);
+
+			while (stack.Count > 0)
+			{
+				foreach (var segment in stack.Pop().Segments)
+				{
+					if (segment.TypeArguments is { } arguments)
+					{
+						var value = Text(text, name.Span);
+
+						errors.Add(new FilterSyntaxError(FilterSyntaxErrorKind.TypeArgumentsInNamespace, arguments.Span,
+							$"A namespace has no type arguments, so 'namespace: {value}' never holds; for a method write 'method: {value}'."));
+						return;
+					}
+
+					foreach (var part in segment.Parts)
+						foreach (var alternative in part.Alternatives)
+							stack.Push(alternative);
+				}
+			}
 		}
 
 		static void CheckKey(KeyConditionSyntax condition, bool overridesIsKey, List<FilterSyntaxError> errors)

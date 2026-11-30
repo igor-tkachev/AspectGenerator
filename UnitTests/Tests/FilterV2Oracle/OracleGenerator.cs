@@ -291,7 +291,7 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 			for (var i = 1 + Next(2); i > 0; i--)
 				chain = new Binary("or", chain, new Atom(Bare(key, values)));
 
-			return Next(8) switch
+			return Next(11) switch
 			{
 				0 => new Binary("and", chain, Expr(depth - 1)),
 				1 => new Binary("and", Expr(depth - 1), chain),
@@ -299,6 +299,11 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 				3 => new Binary("or", new Paren(chain), new Atom(Bare(key, values))),
 				4 => new Binary("or", chain, new Not(new Atom(Bare(key, values)))),
 				5 => new Binary("or", chain, new Paren(new Atom(Bare(key, values)))),
+
+				// The left operand holds the key but is no single condition, and the name heads an `and`.
+				6 => new Binary("or", new Binary("and", RandomAtom(), chain), new Binary("and", new Atom(Bare(key, values)), RandomAtom())),
+				7 => new Binary("or", new Paren(chain), new Binary("and", new Atom(Bare(key, values)), RandomAtom())),
+				8 => new Binary("or", new Not(new Atom(key + ": " + Pick(values))), new Binary("and", new Atom(Bare(key, values)), RandomAtom())),
 				_ => chain,
 			};
 		}

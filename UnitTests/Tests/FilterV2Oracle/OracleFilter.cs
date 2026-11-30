@@ -620,56 +620,49 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 		static readonly HashSet<string> _lendingKeys = ["namespace", "type", "attribute", "inherits", "implements", "returns", "param"];
 
 		/// <summary>
-		/// A bare name that is a whole operand after a single key condition takes its key (<c>type: A or B</c>); after an
-		/// operand that holds a key condition but is no single condition, and inside the operand after a key that would
-		/// lend, it is an error.
+		/// For each operand but the first, its leftmost leaf decides where it is a bare name: after an operand with no key
+		/// other than <c>method:</c> in it, a method name; as the whole operand after a single key condition whose key takes
+		/// a name, that key (<c>type: A or B</c>); anywhere else an error.
 		/// </summary>
 		void LendKeys(List<OExpr> items)
 		{
 			for (var i = 1; i < items.Count; i++)
 			{
-				var left    = items[i - 1];
-				var keyed   = _keyed.TryGetValue(left, out var key);
-				var lending = keyed && key != "method" && _lendingKeys.Contains(key!) && left is not OAny;
+				var left = items[i - 1];
+				var leaf = Leftmost(items[i]);
 
-				if (_bare.TryGetValue(items[i], out var name))
-				{
-					if (keyed)
-					{
-						if (key == "method" || left is OAny && _lendingKeys.Contains(key!))
-							continue;
-
-						if (!_lendingKeys.Contains(key!))
-							throw Error($"'{name}' cannot be a value of '{key}:'.");
-
-						var lent = new OParser(key + ": " + name).Line().Expr;
-
-						_keyed[lent] = key!;
-						items[i]     = lent;
-					}
-					else if (left.Descendants().Any(d => _keyed.TryGetValue(d, out var k) && k != "method"))
-					{
-						throw Error($"'{name}' after an operand that is no single condition but holds a key.");
-					}
-
+				if (!_bare.TryGetValue(leaf, out var name))
 					continue;
-				}
 
-				if (lending && HasBareInside(items[i]))
-					throw Error("A bare name inside an operand after a key that would lend it.");
+				if (!left.Descendants().Any(d => _keyed.TryGetValue(d, out var k) && k != "method"))
+					continue;
+
+				if (!ReferenceEquals(leaf, items[i]) || !_keyed.TryGetValue(left, out var key))
+					throw Error($"'{name}' takes the key on its left only as a whole operand after a single condition.");
+
+				if (!_lendingKeys.Contains(key))
+					throw Error($"'{name}' cannot be a value of '{key}:'.");
+
+				var lent = new OParser(key + ": " + name).Line().Expr;
+
+				_keyed[lent] = key;
+				items[i]     = lent;
 			}
 		}
 
-		bool HasBareInside(OExpr expr)
+		static OExpr Leftmost(OExpr expr)
 		{
-			return expr switch
+			while (true)
 			{
-				OAnd { IsRun: false } and => and.Items.Any(HasBareInside),
-				ONot not                  => HasBareInside(not.Inner),
-				OGroup group              => HasBareInside(group.Inner),
-				OOr or                    => HasBareInside(or.Items[0]),
-				_                         => _bare.ContainsKey(expr),
-			};
+				switch (expr)
+				{
+					case OAnd { IsRun: false } and: expr = and.Items[0];  break;
+					case OOr or:                    expr = or.Items[0];   break;
+					case ONot not:                  expr = not.Inner;     break;
+					case OGroup group:              expr = group.Inner;   break;
+					default:                        return expr;
+				}
+			}
 		}
 
 		OExpr And()

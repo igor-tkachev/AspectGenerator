@@ -99,12 +99,25 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 			if (includes.Count == 1)
 				lines.Add(includes[0]);
 			else if (includes.Count > 1)
-				lines.Add(string.Join(" or ", includes.Select(static i => "(" + i + ")")));
+				lines.Add(string.Join(" or ", includes.Select(static i => "(" + MethodKeyed(i) + ")")));
 
 			foreach (var exclude in rules.Where(static r => !r.Include))
 				lines.Add("- (" + exclude.V2 + ")");
 
 			return string.Join("\n", lines);
+		}
+
+		/// <summary>
+		/// A bare name written with <c>method:</c>: after an alternative that holds a key, a bare name heading an operand of
+		/// <c>or</c> is no method name.
+		/// </summary>
+		static string MethodKeyed(string include)
+		{
+			var reading = AspectGenerator.FilterV2.FilterV2Reader.Read(include);
+
+			return reading.Item is { Lines: [{ Expression: AspectGenerator.FilterV2.WordRunSyntax { Words.IsEmpty: true, Signature: { Parameters: null, Returns: null } } }] }
+				? "method: " + include
+				: include;
 		}
 
 		static readonly Dictionary<string,string> _keys = new(StringComparer.Ordinal)

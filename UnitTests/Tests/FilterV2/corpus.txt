@@ -100,7 +100,7 @@ or-key	(type: A or B) and public	Line@0+25 [Group@0+14 Condition@1+7 Condition@1
 or-key	type: A or B and public	Line@0+23 [Condition@0+7 Words@17+6] !{Line}
 or-key	public and type: A or B	Line@0+23 [Words@0+7 Condition@11+7] !{Line}
 or-key	params: (int) or B	Line@0+18 [Condition@0+13] !{Line}
-or-key	type: any or B	Line@0+14 [Condition@0+9 AnyValue@6+3 Signature@13+1] !{}
+or-key	type: any or B	Line@0+14 [Condition@0+9 AnyValue@6+3 Condition@13+1] !{}
 or-key	type: A\n  or B	Line@0+14 [Condition@0+7 Condition@13+1] !{}
 minus	- method: *Internal*	Line@0+20 [Condition@2+18] !{}
 minus	- public	Line@0+8 [Words@2+6] !{}

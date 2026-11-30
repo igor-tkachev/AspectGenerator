@@ -201,7 +201,7 @@
   or{Params: (int), !Syntax}
   AG0220 17+1 'B' cannot be a value of 'params:', which takes a parameter list ('(int, ..)'): after 'or', a bare name takes the key on its left only where the key takes a name. For a method write 'method: B'.
 [or-key] type: any or B
-  or{Type: any, [sig B]}
+  or{Type: any, Type: B}
 [or-key] type: A\n  or B
   or{Type: A, Type: B}
 [minus] - method: *Internal*
