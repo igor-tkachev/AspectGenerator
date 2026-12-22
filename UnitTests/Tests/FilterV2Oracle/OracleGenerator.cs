@@ -171,6 +171,7 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 			"int[,]", "(int, string)", "*", "ref int", "ref readonly int", "List<*>", "IEnumerable<*>", "bool", "T", "*[]", "object",
 			"Dictionary<string, List<int?>>", "System.Nullable<*>", "\"System.Int32*\"", "\"System.Void*\"", "TResult", "string?",
 			"{int[], string}", "Task<List<int?>>", "ReadOnlySpan<char>", "System.Void", "KeyValuePair<*,*>", "Repository<*>", "dynamic",
+			"**", "**?", "**[]", "List<**>", "{**, int}",
 		];
 
 		static readonly string[] _paramLists =
@@ -187,6 +188,7 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 			"int", "string", "out *", "ref int", "in *", "this string", "params *", "CancellationToken", "_", "int?", "*?", "int[]",
 			"List<*>", "T", "object", "this *", "params int[]", "ref readonly *", "*[]", "ref *", "out int", "(int, string)",
 			"Func<*,bool>", "IEnumerable<*>", "this IEnumerable<int>", "TKey", "string?[]", "\"System.Int32*\"", "U",
+			"**", "**?",
 		];
 
 		static readonly string[] _attributes =

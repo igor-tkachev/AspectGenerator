@@ -116,11 +116,13 @@ namespace AspectGenerator.Tests.TargetFilterBinding
 				("returns: *",                            Shapes, "Dyn",               T),
 				("returns: *?",                           Shapes, "Dyn",               T),
 
-				// No pattern but `*` is a pointer: `Int32*` is a name that begins with Int32 (`int*` is refused).
+				// No name pattern is a pointer: `Int32*` is a name that begins with Int32 (`int*` is refused). `*`, and `**`
+				// written as the whole type, are any type.
 				("returns: *",                            Shapes, "Pointer",           T),
 				("returns: int",                          Shapes, "Pointer",           F),
 				("returns: Int32*",                       Shapes, "Pointer",           F),
-				("returns: **",                           Shapes, "Pointer",           F),
+				("returns: **",                           Shapes, "Pointer",           T),
+				("returns: System.**",                    Shapes, "Pointer",           F),
 				("returns: *?",                           Shapes, "Pointer",           F),
 
 				("params: (delegate*<int, void>, delegate* unmanaged<int, void>, delegate* unmanaged[Cdecl]<int, void>, delegate* unmanaged[Cdecl, SuppressGCTransition]<ref int, int>)", Shapes, "Fp", T),

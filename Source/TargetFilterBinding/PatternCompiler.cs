@@ -37,12 +37,13 @@ namespace AspectGenerator.TargetFilterBinding
 
 		/// <summary>
 		/// What <c>**</c> means where it is the whole of a type pattern (<c>returns: **</c>, <c>: **</c>, a type argument
-		/// <c>List&lt;**&gt;</c>), also with <c>?</c>. <see langword="false"/>: a name pattern, which matches no array and no
-		/// pointer, as they are no names (a tuple is the named type ValueTuple, so it does match).
-		/// <see langword="true"/>: any type, like <c>*</c>. <c>System.**.Task</c> is a name either way. This is the one
-		/// place that chooses it; the tests run the other choice as well.
+		/// <c>List&lt;**&gt;</c>), also with <c>?</c>. <see langword="true"/>: any type, like <c>*</c>, so a filter that
+		/// wrote <c>returns: **</c> for "any return type" keeps selecting methods that return an array or a pointer.
+		/// <see langword="false"/> would read it as a name pattern, which matches no array and no pointer, as they are no
+		/// names (a tuple is the named type ValueTuple, so it would match). <c>System.**.Task</c> is a name either way.
+		/// This is the one place that chooses it; the tests run the other choice as well.
 		/// </summary>
-		public const bool WholeTypeDoubleStarIsAnyType = false;
+		public const bool WholeTypeDoubleStarIsAnyType = true;
 	}
 
 	/// <summary>A pattern the language refuses for what it is as a whole: where, under which id, and what to write.</summary>

@@ -283,12 +283,6 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 		public const string RowExtern        = "predicted, row '`extern` did not cover runtime-implemented methods'";
 
 		/// <summary>
-		/// <c>**</c> written as a whole type pattern (<c>returns: **</c>) is not decided yet: it matches any type like
-		/// <c>*</c>, or stays a name pattern. Its records are counted apart until it is.
-		/// </summary>
-		public const string PendingAnyType = "pending: `**` as a whole type pattern (matches any type like `*`, or stays a name pattern)";
-
-		/// <summary>
 		/// A record whose frozen decisions differ from the 1.1.2 package's own, because the baselines were written by the
 		/// 1.1 parser regenerated on master. The class is followed by what differs.
 		/// </summary>
@@ -384,7 +378,6 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 			List<bool?[]>? withoutQuestion = null;
 			List<bool?[]>? widened         = null;
 			List<bool?[]>? rooted          = null;
-			List<bool?[]>? anyType         = null;
 
 			foreach (var t in apart)
 			{
@@ -408,8 +401,6 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 					causes.Add(RowAnchoring);
 				else if (rules.Any(static r => r.UsesEscapes))
 					causes.Add(RowRemoved);
-				else if (rules.Any(static r => WholeTypeAnyPatterns(r.V2!).Any()) && Ordered(rules, anyType ??= Matches(rules, static r => [AnyTypeAsStar(r.V2!)]), t) == v1)
-					causes.Add(PendingAnyType);
 				else if (rules.Any(static r => ReturnsPatterns(r.V2!).Any(static p => p.StartsWith("*.*", StringComparison.Ordinal))) && HasStructuralType(symbol))
 					causes.Add(RowStructural);
 				else if (!v1 && rules.Any(static r => r.V2!.Contains("attribute:", StringComparison.Ordinal)))
@@ -427,8 +418,7 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 				}
 			}
 
-			// A pending question keeps its records together, whatever else explains some of their targets.
-			var name = causes.Contains(Unexplained) ? Unexplained : causes.Contains(PendingAnyType) ? PendingAnyType : string.Join(" + ", causes);
+			var name = causes.Contains(Unexplained) ? Unexplained : string.Join(" + ", causes);
 
 			return new Result(record, name, rewrite, detail + (hints.Count > 0 ? "; " + string.Join("; ", hints.Take(3)) : ""));
 		}
@@ -448,41 +438,40 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 			}
 		}
 
-		static readonly Regex _wholeAny = new(@"^[*.]*\*\*\??$", RegexOptions.CultureInvariant);
+		static readonly Regex _wholeDoubleStar = new(@"^\*\*\??$", RegexOptions.CultureInvariant);
 
-		// A returns pattern that is `**`, or `**` after only wildcard segments, as a whole.
-		static IEnumerable<string> WholeTypeAnyPatterns(string rule)
-		{
-			return ReturnsPatterns(rule).Where(static p => _wholeAny.IsMatch(p));
-		}
-
-		/// <summary>The records that write <c>**</c> as a whole type pattern, as the differential classed them.</summary>
+		/// <summary>
+		/// The records whose 1.1 text writes <c>**</c> (or <c>**?</c>) as the whole return type, after <c>returns:</c> or
+		/// the colon of a signature, which version 2 reads as any type: the 1.1 filters that meant "any return type" by it.
+		/// A mutated key (<c>retu&amp;rns: **</c>), an escape or a record 1.1 compiled no rule for does not count.
+		/// </summary>
 		public static bool WritesWholeTypeDoubleStar(Result result)
 		{
-			return result.Class == PendingAnyType;
+			var input = result.Record.Input;
+
+			if (result.Class == NoRules || result.Class == NotExpressible || input.Contains('\\'))
+				return false;
+
+			foreach (Match match in _colon.Matches(input))
+			{
+				var key = match.Groups["key"].Value;
+
+				if ((key.Length == 0 || key == "returns" || key.EndsWith(')')) && _wholeDoubleStar.IsMatch(match.Groups["value"].Value))
+					return true;
+			}
+
+			return false;
 		}
 
 		/// <summary>
-		/// The targets on which version 2 decides otherwise than 1.1 did. With <paramref name="doubleStarIsAnyType"/> a
-		/// whole type pattern <c>**</c> reads as any type: the rewrite is decided with each such pattern written as
-		/// <c>*</c>, which the type-pattern tests pin as the same pattern. <paramref name="beyondProject"/> lets the filter
-		/// reach methods of referenced assemblies too (<c>origin: any</c>), which takes the other migration row out of the count.
+		/// The targets on which version 2 decides otherwise than 1.1 did. <paramref name="beyondProject"/> lets the filter
+		/// reach methods of referenced assemblies too (<c>origin: any</c>), which takes that migration row out of the count.
 		/// </summary>
-		public List<int> TargetsApart(Result result, bool doubleStarIsAnyType, bool beyondProject = false)
+		public List<int> TargetsApart(Result result, bool beyondProject = false)
 		{
-			var v2 = Decide((doubleStarIsAnyType ? AnyTypeAsStar(result.Rewrite!) : result.Rewrite!) + (beyondProject ? "\norigin: any" : ""));
+			var v2 = Decide(result.Rewrite! + (beyondProject ? "\norigin: any" : ""));
 
 			return Enumerable.Range(0, v2.Length).Where(t => !IsExplicitImplementation(t) && result.Record.Included(t) != (v2[t] == true)).ToList();
-		}
-
-		static string AnyTypeAsStar(string rule)
-		{
-			var result = rule;
-
-			foreach (var pattern in WholeTypeAnyPatterns(rule).Distinct())
-				result = result.Replace(pattern, "*");
-
-			return result;
 		}
 
 		// The types a name pattern cannot be: an array, a pointer, a tuple or a type parameter, in the returns or a parameter.

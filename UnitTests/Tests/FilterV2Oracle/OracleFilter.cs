@@ -1504,6 +1504,13 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 				return new OAnyType();
 			}
 
+			// `**` written as the whole type is any type too, not a name: `returns: **` also takes arrays and pointers.
+			if (C == '*' && At(1) == '*' && (IsPatternEnd(At(2)) || At(2) is '?' or '['))
+			{
+				_p += 2;
+				return new OAnyType();
+			}
+
 			if (C == '(')
 			{
 				_p++;

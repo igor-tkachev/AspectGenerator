@@ -50,7 +50,7 @@ namespace: Shop.Services.**
 | `accessibility` | `public`, `internal`, `protected`, `private`, `protected internal`, `private protected` (exact) |
 | `static`, `async`, `virtuality`, `extern`, `extension`, `origin`, `generated` | `static`/`instance`, `async`, `virtual`/`override`/`abstract`/`sealed`, `extern`, `extension`, `project`, `generated` |
 
-Patterns: `*` is any characters within one segment, `**` whole segments, `{A,B}` alternatives, `List<*>` a generic with one argument (`List` alone is any arity), `"text"` exact text. `?` means nullable. Types are structural: arrays carry their rank (`int[]` is not `int[,]`), tuples match by element list, `*` is any type. `global::` roots a name. In a parameter list `_` is one parameter and `..` any run, at most once.
+Patterns: `*` is any characters within one segment, `**` whole segments, `{A,B}` alternatives, `List<*>` a generic with one argument (`List` alone is any arity), `"text"` exact text. `?` means nullable. Types are structural: arrays carry their rank (`int[]` is not `int[,]`), tuples match by element list, `*` is any type, and so is `**` written as the whole type (`returns: **`). `global::` roots a name. In a parameter list `_` is one parameter and `..` any run, at most once.
 
 ## Declarations and the cascade
 
@@ -89,7 +89,7 @@ A condition describes the call with its type arguments (`method: List<int>.Add` 
 
 The 1.1 language is gone: `contains:`, `regex:`, `signature:`, `pattern:`, `fulltype:`, `fullmethod:`, `path:`, `attributes:`, `;`, `&`, `|`, `...` and backslash escapes are errors (`AG0225`) that show the 1.2 spelling, and `params:` without parentheses is `AG0220` (write `params: (.., CancellationToken)`). Two lines with the same key are not OR (write `method: {Save*,Get*}` or `method: Save* or Get*`); `attributes:` is `attribute:`.
 
-Some 1.1 filters still read without an error and select differently: rules are no longer ordered and later ones do not win, `TargetFilter` on a method filters that method, a method-level aspect attribute is filtered, an assembly filter that names no place (`public`) stays in the project, names match trailing segments, accessibility words are exact, `Load<T>` is now `Load<*>`, `**` as a type is a name and no longer matches arrays and tuples, `?` means nullable. Check these; the wiki page has the full migration table, with the ones that do not give an error marked.
+Some 1.1 filters still read without an error and select differently: rules are no longer ordered and later ones do not win, `TargetFilter` on a method filters that method, a method-level aspect attribute is filtered, an assembly filter that names no place (`public`) stays in the project, names match trailing segments, accessibility words are exact, `Load<T>` is now `Load<*>`, a name pattern as a type (`*.*`) no longer matches arrays and tuples, `?` means nullable. Check these; the wiki page has the full migration table, with the ones that do not give an error marked.
 
 ```target-filter error=AG0225
 signature: public * MyApp.Services.*

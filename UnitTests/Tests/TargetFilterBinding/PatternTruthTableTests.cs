@@ -358,7 +358,8 @@ namespace AspectGenerator.Tests.TargetFilterBinding
 				("returns: *",                       Returns("!T"),                                             T, null),
 				("returns: int",                     Returns("!T"),                                             F, D),
 				("returns: T",                       Returns("!T"),                                             F, D),
-				("returns: **",                      Returns("!T"),                                             F, D),
+				("returns: **",                      Returns("!T"),                                             T, null),
+				("returns: System.**",               Returns("!T"),                                             F, D),
 				("returns: *?",                      Returns("!T"),                                             F, D),
 				("returns: {int, *}",                Returns("!T"),                                             T, null),
 				("returns: {int, string}",           Returns("!T"),                                             F, D),
@@ -671,9 +672,10 @@ namespace AspectGenerator.Tests.TargetFilterBinding
 				("param: delegate*<int, int>",                                           byRef,     T),
 				("param: delegate*<out int, int>",                                       byRef,     F),
 
-				// `*` is any type, a function pointer included; no name is one.
+				// `*` is any type, a function pointer included, and so is `**` written as the whole type; no name is one.
 				("param: *",                                                             managed,   T),
-				("param: **",                                                            managed,   F),
+				("param: **",                                                            managed,   T),
+				("param: System.**",                                                     managed,   F),
 				("param: Action",                                                        managed,   F),
 			];
 

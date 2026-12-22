@@ -457,7 +457,7 @@ If any filter of an aspect has an error, that aspect selects nothing in the comp
 | Pattern | Matches |
 | --- | --- |
 | `*` | zero or more characters within one name segment (never across `.` or into `<…>`) |
-| `**` | zero or more whole segments |
+| `**` | zero or more whole segments; written as the whole of a type (`returns: **`), any type |
 | `{Get,Find}*` | either alternative (names, or type patterns in a type position) |
 | `List<*>` | `List` with one type argument; `List` without `<…>` is any arity, 0 included |
 | `"<Main>$"` | exact text, no wildcards (escapes `\"` and `\\` only) |
@@ -506,7 +506,7 @@ type: *Service and returns: Task<*>
 
 ### Types
 
-- A type pattern is structural. `*` matches any type; a name pattern (`System.String`, `*Service`, and also `**` or `*.*`) matches a type that has a name, and does not match an array, a tuple or a pointer.
+- A type pattern is structural. `*` matches any type, and so does `**` written as the whole of a type pattern (`returns: **`, `List<**>`; `**?` is `*?`). A name pattern (`System.String`, `*Service`, `*.*`, `System.**`) matches a type that has a name, and does not match an array or a pointer; a tuple is the named type `System.ValueTuple<…>` to it.
 - Arrays carry their rank: `int[]` ≠ `int[,]`; jagged arrays in C# order (`int[][,]`).
 - Nullable reference annotations are ignored, on arrays too, but a `?` after a rank still closes the array to its left, as C# reads it: `string[]?[,]` is a two-dimensional array of `string[]` (the same type as `string[,][]`), not `string[][,]`. `X?` over a value type is `Nullable<X>` (`int?` does not match `int`). `*?` matches any reference type and any `Nullable<…>`; `System.Nullable<*>` matches nullable value types only.
 - Tuples match their element list, names ignored.
@@ -703,7 +703,7 @@ A filter with one of these has an error, and its aspect selects nothing until th
 
 ### 1.1 text that still reads but selects differently
 
-These filters build in 1.2 without a diagnostic, so check each of them. `public`, `method: Load<T>`, `returns: **`, `protected and internal` and `- attribute: NoLog` on a method are examples.
+These filters build in 1.2 without a diagnostic, so check each of them. `public`, `method: Load<T>`, `protected and internal` and `- attribute: NoLog` on a method are examples.
 
 | 1.1 | 1.2 |
 | --- | --- |
@@ -716,7 +716,7 @@ These filters build in 1.2 without a diagnostic, so check each of them. `public`
 | a name pattern matched the full name (`Task` meant only `Task`) | names match trailing whole segments (`Task` matches `System.Threading.Tasks.Task`); `global::` roots |
 | `private` also matched `private protected`; `protected`, `internal` also matched `protected internal` | accessibility words are exact; `protected and internal` matches nothing — write `protected internal` |
 | `Load<T>` named the arity and the type parameter | `Load` matches any arity; a type-parameter name is an ordinary name — write `Load<*>` |
-| a name pattern in a type position matched arrays and tuples by their text (`*.*`, `**`) | type patterns are structural: write `*` for any type, `*[]`, `(int, string)` |
+| a name pattern in a type position matched arrays and tuples by their text (`*.*`) | type patterns are structural: write `*` for any type (`**` as the whole type is any type too), `*[]`, `(int, string)` |
 | array ranks were ignored (1.1.2) | `int[]` ≠ `int[,]` |
 | tuples, generic attributes (`GenericMarker<int>`) and `attribute: System.Obsolete` (without `Attribute`) did not match | they match: tuple element lists, attribute type arguments, `X` or `XAttribute` as in C# |
 | `extern` did not cover runtime-implemented methods (`Math.Sqrt`) | `extern` includes `InternalCall` methods |

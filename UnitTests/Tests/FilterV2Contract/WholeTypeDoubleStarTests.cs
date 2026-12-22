@@ -13,7 +13,7 @@ namespace AspectGenerator.Tests.FilterV2Contract
 	/// <summary>
 	/// <c>**</c> written as the whole of a type pattern is open to two readings, and the compiler of patterns takes the
 	/// choice as a parameter: a name pattern (an array or a pointer is no name, so none matches; a tuple is a named type), or any type
-	/// like <c>*</c>. The default is the first. Every row is run under both readings; <c>System.**.Task</c> and every
+	/// like <c>*</c>. The language takes the second. Every row is run under both readings; <c>System.**.Task</c> and every
 	/// other pattern read the same under both.
 	/// </summary>
 	[TestClass]
@@ -121,11 +121,11 @@ namespace AspectGenerator.Tests.FilterV2Contract
 		}
 
 		[TestMethod]
-		public void TheDefaultIsTheReadingAsANameTest()
+		public void TheDefaultIsTheReadingAsAnyTypeTest()
 		{
-			// Igor has not answered; the default stays what the language did before the question was asked.
-			Assert.IsFalse(DefaultReading);
-			Assert.AreEqual(Matches("**", "int[]", Name), Matches("**", "int[]", DefaultReading));
+			// A 1.1 filter that wrote `returns: **` for any return type keeps selecting the methods that return an array.
+			Assert.IsTrue(DefaultReading);
+			Assert.AreEqual(Matches("**", "int[]", Any), Matches("**", "int[]", DefaultReading));
 		}
 
 		static TypePatternSyntax Syntax(string pattern)

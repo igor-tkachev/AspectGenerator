@@ -69,15 +69,15 @@ namespace AspectGenerator.Tests.FilterV2Oracle
 			foreach (var group in results.GroupBy(static r => r.Class).OrderByDescending(static g => g.Count()).ThenBy(static g => g.Key, StringComparer.Ordinal))
 				lines.Add($"class\t{group.Count()}\t{group.Key}");
 
-			// The records that write `**` as a whole type: counted again under the reading as any type, which is not the
-			// default; with the reading as a name (the default) they are the class above.
+			// The records that write `**` as a whole type, which reads as any type: what is left apart from 1.1 is the
+			// project-only default of an assembly filter.
 			var doubleStar = results.Where(V1V2Differential.WritesWholeTypeDoubleStar).ToList();
 
 			lines.Add("");
-			lines.Add($"# records that write ** as a whole type pattern: {doubleStar.Count}; targets apart from 1.1 with ** read as a name (the default) and as any type; what is left with any type is the project-only default of an assembly filter");
+			lines.Add($"# records that write ** as a whole type pattern: {doubleStar.Count}; targets apart from 1.1, and with the filter reaching referenced methods too");
 
 			foreach (var r in doubleStar)
-				lines.Add($"{r.Record.File}:{r.Record.Line}\t{FrozenBaseline.Escape(r.Record.Input)}\tas a name: {differential.TargetsApart(r, false).Count}\tas any type: {differential.TargetsApart(r, true).Count}\tas any type, reaching referenced methods: {differential.TargetsApart(r, true, true).Count}");
+				lines.Add($"{r.Record.File}:{r.Record.Line}\t{FrozenBaseline.Escape(r.Record.Input)}\tapart: {differential.TargetsApart(r).Count}\treaching referenced methods: {differential.TargetsApart(r, true).Count}\t{r.Class}");
 
 			foreach (var group in results.Where(static r => r.Class != V1V2Differential.Same && r.Class != V1V2Differential.NotExpressible && r.Class != V1V2Differential.NoRules && !r.Class.StartsWith("predicted", StringComparison.Ordinal)).GroupBy(static r => r.Class).OrderBy(static g => g.Key, StringComparer.Ordinal))
 			{
