@@ -716,7 +716,7 @@ These filters build in 1.2 without a diagnostic, so check each of them. `public`
 | a name pattern matched the full name (`Task` meant only `Task`) | names match trailing whole segments (`Task` matches `System.Threading.Tasks.Task`); `global::` roots |
 | `private` also matched `private protected`; `protected`, `internal` also matched `protected internal` | accessibility words are exact; `protected and internal` matches nothing — write `protected internal` |
 | `Load<T>` named the arity and the type parameter | `Load` matches any arity; a type-parameter name is an ordinary name — write `Load<*>` |
-| a name pattern in a type position matched arrays and tuples by their text (`*.*`) | type patterns are structural: write `*` for any type (`**` as the whole type is any type too), `*[]`, `(int, string)` |
+| a name pattern in a type position matched arrays and pointers by their text (`*.*`; a tuple still matches as `ValueTuple<…>`) | type patterns are structural: write `*` for any type (`**` as the whole type is any type too), `*[]`, `(int, string)` |
 | array ranks were ignored (1.1.2) | `int[]` ≠ `int[,]` |
 | tuples, generic attributes (`GenericMarker<int>`) and `attribute: System.Obsolete` (without `Attribute`) did not match | they match: tuple element lists, attribute type arguments, `X` or `XAttribute` as in C# |
 | `extern` did not cover runtime-implemented methods (`Math.Sqrt`) | `extern` includes `InternalCall` methods |
